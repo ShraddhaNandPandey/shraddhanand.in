@@ -354,7 +354,7 @@ export function PublicNav({
                 href="/"
                 title="Back to Portfolio"
                 aria-label="Back to Portfolio"
-                className="inline-flex size-10 shrink-0 items-center justify-center border border-border bg-bg-subtle/60 text-ink-muted transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 sm:size-9"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-bg-subtle/70 text-ink-muted transition-colors hover:border-brand-400/60 hover:bg-card hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-9"
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
               </Link>
@@ -386,14 +386,14 @@ export function PublicNav({
               <form
                 onSubmit={handleLearningSearchSubmit}
                 className={cn(
-                  "flex h-9 w-full items-center border bg-card transition-colors",
+                  "flex h-10 w-full items-center rounded-full border bg-card px-1 transition-colors",
                   searchFocused
-                    ? "border-foreground ring-2 ring-ring/30"
-                    : "border-border hover:border-foreground/50"
+                    ? "border-brand-400 ring-2 ring-ring/30"
+                    : "border-border hover:border-border-strong"
                 )}
               >
                 <Search
-                  className="ml-3 size-3.5 shrink-0 text-ink-faint"
+                  className="ml-2.5 size-3.5 shrink-0 text-ink-faint"
                   aria-hidden="true"
                 />
                 {learningTopic ? (
@@ -401,7 +401,7 @@ export function PublicNav({
                     type="button"
                     onClick={() => setLearningTopic(null)}
                     aria-label={`Remove ${learningTopic} topic filter`}
-                    className="ml-2 inline-flex h-6 shrink-0 items-center gap-1 border border-foreground bg-foreground px-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-background transition-opacity hover:opacity-80"
+                    className="ml-2 inline-flex h-6 shrink-0 items-center gap-1 rounded-full bg-primary px-2 font-mono text-[10px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                   >
                     <span className="max-w-[110px] truncate">{learningTopic}</span>
                     <X className="size-2.5 shrink-0" aria-hidden="true" />
@@ -440,7 +440,7 @@ export function PublicNav({
             {/* Right: Member Status / OTP Sign-In + Theme Toggle ONLY */}
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               {isActiveMember ? (
-                <div className="flex h-10 items-center gap-1.5 border border-success/40 bg-success-tint px-2 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] sm:h-9 sm:gap-2 sm:px-2.5">
+                <div className="flex h-11 items-center gap-1.5 rounded-full border border-success/40 bg-success-tint px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] sm:h-9 sm:gap-2">
                   <span className="inline-flex items-center gap-1.5 text-success">
                     <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
                     <span className="hidden max-w-[72px] truncate sm:inline sm:max-w-[175px]">
@@ -465,7 +465,7 @@ export function PublicNav({
                 <button
                   type="button"
                   onClick={() => setLearningAuthOpen(true)}
-                  className="inline-flex h-10 items-center gap-1.5 border border-border-strong bg-card px-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background sm:h-9 sm:px-3 sm:tracking-[0.12em]"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-full border border-border-strong bg-card px-3.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-400/70 hover:bg-bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-9"
                 >
                   <KeyRound className="size-3.5 shrink-0" aria-hidden="true" />
                   <span className="hidden sm:inline">Member Sign In</span>
@@ -473,7 +473,7 @@ export function PublicNav({
                 </button>
               )}
 
-              <div className="inline-flex h-10 items-center border border-border bg-bg-subtle/60 px-0.5 sm:h-9">
+              <div className="inline-flex h-11 items-center rounded-full border border-border bg-bg-subtle/70 px-0.5 sm:h-9">
                 <ThemeToggle />
               </div>
             </div>
@@ -484,12 +484,12 @@ export function PublicNav({
             <form
               onSubmit={handleLearningSearchSubmit}
               className={cn(
-                "flex h-10 w-full items-center border bg-card transition-colors sm:h-9",
-                searchFocused ? "border-foreground" : "border-border"
+                "flex h-11 w-full items-center rounded-full border bg-card px-1 transition-colors",
+                searchFocused ? "border-brand-400" : "border-border"
               )}
             >
               <Search
-                className="ml-3 size-3.5 shrink-0 text-ink-faint"
+                className="ml-2.5 size-3.5 shrink-0 text-ink-faint"
                 aria-hidden="true"
               />
               {learningTopic ? (
@@ -497,7 +497,7 @@ export function PublicNav({
                   type="button"
                   onClick={() => setLearningTopic(null)}
                   aria-label={`Remove ${learningTopic} topic filter`}
-                  className="ml-2 inline-flex h-6 shrink-0 items-center gap-1 border border-foreground bg-foreground px-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-background"
+                  className="ml-2 inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-primary px-2 font-mono text-[10px] font-semibold text-primary-foreground"
                 >
                   <span className="max-w-[110px] truncate">{learningTopic}</span>
                   <X className="size-2.5 shrink-0" aria-hidden="true" />
@@ -542,46 +542,45 @@ export function PublicNav({
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full border-b bg-background/92 backdrop-blur-md transition-[background-color,border-color] duration-200 motion-reduce:transition-none print:hidden",
-        scrolled ? "border-border-strong" : "border-border"
+        "sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-200 motion-reduce:transition-none print:hidden",
+        scrolled ? "border-border-strong/80 shadow-e1" : "border-border/70"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 md:h-16">
         {/* Brand lockup */}
         <Link
           href="/"
           aria-label={`${SITE.brandName} — home`}
-          className="group shrink-0 rounded-[2px] py-1 transition-opacity hover:opacity-80 focus-visible:ring-[2px] focus-visible:ring-ring/60 outline-none"
+          className="group shrink-0 rounded-lg py-1 transition-opacity hover:opacity-85 focus-visible:ring-[2px] focus-visible:ring-ring/60 outline-none"
         >
           <BrandMark size={26} />
         </Link>
 
         {/* Desktop nav — xl (1280px) and up */}
-        <nav aria-label="Primary" className="hidden h-full xl:block">
-          <ul className="flex h-full items-center gap-0.5">
+        <nav aria-label="Primary" className="hidden xl:block">
+          <ul className="flex items-center gap-1">
             {navItems.map((item) => {
               const active =
                 item.href === "/"
                   ? pathname === "/"
                   : pathname.startsWith(item.href);
               return (
-                <li key={item.href} className="relative flex h-full items-center">
+                <li key={item.href} className="relative">
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative flex h-full items-center px-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/60",
+                      "relative flex h-8 items-center rounded-full px-3.5 text-xs font-medium tracking-[0.02em] transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
                       active
                         ? "text-foreground"
                         : "text-ink-muted hover:text-foreground"
                     )}
                   >
-                    {item.label}
                     {active ? (
                       <motion.span
                         layoutId="nav-active-rail"
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-3 bottom-0 h-[2px] bg-foreground"
+                        className="pointer-events-none absolute inset-0 rounded-full bg-foreground/[0.09]"
                         transition={
                           prefersReducedMotion
                             ? { duration: 0 }
@@ -589,6 +588,7 @@ export function PublicNav({
                         }
                       />
                     ) : null}
+                    <span className="relative z-10">{item.label}</span>
                   </Link>
                 </li>
               );
@@ -597,62 +597,57 @@ export function PublicNav({
         </nav>
 
         {/* Desktop engineering utility & action cluster */}
-        <div className="hidden items-center gap-2.5 xl:flex">
-          <div className="inline-flex items-center gap-1 border border-border bg-bg-subtle/60 p-0.5">
-            <button
-              type="button"
-              aria-label="Open command palette (Ctrl or Cmd + K)"
-              onClick={() => setPaletteOpen(true)}
-              className="inline-flex h-8 items-center gap-2 px-2 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted transition-colors hover:bg-card hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
-            >
-              <Search className="size-3.5 shrink-0" aria-hidden="true" />
-              <kbd className="border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] leading-none text-foreground">
-                {shortcutLabel}
-              </kbd>
-            </button>
-            <span className="h-4 w-px bg-border" aria-hidden="true" />
-            <ThemeToggle />
-          </div>
+        <div className="hidden items-center gap-2 xl:flex">
+          <button
+            type="button"
+            aria-label="Open command palette (Ctrl or Cmd + K)"
+            onClick={() => setPaletteOpen(true)}
+            className="inline-flex h-9 items-center gap-2 rounded-full bg-foreground/[0.06] px-3 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink-muted transition-colors hover:bg-foreground/[0.11] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+          >
+            <Search className="size-3.5 shrink-0" aria-hidden="true" />
+            <kbd className="font-mono text-[10px] leading-none text-foreground/80">
+              {shortcutLabel}
+            </kbd>
+          </button>
+          <ThemeToggle />
 
-          <span className="h-4 w-px bg-border" aria-hidden="true" />
-
-          <div className="flex items-center gap-1.5">
-            <Button
-              asChild
-              className="h-9 rounded-none px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
-            >
-              <Link href="/resume">Resume</Link>
-            </Button>
-          </div>
+          <Button
+            variant="outline"
+            asChild
+            className="h-9 rounded-full border-border-strong bg-transparent px-5 text-xs font-semibold text-foreground hover:bg-foreground/[0.07]"
+          >
+            <Link href="/resume">Resume</Link>
+          </Button>
         </div>
 
-        {/* Mobile / tablet controls */}
+        {/* Mobile / tablet app-bar controls */}
         <div className="flex items-center gap-1 xl:hidden">
           <Button
             variant="ghost"
             size="icon"
             aria-label="Open command palette (Ctrl or Cmd + K)"
-            className="size-10 rounded-none border border-transparent text-ink-muted hover:border-border hover:bg-bg-subtle hover:text-foreground"
+            className="size-11 rounded-full text-ink-muted hover:bg-foreground/[0.07] hover:text-foreground active:scale-95"
             onClick={() => setPaletteOpen(true)}
           >
             <Search className="size-4.5" />
           </Button>
+          <ThemeToggle />
           <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
                 aria-label="Open menu"
-                className="size-10 rounded-none border border-border bg-bg-subtle/60 text-foreground hover:border-foreground hover:bg-foreground hover:text-background"
+                className="size-11 rounded-full bg-foreground/[0.06] text-foreground hover:bg-foreground/[0.11] active:scale-95"
               >
                 <Menu className="size-5" />
               </Button>
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-[min(20rem,88vw)] gap-0 rounded-none border-l border-border bg-background p-0"
+              className="w-[min(20rem,88vw)] gap-0 rounded-l-2xl border-l border-border bg-background p-0"
             >
-              <SheetHeader className="shrink-0 border-b border-border bg-bg-subtle py-4 pr-12 pl-5">
+              <SheetHeader className="shrink-0 border-b border-border bg-bg-subtle/80 py-4 pr-12 pl-5">
                 <SheetTitle asChild>
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <BrandMark size={22} />
@@ -669,9 +664,9 @@ export function PublicNav({
 
               <nav
                 aria-label="Mobile"
-                className="flex flex-1 flex-col overflow-y-auto px-5 pt-4 pb-8"
+                className="flex flex-1 flex-col overflow-y-auto px-4 pt-4 pb-8"
               >
-                <ul className="flex flex-col divide-y divide-border border-y border-border">
+                <ul className="flex flex-col gap-1">
                   {navItems.map((item, idx) => {
                     const active =
                       item.href === "/"
@@ -684,14 +679,14 @@ export function PublicNav({
                           aria-current={active ? "page" : undefined}
                           onClick={() => setSheetOpen(false)}
                           className={cn(
-                            "flex min-h-12 items-center justify-between border-l-2 px-3 font-mono text-xs font-medium uppercase tracking-[0.14em] transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/60",
+                            "flex min-h-11 items-center justify-between rounded-xl px-3.5 text-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/60",
                             active
-                              ? "border-foreground bg-bg-subtle text-foreground"
-                              : "border-transparent text-ink-muted hover:bg-bg-subtle/60 hover:text-foreground"
+                              ? "bg-foreground/[0.08] text-foreground"
+                              : "text-ink-muted hover:bg-foreground/[0.05] hover:text-foreground"
                           )}
                         >
                           <span className="flex items-center gap-3">
-                            <span className="text-[10px] text-ink-faint tabular-nums">
+                            <span className="font-mono text-[10px] text-ink-faint tabular-nums">
                               {String(idx + 1).padStart(2, "0")}
                             </span>
                             <span>{item.label}</span>
@@ -699,7 +694,7 @@ export function PublicNav({
                           {active ? (
                             <span
                               aria-hidden="true"
-                              className="size-1.5 bg-foreground"
+                              className="size-1.5 rounded-full bg-success"
                             />
                           ) : null}
                         </Link>
@@ -711,13 +706,13 @@ export function PublicNav({
                 <div className="mt-6 flex flex-col gap-2.5">
                   <Button
                     asChild
-                    className="min-h-11 rounded-none font-mono text-xs font-semibold uppercase tracking-[0.14em]"
+                    className="min-h-11 rounded-full text-xs font-semibold"
                   >
                     <Link href="/resume" onClick={() => setSheetOpen(false)}>
                       Resume
                     </Link>
                   </Button>
-                  <div className="mt-1 flex min-h-11 items-center justify-between border border-border bg-bg-subtle px-3.5 py-1">
+                  <div className="mt-1 flex min-h-11 items-center justify-between rounded-xl border border-border bg-bg-subtle px-3.5 py-1">
                     <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-faint">
                       Theme
                     </span>

@@ -10,6 +10,7 @@ import {
   TacticalDroneSvg,
 } from "@/components/public/DroneHardware";
 import { DroneAudioEngine, type SpatialCoords3D } from "@/lib/drone-audio";
+import { useUiStore } from "@/store/ui-store";
 import {
   computeChargeWatts,
   computeViewportDroneScale,
@@ -1291,6 +1292,14 @@ export function SiteDronePilot() {
   }, [captureReconPhoto]);
 
   const isAirborne = phase !== "docked";
+
+  // Broadcast airborne state so mobile app bottom tab bar slides away during drone flight
+  useEffect(() => {
+    useUiStore.getState().setDroneAirborne(isAirborne);
+    return () => {
+      useUiStore.getState().setDroneAirborne(false);
+    };
+  }, [isAirborne]);
 
   // Main 60fps UAV Physics + Autonomous RTH Guidance + Touchdown + Wind Canvas + Audio Loop
   useEffect(() => {

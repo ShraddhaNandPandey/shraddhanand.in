@@ -273,20 +273,20 @@ export function LearningPaywallGate({
               onClick={() => setSelectedPlan(plan.code)}
               aria-pressed={selected}
               className={cn(
-                "flex flex-col items-start border px-2.5 py-2.5 text-left transition-colors sm:px-3",
+                "flex flex-col items-start rounded-xl border px-3 py-2.5 text-left transition-colors",
                 selected
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-border bg-background text-foreground hover:border-foreground/50"
+                  ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                  : "border-border bg-background text-foreground hover:border-brand-400/60"
               )}
             >
-              <div className="flex w-full flex-wrap items-center justify-between gap-1 font-mono text-[9px] font-semibold uppercase tracking-[0.12em]">
+              <div className="flex w-full flex-wrap items-center justify-between gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em]">
                 <span>{plan.shortLabel}</span>
                 {plan.badge ? (
                   <span
                     className={cn(
-                      "whitespace-nowrap px-1 py-0.5 text-[8px]",
+                      "whitespace-nowrap rounded-full px-2 py-0.5 text-[9px]",
                       selected
-                        ? "bg-background/20 text-background"
+                        ? "bg-primary-foreground/15 text-primary-foreground"
                         : "bg-success-tint text-success"
                     )}
                   >
@@ -299,7 +299,7 @@ export function LearningPaywallGate({
                 <span
                   className={cn(
                     "ml-1 text-[10px] font-normal",
-                    selected ? "text-background/70" : "text-ink-faint"
+                    selected ? "text-primary-foreground/75" : "text-ink-faint"
                   )}
                 >
                   /{plan.periodDays === 365 ? "yr" : "30d"}
@@ -316,23 +316,23 @@ export function LearningPaywallGate({
   if (mode === "paywall") {
     return (
       <>
-        <div className="relative overflow-hidden border border-border-strong bg-card p-4 sm:p-8">
+        <div className="fb-card relative overflow-hidden p-5 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-warning">
+            <div className="flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-warning">
               <Lock className="size-3.5" aria-hidden="true" />
               <span>Pro Subscriber Concept Note</span>
             </div>
             <button
               type="button"
               onClick={openSignIn}
-              className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground underline underline-offset-4 hover:opacity-75"
+              className="inline-flex min-h-9 items-center gap-1.5 text-xs font-semibold text-brand-700 underline underline-offset-4 hover:opacity-80 dark:text-brand-300"
             >
               <KeyRound className="size-3" aria-hidden="true" />
               Already a member? Sign in with OTP
             </button>
           </div>
 
-          <h2 className="mt-3 font-heading text-xl font-semibold uppercase tracking-[0.02em] text-foreground sm:text-2xl">
+          <h2 className="mt-3 font-heading text-xl font-semibold tracking-[-0.02em] text-foreground sm:text-2xl">
             Unlock the full breakdown{conceptTitle ? ` — ${conceptTitle}` : ""}
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted">
@@ -341,7 +341,7 @@ export function LearningPaywallGate({
           </p>
 
           {outline.length > 0 ? (
-            <div className="mt-5 border border-border bg-bg-subtle/70 p-4">
+            <div className="mt-5 rounded-xl border border-border bg-bg-subtle/70 p-4">
               <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
                 What&apos;s Inside This Pro Breakdown
               </p>
@@ -366,7 +366,7 @@ export function LearningPaywallGate({
           {status === "success" ? (
             <div
               role="status"
-              className="mt-5 flex items-center gap-2 border border-success/40 bg-success-tint px-4 py-3 font-mono text-xs text-success"
+              className="mt-5 flex items-center gap-2 rounded-xl border border-success/40 bg-success-tint px-4 py-3 font-mono text-xs text-success"
             >
               <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
               <span>{feedback}</span>
@@ -383,12 +383,12 @@ export function LearningPaywallGate({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@domain.com"
                 aria-label="Email address for Daily Learning Pro"
-                className="h-11 flex-1 border border-border-strong bg-background px-3.5 font-mono text-xs text-foreground outline-none placeholder:text-ink-faint focus-visible:border-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
+                className="h-11 flex-1 rounded-full border border-border-strong bg-background px-4 font-mono text-base text-foreground outline-none placeholder:text-ink-faint focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring sm:text-xs"
               />
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 border border-foreground bg-foreground px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-transparent hover:text-foreground disabled:opacity-60"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-primary bg-primary px-5 text-xs font-semibold text-primary-foreground transition-all hover:brightness-105 disabled:opacity-60"
               >
                 {status === "loading" ? (
                   <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
@@ -432,7 +432,7 @@ export function LearningPaywallGate({
         ? viewer.currentPeriodEnd.slice(0, 10)
         : null;
       return (
-        <div className="border border-success/40 bg-card">
+        <div className="fb-card overflow-hidden border-success/40">
           <div className="flex items-center justify-between border-b border-border bg-success-tint px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
             <span className="inline-flex items-center gap-1.5 text-success">
               <ShieldCheck className="size-3.5" aria-hidden="true" />
@@ -478,7 +478,7 @@ export function LearningPaywallGate({
                 type="button"
                 onClick={handleSignOut}
                 disabled={signingOut}
-                className="mt-3.5 inline-flex h-8 w-full items-center justify-center gap-1.5 border border-border bg-bg-subtle px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted transition-colors hover:border-foreground/50 hover:text-foreground disabled:opacity-60"
+                className="mt-3.5 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-border bg-bg-subtle px-3 text-xs font-semibold text-ink-muted transition-colors hover:border-brand-400/60 hover:text-foreground disabled:opacity-60"
               >
                 {signingOut ? (
                   <Loader2 className="size-3 animate-spin" aria-hidden="true" />
@@ -495,8 +495,8 @@ export function LearningPaywallGate({
 
     return (
       <>
-        <div className="border border-border-strong bg-card">
-          <div className="flex items-center justify-between border-b border-border bg-bg-subtle px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
+        <div className="fb-card overflow-hidden">
+          <div className="flex items-center justify-between border-b border-border bg-bg-subtle/70 px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
             <span className="inline-flex items-center gap-1.5 text-foreground">
               <Sparkles className="size-3 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
               PRO MEMBERSHIP
@@ -506,8 +506,8 @@ export function LearningPaywallGate({
             </span>
           </div>
 
-          <div className="p-4">
-            <h2 className="font-heading text-sm font-semibold uppercase tracking-[0.03em] text-foreground">
+          <div className="p-4 sm:p-5">
+            <h2 className="font-heading text-base font-semibold tracking-[-0.015em] text-foreground">
               1 Real Concept Every Day
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
@@ -549,12 +549,12 @@ export function LearningPaywallGate({
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@domain.com"
                   aria-label="Email address for daily learning membership"
-                  className="h-9 w-full border border-border bg-background px-3 font-mono text-xs text-foreground outline-none placeholder:text-ink-faint focus-visible:border-foreground"
+                  className="h-10 w-full rounded-full border border-border bg-background px-4 font-mono text-base text-foreground outline-none placeholder:text-ink-faint focus-visible:border-ring sm:text-xs"
                 />
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex h-9 w-full items-center justify-center gap-1.5 border border-foreground bg-foreground px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-transparent hover:text-foreground disabled:opacity-60"
+                  className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-primary bg-primary px-4 text-xs font-semibold text-primary-foreground transition-all hover:brightness-105 disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
@@ -601,14 +601,14 @@ export function LearningPaywallGate({
 
   /* --------------------------- BANNER MODE (Global Footer) --------------------------- */
   return (
-    <div className={cn("flex flex-col gap-3 border border-border bg-bg-subtle p-4 sm:px-5")}>
+    <div className={cn("fb-card flex flex-col gap-3 p-4 sm:px-6 sm:py-5")}>
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="min-w-0">
-          <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground">
-            <Sparkles className="size-3 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
+          <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-700 dark:text-brand-300">
+            <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
             <span>Daily Learning // One Concept A Day</span>
           </p>
-          <p className="mt-0.5 text-xs text-ink-muted">
+          <p className="mt-1 text-xs text-ink-muted">
             AI, automation &amp; engineering explained in plain English. Subscribe for daily notes &amp; Pro access.
           </p>
         </div>
@@ -616,7 +616,7 @@ export function LearningPaywallGate({
         {status === "success" ? (
           <div
             role="status"
-            className="inline-flex items-center gap-1.5 border border-success/40 bg-success-tint px-3 py-2 font-mono text-[11px] text-success"
+            className="inline-flex items-center gap-1.5 rounded-full border border-success/40 bg-success-tint px-3.5 py-2 font-mono text-[11px] text-success"
           >
             <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
             <span>Subscribed to updates</span>
@@ -630,12 +630,12 @@ export function LearningPaywallGate({
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter email for updates…"
               aria-label="Email address for daily learning updates"
-              className="h-10 w-full min-w-0 flex-1 border border-border bg-card px-3 font-mono text-base text-foreground outline-none placeholder:text-ink-faint focus-visible:border-foreground sm:h-9 sm:w-56 sm:text-xs"
+              className="h-10 w-full min-w-0 flex-1 rounded-full border border-border bg-bg-subtle px-4 font-mono text-base text-foreground outline-none placeholder:text-ink-faint focus-visible:border-brand-400 sm:h-9 sm:w-56 sm:text-xs"
             />
             <button
               type="submit"
               disabled={status === "loading"}
-              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 border border-foreground bg-foreground px-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-transparent hover:text-foreground disabled:opacity-60 sm:h-9"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full border border-primary bg-primary px-4 text-xs font-semibold text-primary-foreground transition-all hover:brightness-105 disabled:opacity-60 sm:h-9"
             >
               {status === "loading" ? (
                 <Loader2 className="size-3 animate-spin" aria-hidden="true" />

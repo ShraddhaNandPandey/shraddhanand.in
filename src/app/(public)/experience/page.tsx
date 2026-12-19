@@ -35,10 +35,10 @@ export default async function ExperiencePage() {
       <section id="timeline" aria-labelledby="timeline-heading" className="bg-background">
         <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-12 lg:py-16">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-none border border-border-strong bg-bg-subtle text-foreground">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-foreground/[0.06] text-foreground">
               <Briefcase className="size-4" aria-hidden="true" />
             </span>
-            <h1 id="timeline-heading" className="min-w-0 break-words text-h2 font-semibold uppercase tracking-[0.04em] text-foreground">
+            <h1 id="timeline-heading" className="min-w-0 break-words text-h2 font-semibold tracking-[-0.02em] text-foreground">
               Experience timeline
             </h1>
           </div>
@@ -52,10 +52,10 @@ export default async function ExperiencePage() {
       <section id="education" aria-labelledby="education-heading" className="border-y border-border bg-bg-subtle">
         <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-12 lg:py-16">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-none border border-border-strong bg-card text-foreground">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-foreground/[0.06] text-foreground">
               <GraduationCap className="size-4" aria-hidden="true" />
             </span>
-            <h2 id="education-heading" className="min-w-0 break-words text-h2 font-semibold uppercase tracking-[0.04em] text-foreground">
+            <h2 id="education-heading" className="min-w-0 break-words text-h2 font-semibold tracking-[-0.02em] text-foreground">
               Education history
             </h2>
           </div>
@@ -69,18 +69,18 @@ export default async function ExperiencePage() {
       <section id="activities" aria-labelledby="activities-heading" className="bg-background">
         <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-12 lg:py-16">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-none border border-border-strong bg-bg-subtle text-foreground">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-foreground/[0.06] text-foreground">
               <Users className="size-4" aria-hidden="true" />
             </span>
-            <h2 id="activities-heading" className="min-w-0 break-words text-h2 font-semibold uppercase tracking-[0.04em] text-foreground">
+            <h2 id="activities-heading" className="min-w-0 break-words text-h2 font-semibold tracking-[-0.02em] text-foreground">
               Training &amp; activities
             </h2>
           </div>
-          <div className="mt-8 grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
             {ACTIVITIES.map((activity) => (
               <article
                 key={activity.name}
-                className="flex min-w-0 flex-col gap-2 bg-card p-4 sm:p-6"
+                className="fb-card flex min-w-0 flex-col gap-2 p-5 sm:p-6"
               >
                 <h3 className="font-heading text-base font-semibold tracking-[-0.01em] text-foreground">
                   {activity.name}
@@ -90,10 +90,10 @@ export default async function ExperiencePage() {
             ))}
           </div>
           <div className="mt-12 flex flex-wrap gap-3">
-            <Button asChild className="h-11 rounded-none px-5 font-mono text-xs uppercase tracking-[0.12em]">
+            <Button asChild className="h-11 rounded-full px-6 text-xs font-semibold">
               <Link href="/resume">View resume</Link>
             </Button>
-            <Button variant="outline" asChild className="h-11 rounded-none px-5 font-mono text-xs uppercase tracking-[0.12em]">
+            <Button variant="outline" asChild className="h-11 rounded-full px-6 text-xs font-semibold">
               <Link href="/contact?type=career">Get in touch</Link>
             </Button>
           </div>

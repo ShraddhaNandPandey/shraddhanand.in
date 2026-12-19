@@ -169,24 +169,24 @@ export default async function LearningDetailPage({
                     </>
                   ) : null}
                   {entry.accessTier === "subscriber" ? (
-                    <span className="inline-flex items-center gap-1 border border-warning/40 bg-warning-tint px-1.5 py-0.5 text-[9px] font-semibold text-warning">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-warning/40 bg-warning-tint px-2 py-0.5 text-[9.5px] font-semibold text-warning">
                       <Lock className="size-2.5" aria-hidden="true" />
                       PRO
                     </span>
                   ) : (
-                    <span className="border border-border bg-bg-subtle px-1.5 py-0.5 text-[9px] text-ink-faint">
+                    <span className="rounded-full border border-border bg-bg-subtle px-2 py-0.5 text-[9.5px] text-ink-faint">
                       FREE
                     </span>
                   )}
                 </div>
 
-                <h1 className="mt-3 font-heading text-2xl font-semibold uppercase leading-tight tracking-[0.02em] text-foreground sm:text-3xl lg:text-[34px]">
+                <h1 className="mt-3 font-heading text-2xl font-semibold leading-tight tracking-[-0.02em] text-foreground sm:text-3xl lg:text-[34px]">
                   {entry.title}
                 </h1>
 
                 {/* Always-public "In Simple Words" summary */}
-                <div className="mt-5 border-l-2 border-foreground bg-bg-subtle px-4 py-3.5">
-                  <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+                <div className="mt-5 rounded-r-xl border-l-2 border-brand-500/80 bg-bg-subtle px-4 py-3.5">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-700 dark:text-brand-300">
                     In Simple Words
                   </p>
                   <p className="mt-1 text-base leading-relaxed text-foreground">
@@ -232,8 +232,8 @@ export default async function LearningDetailPage({
 
                     {/* Highlighted Key Takeaway */}
                     {entry.keyTakeaway ? (
-                      <div className="mt-8 border border-border-strong bg-card p-5">
-                        <p className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground">
+                      <div className="fb-card mt-8 p-5">
+                        <p className="flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-brand-700 dark:text-brand-300">
                           <Lightbulb className="size-3.5 text-warning" aria-hidden="true" />
                           Key Takeaway
                         </p>
@@ -282,13 +282,13 @@ export default async function LearningDetailPage({
                   {prev ? (
                     <Link
                       href={`/learning/${prev.slug}`}
-                      className="group flex min-w-0 flex-col border border-border bg-card p-4 transition-colors hover:border-foreground/50"
+                      className="fb-card group flex min-w-0 flex-col p-4"
                     >
-                      <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+                      <span className="inline-flex items-center gap-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-faint">
                         <ArrowLeft className="size-3" aria-hidden="true" />
                         Day {String(prev.dayNumber).padStart(2, "0")}
                       </span>
-                      <span className="mt-1 break-words font-heading text-sm font-semibold uppercase text-foreground group-hover:text-brand-600 dark:group-hover:text-brand-300">
+                      <span className="mt-1 break-words font-heading text-sm font-semibold text-foreground group-hover:text-brand-700 dark:group-hover:text-brand-300">
                         {prev.title}
                       </span>
                     </Link>
@@ -298,13 +298,13 @@ export default async function LearningDetailPage({
                   {next ? (
                     <Link
                       href={`/learning/${next.slug}`}
-                      className="group flex min-w-0 flex-col items-end border border-border bg-card p-4 text-right transition-colors hover:border-foreground/50"
+                      className="fb-card group flex min-w-0 flex-col items-end p-4 text-right"
                     >
-                      <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+                      <span className="inline-flex items-center gap-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-faint">
                         Day {String(next.dayNumber).padStart(2, "0")}
                         <ArrowRight className="size-3" aria-hidden="true" />
                       </span>
-                      <span className="mt-1 break-words font-heading text-sm font-semibold uppercase text-foreground group-hover:text-brand-600 dark:group-hover:text-brand-300">
+                      <span className="mt-1 break-words font-heading text-sm font-semibold text-foreground group-hover:text-brand-700 dark:group-hover:text-brand-300">
                         {next.title}
                       </span>
                     </Link>

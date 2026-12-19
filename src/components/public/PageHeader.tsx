@@ -20,7 +20,7 @@ export function PageHeader({
   return (
     <section
       className={cn(
-        "relative overflow-hidden border-b border-border bg-bg-subtle",
+        "fb-glow-hero relative overflow-hidden bg-bg-subtle/60",
         className
       )}
     >
@@ -29,7 +29,7 @@ export function PageHeader({
         className="pointer-events-none absolute inset-0"
       >
         <svg
-          className="h-full w-full text-foreground/[0.035]"
+          className="h-full w-full text-foreground/[0.02]"
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
@@ -51,11 +51,12 @@ export function PageHeader({
         </svg>
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-14">
-        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink-faint">
+      <div className="relative mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-16">
+        <p className="inline-flex items-center gap-2 rounded-full bg-foreground/[0.06] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+          <span className="size-1.5 rounded-full bg-foreground/60" aria-hidden="true" />
           {eyebrow}
         </p>
-        <h1 className="mt-2.5 max-w-4xl break-words font-heading text-h1 font-semibold uppercase tracking-[0.03em] text-foreground">
+        <h1 className="mt-4 max-w-4xl break-words font-heading text-h1 font-semibold tracking-[-0.025em] text-foreground">
           {title}
         </h1>
         {lede ? (
@@ -64,7 +65,7 @@ export function PageHeader({
           </p>
         ) : null}
         {children ? (
-          <div className="mt-5 flex flex-wrap items-center gap-2.5">{children}</div>
+          <div className="mt-6 flex flex-wrap items-center gap-2.5">{children}</div>
         ) : null}
       </div>
     </section>

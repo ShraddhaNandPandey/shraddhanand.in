@@ -151,8 +151,8 @@ export function ContactForm({
 
   if (!enabled) {
     return (
-      <div role="status" className="rounded-none border border-border bg-card p-6 text-sm leading-relaxed text-ink-muted">
-        The contact form is temporarily unavailable. You can always reach me directly by email — every inquiry sent through this page would otherwise land in my CRM.
+      <div role="status" className="rounded-xl border border-border bg-bg-subtle p-6 text-sm leading-relaxed text-ink-muted">
+        The contact form is temporarily unavailable. You can always reach me directly by email.
       </div>
     );
   }
@@ -166,7 +166,7 @@ export function ContactForm({
         aria-describedby="contact-form-status"
       >
         {/* Segmented pathway control */}
-        <div role="radiogroup" aria-label="Inquiry pathway" className="grid gap-px border border-border bg-border sm:grid-cols-3">
+        <div role="radiogroup" aria-label="Inquiry pathway" className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
           {PATHWAYS.map((item) => {
             const active = pathway === item.id;
             return (
@@ -177,10 +177,10 @@ export function ContactForm({
                 aria-checked={active}
                 onClick={() => setPathway(item.id)}
                 className={cn(
-                  "flex min-h-16 flex-col items-start justify-center gap-1 rounded-none px-4 py-3 text-left outline-none transition-colors duration-150 focus-visible:z-10 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none",
+                  "flex min-h-16 flex-col items-start justify-center gap-1 rounded-xl border px-4 py-3 text-left outline-none transition-all duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none",
                   active
-                    ? "bg-foreground text-background"
-                    : "bg-card text-ink-muted hover:bg-bg-subtle hover:text-foreground"
+                    ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                    : "border-border bg-bg-subtle/60 text-ink-muted hover:border-brand-400/60 hover:bg-card hover:text-foreground"
                 )}
               >
                 <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em]">
@@ -189,7 +189,7 @@ export function ContactForm({
                 <span
                   className={cn(
                     "text-xs leading-snug",
-                    active ? "text-background/75" : "text-ink-muted"
+                    active ? "text-primary-foreground/80" : "text-ink-muted"
                   )}
                 >
                   {item.description}
@@ -199,7 +199,7 @@ export function ContactForm({
           })}
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <FormField
             control={form.control}
             name="name"
@@ -207,7 +207,7 @@ export function ContactForm({
               <FormItem>
                 <FormLabel className="font-mono text-xs uppercase tracking-[0.1em]">Name *</FormLabel>
                 <FormControl>
-                  <Input {...field} autoComplete="name" placeholder="Your full name" className="rounded-none" />
+                  <Input {...field} aria-required="true" autoComplete="name" placeholder="Your full name" className="h-11 rounded-xl text-base sm:h-10 sm:text-sm" />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -220,7 +220,7 @@ export function ContactForm({
               <FormItem>
                 <FormLabel className="font-mono text-xs uppercase tracking-[0.1em]">Email *</FormLabel>
                 <FormControl>
-                  <Input {...field} type="email" autoComplete="email" placeholder="you@example.com" className="rounded-none" />
+                  <Input {...field} aria-required="true" type="email" autoComplete="email" placeholder="you@example.com" className="h-11 rounded-xl text-base sm:h-10 sm:text-sm" />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -233,7 +233,7 @@ export function ContactForm({
               <FormItem>
                 <FormLabel className="font-mono text-xs uppercase tracking-[0.1em]">Organization</FormLabel>
                 <FormControl>
-                  <Input {...field} autoComplete="organization" placeholder="Company or institution (optional)" className="rounded-none" />
+                  <Input {...field} autoComplete="organization" placeholder="Company or institution (optional)" className="h-11 rounded-xl text-base sm:h-10 sm:text-sm" />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -250,8 +250,9 @@ export function ContactForm({
                 <FormControl>
                   <select
                     {...field}
+                    aria-required="true"
                     aria-label={activePathway.id === "career" ? "Role of interest" : "Topic"}
-                    className="flex h-9 w-full rounded-none border border-input bg-card px-3 py-1 text-sm text-foreground outline-none transition-[color,box-shadow] focus-visible:border-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:bg-input/30"
+                    className="flex h-11 w-full rounded-xl border border-input bg-card px-3.5 py-2 text-base text-foreground outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:bg-input/30 sm:h-10 sm:text-sm"
                   >
                     <option value="">Select a topic…</option>
                     {activePathway.topics.map((topic) => (
@@ -274,7 +275,7 @@ export function ContactForm({
             <FormItem>
               <FormLabel className="font-mono text-xs uppercase tracking-[0.1em]">Subject *</FormLabel>
               <FormControl>
-                <Input {...field} placeholder="Short subject line" className="rounded-none" />
+                <Input {...field} aria-required="true" placeholder="Short subject line" className="h-11 rounded-xl text-base sm:h-10 sm:text-sm" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -288,7 +289,7 @@ export function ContactForm({
             <FormItem>
               <FormLabel className="font-mono text-xs uppercase tracking-[0.1em]">Message *</FormLabel>
               <FormControl>
-                <Textarea {...field} rows={6} placeholder="Describe your inquiry — context helps me respond concretely." className="rounded-none" />
+                <Textarea {...field} aria-required="true" rows={6} placeholder="Describe your inquiry — context helps me respond concretely." className="rounded-xl text-base sm:text-sm" />
               </FormControl>
               <div className="flex items-center justify-between gap-2">
                 <FormDescription>Between 20 and 5000 characters.</FormDescription>
@@ -313,7 +314,7 @@ export function ContactForm({
             <FormItem>
               <FormLabel className="font-mono text-xs uppercase tracking-[0.1em]">Portfolio or reference link</FormLabel>
               <FormControl>
-                <Input {...field} type="url" placeholder="https://… (optional)" className="rounded-none" />
+                <Input {...field} type="url" placeholder="https://… (optional)" className="h-11 rounded-xl text-base sm:h-10 sm:text-sm" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -339,9 +340,9 @@ export function ContactForm({
           aria-live="polite"
           className={
             submission?.kind === "error"
-              ? "flex items-start gap-2.5 rounded-none border border-error/40 bg-error-tint px-4 py-3 text-sm text-ink"
+              ? "flex items-start gap-2.5 rounded-xl border border-error/40 bg-error-tint px-4 py-3 text-sm text-ink"
               : submission?.kind === "success"
-                ? "flex items-start gap-2.5 rounded-none border border-success/40 bg-success-tint px-4 py-3 text-sm text-ink"
+                ? "flex items-start gap-2.5 rounded-xl border border-success/40 bg-success-tint px-4 py-3 text-sm text-ink"
                 : undefined
           }
         >
@@ -374,7 +375,7 @@ export function ContactForm({
         <div className="flex flex-wrap items-center gap-4">
           <Button
             type="submit"
-            className="h-11 rounded-none px-6 font-mono text-xs uppercase tracking-[0.12em]"
+            className="h-11 rounded-full px-6 text-xs font-semibold"
             disabled={form.formState.isSubmitting}
             aria-busy={form.formState.isSubmitting}
           >

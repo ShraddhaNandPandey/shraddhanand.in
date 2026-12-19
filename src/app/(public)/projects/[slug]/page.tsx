@@ -233,7 +233,7 @@ export default async function ProjectCaseStudyPage({
                 {project.gallery.map((item) => (
                   <figure
                     key={item.src}
-                    className="min-w-0 overflow-hidden rounded-none border border-border bg-card"
+                    className="fb-card min-w-0 overflow-hidden"
                   >
                     <div className="relative aspect-video w-full bg-bg-subtle">
                       <Image
@@ -278,7 +278,7 @@ export default async function ProjectCaseStudyPage({
               </h2>
               <div className="mt-4 flex flex-wrap gap-3">
                 {cs.links.map((link) => (
-                  <Button key={link.href} variant="outline" asChild className="h-auto min-h-11 max-w-full whitespace-normal rounded-none px-5 py-2.5 text-center font-mono text-xs uppercase tracking-[0.12em]">
+                  <Button key={link.href} variant="outline" asChild className="h-auto min-h-11 max-w-full whitespace-normal rounded-full px-5 py-2.5 text-center text-xs font-semibold">
                     <a href={link.href} target="_blank" rel="noopener noreferrer">
                       {link.label}
                       <ExternalLink className="size-4" aria-hidden="true" />
@@ -311,12 +311,12 @@ export default async function ProjectCaseStudyPage({
                   <Link
                     key={item.slug}
                     href={`/projects/${item.slug}`}
-                    className="group flex min-w-0 flex-col gap-2 rounded-none border border-border bg-card p-5 outline-none transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-foreground/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6"
+                    className="fb-card group flex min-w-0 flex-col gap-2 p-5 outline-none hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6"
                   >
-                    <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700 dark:text-brand-300">
                       {item.category}
                     </p>
-                    <h3 className="break-words font-heading text-h4 font-semibold uppercase tracking-[0.03em] text-foreground">
+                    <h3 className="break-words font-heading text-h4 font-semibold tracking-[-0.015em] text-foreground">
                       {item.title}
                     </h3>
                     <p className="line-clamp-2 text-sm leading-relaxed text-ink-muted">{item.summary}</p>

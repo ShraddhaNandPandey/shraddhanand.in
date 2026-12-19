@@ -39,14 +39,14 @@ export default async function ContactPage({
         ])}
       />
 
-      <section className="bg-background" aria-label="Contact form and details">
+      <section className="fb-glow-hero bg-background" aria-label="Contact form and details">
         <div className="mx-auto grid max-w-[1200px] gap-8 px-6 py-8 max-[380px]:px-4 lg:grid-cols-[minmax(0,1fr)_320px] lg:py-12">
-          <div className="min-w-0 rounded-none border border-border bg-card p-6 sm:p-8">
-            <h1 className="text-h3 font-semibold uppercase tracking-[0.04em] text-foreground">
+          <div className="fb-card min-w-0 p-6 sm:p-8">
+            <h1 className="text-h3 font-semibold tracking-[-0.02em] text-foreground">
               Send a message
             </h1>
             {settings.contactFormEnabled ? null : (
-              <div role="status" className="mt-4 rounded-none border border-warning/40 bg-warning-tint px-4 py-3 text-sm text-ink">
+              <div role="status" className="mt-4 rounded-xl border border-warning/40 bg-warning-tint px-4 py-3 text-sm text-ink">
                 The contact form is currently disabled — please reach out by email instead.
               </div>
             )}
@@ -56,8 +56,8 @@ export default async function ContactPage({
           </div>
 
           <aside className="flex min-w-0 flex-col gap-6">
-            <div className="rounded-none border border-border bg-bg-subtle p-6">
-              <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.08em] text-foreground">
+            <div className="fb-card p-6">
+              <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.08em] text-brand-700 dark:text-brand-300">
                 Direct contact
               </h3>
               <ul className="mt-4 flex flex-col gap-3 text-sm">

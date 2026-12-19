@@ -39,9 +39,8 @@ export const AVAILABILITY = [
   },
 ] as const;
 
-/** Global navigation — order per v2 §6.4; admin-managed from Phase 4. */
+/** Global navigation — focused brand routes (BrandMark links to Home). */
 export const NAV_ITEMS = [
-  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
   { label: "Research", href: "/research" },

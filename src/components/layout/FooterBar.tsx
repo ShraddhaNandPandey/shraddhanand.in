@@ -13,29 +13,29 @@ export async function FooterBar() {
   const identity = await getSiteIdentity();
 
   return (
-    <div className="mt-auto border-t border-border bg-bg-subtle/50 print:hidden">
+    <footer className="mt-auto border-t border-border bg-bg-subtle/50 print:hidden">
       <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-2.5 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-4">
         <p className="font-mono text-[11px] tracking-[0.06em] text-ink-faint">
           {identity.copyright}
         </p>
 
         <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
-          <div className="flex items-center gap-4">
-            <span className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint sm:inline-flex">
-              <kbd className="rounded-[2px] border border-border bg-card px-1.5 py-0.5 text-[10px] text-ink-muted">
+          <div className="flex items-center gap-2 sm:gap-4">
+            <span className="hidden items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint sm:inline-flex">
+              <kbd className="rounded-full border border-border bg-card px-2 py-0.5 text-[10px] text-ink-muted">
                 ⌘K
               </kbd>
               <span>Search</span>
             </span>
             <Link
               href="/privacy-policy"
-              className="inline-flex min-h-10 items-center font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-9"
+              className="inline-flex min-h-11 items-center rounded-md px-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9 sm:px-1"
             >
               Privacy
             </Link>
             <Link
               href="/terms"
-              className="inline-flex min-h-10 items-center font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-9"
+              className="inline-flex min-h-11 items-center rounded-md px-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9 sm:px-1"
             >
               Terms
             </Link>
@@ -43,6 +43,6 @@ export async function FooterBar() {
           <ThemeToggle />
         </div>
       </div>
-    </div>
+    </footer>
   );
 }

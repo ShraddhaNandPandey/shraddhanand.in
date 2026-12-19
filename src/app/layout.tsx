@@ -25,15 +25,22 @@ export const metadata: Metadata = {
   // are never trusted for metadata resolution (AD-05 R2 final, PH-11).
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE.brandName} — ${SITE.identityLine}`,
+    default: `${SITE.legalName} (${SITE.brandName}) — ${SITE.identityLine}`,
     template: `%s — ${SITE.brandName}`,
   },
   description: SITE.intro,
   applicationName: SITE.brandName,
   authors: [{ name: SITE.legalName }],
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: SITE.brandName,
+  },
 };
 
 export const viewport: Viewport = {
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#000000" },

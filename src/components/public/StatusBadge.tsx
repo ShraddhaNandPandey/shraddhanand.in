@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils";
  * and research. Semantic status tones are reserved for real status signals.
  */
 const TONES = {
-  neutral: "border-border-strong bg-bg-subtle text-foreground",
-  success: "border-success/40 bg-success-tint text-success",
-  warning: "border-warning/40 bg-warning-tint text-warning",
-  info: "border-info/40 bg-info-tint text-info",
-  muted: "border-border bg-card text-ink-muted",
+  neutral: "bg-foreground/[0.07] text-foreground",
+  success: "bg-success-tint text-success",
+  warning: "bg-warning-tint text-warning",
+  info: "bg-info-tint text-info",
+  muted: "bg-foreground/[0.05] text-ink-muted",
 } as const;
 
 export function StatusBadge({
@@ -24,7 +24,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex max-w-full items-center gap-1.5 rounded-none border px-2.5 py-1 font-mono text-[10px] font-medium uppercase leading-snug tracking-[0.12em]",
+        "inline-flex max-w-full items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase leading-snug tracking-[0.1em]",
         TONES[tone],
         className
       )}

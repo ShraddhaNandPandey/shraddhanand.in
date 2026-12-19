@@ -111,6 +111,14 @@ export function personJsonLd() {
     email: `mailto:${SITE.email}`,
     url: SITE_URL,
     sameAs: [SITE.linkedin],
+    worksFor: {
+      "@type": "Organization",
+      name: "Mazagon Dock Shipbuilders Ltd.",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Maulana Abul Kalam Azad University of Technology (MAKAUT)",
+    },
     knowsAbout: [
       "Large Language Models",
       "Retrieval-Augmented Generation",

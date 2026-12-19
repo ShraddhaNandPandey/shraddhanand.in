@@ -5,27 +5,27 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none uppercase tracking-[0.12em] text-xs font-semibold transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-xs font-semibold tracking-[0.06em] transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
   {
     variants: {
       variant: {
         default:
-          "border border-primary bg-primary text-primary-foreground hover:bg-background hover:text-foreground",
+          "border border-primary/80 bg-primary text-primary-foreground shadow-sm hover:-translate-y-0.5 hover:opacity-90 hover:shadow-e2 active:translate-y-0",
         destructive:
           "border border-destructive bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
         outline:
-          "border border-border-strong bg-transparent text-foreground hover:border-foreground hover:bg-foreground hover:text-background",
+          "border border-border-strong bg-card/60 text-foreground hover:-translate-y-0.5 hover:border-brand-400/70 hover:bg-card hover:text-foreground active:translate-y-0",
         secondary:
           "border border-border bg-secondary text-secondary-foreground hover:border-border-strong hover:bg-accent hover:text-accent-foreground",
         ghost:
           "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-brand-600 dark:text-brand-300 underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-5 py-2 has-[>svg]:px-4",
-        sm: "h-8 rounded-none gap-1.5 px-3.5 has-[>svg]:px-2.5",
-        lg: "h-12 rounded-none px-7 has-[>svg]:px-5",
-        icon: "size-9",
+        sm: "h-8 rounded-full gap-1.5 px-3.5 has-[>svg]:px-2.5",
+        lg: "h-12 rounded-full px-7 has-[>svg]:px-5",
+        icon: "size-9 rounded-full",
       },
     },
     defaultVariants: {

@@ -166,12 +166,12 @@ export function LearningExplorer({
                 return (
                   <article
                     key={entry.id}
-                    className="group flex flex-col border border-border bg-card transition-all duration-200 hover:border-foreground/50 hover:shadow-e2"
+                    className="fb-card group flex flex-col overflow-hidden hover:-translate-y-0.5"
                   >
                     {/* Top Metadata Bar */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle/40 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] sm:px-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 bg-foreground/[0.03] px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] sm:px-5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="whitespace-nowrap font-semibold tabular-nums text-foreground">
+                        <span className="whitespace-nowrap font-semibold tabular-nums text-brand-600 dark:text-brand-300">
                           DAY {String(entry.dayNumber).padStart(2, "0")}
                         </span>
                         <span className="text-border-strong" aria-hidden="true">
@@ -186,7 +186,7 @@ export function LearningExplorer({
 
                       <div className="flex flex-wrap items-center gap-2">
                         {entry.isRead ? (
-                          <span className="inline-flex items-center gap-0.5 border border-success/40 bg-success-tint px-1.5 py-0.5 text-[9px] font-semibold text-success">
+                          <span className="inline-flex items-center gap-0.5 rounded-full border border-success/40 bg-success-tint px-2 py-0.5 text-[9px] font-semibold text-success">
                             <Check className="size-2.5" aria-hidden="true" />
                             READ
                           </span>
@@ -195,7 +195,7 @@ export function LearningExplorer({
                           <span
                             title="Bookmarked"
                             aria-label="Bookmarked"
-                            className="inline-flex items-center border border-border bg-card p-1 text-foreground"
+                            className="inline-flex items-center rounded-full border border-border bg-card p-1 text-foreground"
                           >
                             <Bookmark className="size-2.5 fill-current" aria-hidden="true" />
                           </span>
@@ -204,12 +204,12 @@ export function LearningExplorer({
                           {conf.label}
                         </span>
                         {entry.accessTier === "subscriber" ? (
-                          <span className="inline-flex items-center gap-1 border border-warning/40 bg-warning-tint px-1.5 py-0.5 text-[9px] font-semibold text-warning">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-warning/40 bg-warning-tint px-2 py-0.5 text-[9px] font-semibold text-warning">
                             <Lock className="size-2.5" aria-hidden="true" />
                             PRO
                           </span>
                         ) : (
-                          <span className="border border-border bg-card px-1.5 py-0.5 text-[9px] text-ink-faint">
+                          <span className="rounded-full border border-border bg-card px-2 py-0.5 text-[9px] text-ink-faint">
                             FREE
                           </span>
                         )}
@@ -218,7 +218,7 @@ export function LearningExplorer({
 
                     {/* Concept Content */}
                     <div className="p-5 sm:p-6">
-                      <h2 className="font-heading text-xl font-semibold uppercase leading-snug tracking-[0.02em] text-foreground">
+                      <h2 className="font-heading text-xl font-semibold leading-snug tracking-[-0.015em] text-foreground">
                         <Link
                           href={`/learning/${entry.slug}`}
                           className="outline-none transition-colors hover:text-brand-600 focus-visible:underline dark:hover:text-brand-300"
@@ -228,8 +228,8 @@ export function LearningExplorer({
                       </h2>
 
                       {/* Highlighted "In Simple Words" Value Hook */}
-                      <div className="mt-3.5 border-l-2 border-foreground/75 bg-bg-subtle/60 px-4 py-3">
-                        <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+                      <div className="mt-3.5 rounded-r-xl border-l-2 border-brand-400/80 bg-bg-subtle/60 px-4 py-3">
+                        <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-brand-700 dark:text-brand-300">
                           In Simple Words
                         </p>
                         <p className="mt-1 text-sm leading-relaxed text-foreground sm:text-[15px]">
@@ -242,7 +242,7 @@ export function LearningExplorer({
                           {entry.tags.slice(0, 5).map((tag) => (
                             <span
                               key={tag}
-                              className="border border-border bg-bg-subtle px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-ink-muted"
+                              className="rounded-full bg-foreground/[0.06] px-2.5 py-0.5 font-mono text-[10px] tracking-[0.04em] text-ink-muted"
                             >
                               {tag}
                             </span>
@@ -252,10 +252,10 @@ export function LearningExplorer({
                     </div>
 
                     {/* Footer Action Strip */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-bg-subtle/40 px-4 py-3 sm:px-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 bg-foreground/[0.03] px-4 py-3 sm:px-5">
                       <Link
                         href={`/learning/${entry.slug}`}
-                        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:text-brand-600 dark:hover:text-brand-300"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 transition-colors hover:text-brand-600 dark:text-brand-300 dark:hover:text-brand-200"
                       >
                         <span>
                           {entry.isLocked ? "Preview Subscriber Note" : "Read Full Breakdown"}
@@ -278,9 +278,9 @@ export function LearningExplorer({
               })}
             </div>
           ) : hasFilters ? (
-            <div className="flex flex-col items-center justify-center border border-border bg-card px-6 py-12 text-center">
+            <div className="fb-card flex flex-col items-center justify-center px-6 py-12 text-center">
               <Search className="size-6 text-ink-faint" aria-hidden="true" />
-              <p className="mt-3 font-heading text-base font-semibold uppercase text-foreground">
+              <p className="mt-3 font-heading text-base font-semibold text-foreground">
                 No matching concepts
               </p>
               <p className="mt-1 max-w-md text-sm text-ink-muted">
@@ -289,7 +289,7 @@ export function LearningExplorer({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-5 inline-flex h-10 items-center border border-foreground bg-foreground px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-transparent hover:text-foreground"
+                className="mt-5 inline-flex h-10 items-center rounded-full border border-primary bg-primary px-5 text-xs font-semibold text-primary-foreground transition-all hover:brightness-105"
               >
                 Clear filters
               </button>
@@ -311,8 +311,8 @@ export function LearningExplorer({
         {/* Right Sticky Rail: Live Streak + Compact Activity Matrix + Membership Card */}
         <aside className="grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 lg:sticky lg:top-20 lg:flex lg:flex-col">
           {/* Streak & Consistency Tracker Card */}
-          <div className="border border-border bg-card">
-            <div className="flex items-center justify-between border-b border-border bg-bg-subtle px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
+          <div className="fb-card overflow-hidden">
+            <div className="flex items-center justify-between border-b border-border bg-bg-subtle/70 px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
               <span className="inline-flex items-center gap-1.5 text-foreground">
                 <Flame className="size-3.5 text-warning" aria-hidden="true" />
                 LEARNING STREAK

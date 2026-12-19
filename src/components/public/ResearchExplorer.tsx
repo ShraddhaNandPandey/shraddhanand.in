@@ -86,7 +86,7 @@ export function ResearchExplorer({
             return (
               <article
                 key={entry.slug}
-                className="group relative flex min-w-0 flex-col overflow-hidden border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/50 hover:shadow-e2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="fb-card group relative flex min-w-0 flex-col overflow-hidden hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <Link
                   href={`/research/${entry.slug}`}
@@ -99,10 +99,10 @@ export function ResearchExplorer({
                     title={entry.title}
                     className="h-full w-full border-b-0"
                   />
-                  <span className="pointer-events-none absolute left-3 top-3 border border-border-strong/70 bg-card/85 px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums tracking-[0.14em] text-foreground backdrop-blur-md">
+                  <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-border-strong/70 bg-card/90 px-2.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums tracking-[0.12em] text-brand-700 backdrop-blur-md dark:text-brand-300">
                     {idxLabel}
                   </span>
-                  <span className="pointer-events-none absolute right-3 top-3 border border-border-strong/70 bg-card/85 px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-foreground backdrop-blur-md">
+                  <span className="pointer-events-none absolute right-3 top-3 rounded-full border border-border-strong/70 bg-card/90 px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-foreground backdrop-blur-md">
                     {entry.publicationLabel}
                   </span>
                 </Link>

@@ -75,19 +75,19 @@ export function CopyEmailBar({ email }: { email: string }) {
   };
 
   return (
-    <div className="inline-flex w-full items-stretch border border-border bg-card sm:max-w-xs">
+    <div className="inline-flex w-full items-stretch overflow-hidden rounded-full border border-border bg-card shadow-e1 sm:max-w-xs">
       <a
         href={`mailto:${email}`}
-        className="flex min-h-10 min-w-0 flex-1 items-center gap-2 px-3 font-mono text-xs tracking-[0.02em] text-ink-muted transition-colors hover:bg-bg-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        className="flex min-h-10 min-w-0 flex-1 items-center gap-2 px-3.5 font-mono text-xs tracking-[0.02em] text-ink-muted transition-colors hover:bg-bg-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
-        <Mail className="size-3.5 shrink-0 text-ink-faint" aria-hidden="true" />
+        <Mail className="size-3.5 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
         <span className="truncate">{email}</span>
       </a>
       <button
         type="button"
         onClick={copy}
         aria-label={copied ? "Email copied to clipboard" : "Copy email address"}
-        className="inline-flex min-h-10 shrink-0 items-center gap-1.5 border-l border-border bg-bg-subtle px-3 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted transition-colors hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        className="inline-flex min-h-10 shrink-0 items-center gap-1.5 border-l border-border bg-bg-subtle px-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-muted transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         {copied ? (
           <>
@@ -119,7 +119,7 @@ export function BackToTopButton() {
       type="button"
       onClick={scrollToTop}
       aria-label="Scroll back to top"
-      className="inline-flex min-h-10 items-center gap-1.5 border border-border bg-card px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted transition-colors hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-8"
+      className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border bg-card px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-muted transition-colors hover:border-brand-400/60 hover:bg-brand-400/10 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 dark:hover:text-brand-300 sm:min-h-8"
     >
       <ArrowUp className="size-3" aria-hidden="true" />
       Top

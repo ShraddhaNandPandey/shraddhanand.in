@@ -56,15 +56,16 @@ export default async function AboutPage() {
       <JsonLd data={personJsonLd()} />
 
       {/* Section 1: Introduction + HR-Ready Identity Dossier */}
-      <section aria-labelledby="introduction" className="bg-background">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] items-start gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1.35fr)_340px] lg:gap-12 lg:py-14">
+      <section aria-labelledby="introduction" className="fb-glow-hero relative overflow-hidden bg-background">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] items-start gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1.35fr)_340px] lg:gap-12 lg:py-16">
           <div className="flex flex-col gap-4">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-faint">
-              01 // About
+            <p className="inline-flex w-fit items-center gap-2 rounded-full bg-foreground/[0.06] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+              <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+              About
             </p>
             <h1
               id="introduction"
-              className="font-heading text-h2 font-semibold uppercase tracking-[0.03em] text-foreground"
+              className="font-heading text-h1 font-semibold tracking-[-0.025em] text-foreground"
             >
               Engineering approach
             </h1>
@@ -74,14 +75,14 @@ export default async function AboutPage() {
               Mazagon Dock Shipbuilders Ltd. alongside production Python and Next.js systems.
             </p>
 
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-brand-700 dark:text-brand-300">
               I explore, I engineer, I build.
             </p>
 
             <div className="mt-2 flex flex-wrap items-center gap-2.5 border-t border-border pt-5">
               <Button
                 asChild
-                className="h-10 rounded-none border border-foreground bg-foreground px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-background hover:bg-transparent hover:text-foreground"
+                className="h-10 rounded-full px-5 text-xs font-semibold"
               >
                 <Link href="/resume">
                   <Download className="size-3.5" aria-hidden="true" />
@@ -91,7 +92,7 @@ export default async function AboutPage() {
               <Button
                 variant="outline"
                 asChild
-                className="h-10 rounded-none border-border-strong px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
+                className="h-10 rounded-full px-5 text-xs font-semibold"
               >
                 <Link href="/experience">
                   Experience
@@ -101,7 +102,7 @@ export default async function AboutPage() {
               <Button
                 variant="ghost"
                 asChild
-                className="h-10 rounded-none border border-border px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted hover:border-foreground hover:bg-transparent hover:text-foreground"
+                className="h-10 rounded-full border border-border px-5 text-xs font-semibold text-ink-muted hover:border-brand-400/60 hover:bg-card hover:text-foreground"
               >
                 <Link href="/contact?type=career">Contact</Link>
               </Button>
@@ -109,29 +110,23 @@ export default async function AboutPage() {
           </div>
 
           {/* Right: Structured Technical Identity Card */}
-          <aside className="relative min-w-0 border border-border bg-card">
+          <aside className="fb-card relative min-w-0 overflow-hidden">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -left-px -top-px size-2 border-l border-t border-foreground/60"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-brand-300 via-brand-500 to-brand-600/40"
             />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-px -top-px size-2 border-r border-t border-foreground/60"
-            />
-            <div className="flex items-center justify-between border-b border-border bg-bg-subtle px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+            <div className="flex items-center justify-between border-b border-border bg-bg-subtle/70 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
               <span>IDENTITY // 01</span>
-              <span className="inline-flex items-center gap-1.5 text-success">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success-tint px-2 py-0.5 text-success">
                 <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
                 OPEN TO ROLES
               </span>
             </div>
 
             <div className="flex items-center gap-4 border-b border-border p-5">
-              <div className="flex size-14 shrink-0 items-center justify-center border border-border-strong bg-bg-subtle">
-                <BrandMark variant="mark" size={38} />
-              </div>
+              <BrandMark variant="mark" size={46} />
               <div className="min-w-0">
-                <p className="truncate font-heading text-sm font-semibold uppercase tracking-[0.06em] text-foreground">
+                <p className="truncate font-heading text-sm font-semibold tracking-[-0.01em] text-foreground">
                   {identity.legalName}
                 </p>
                 <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">
@@ -174,16 +169,17 @@ export default async function AboutPage() {
       </section>
 
       {/* Section 2: Career Objectives */}
-      <section aria-labelledby="objectives" className="border-y border-border bg-bg-subtle">
-        <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-14">
+      <section aria-labelledby="objectives" className="border-y border-border bg-bg-subtle/60">
+        <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-faint">
-                02 // Direction
+              <p className="inline-flex w-fit items-center gap-2 rounded-full bg-foreground/[0.06] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                <span className="size-1.5 rounded-full bg-foreground/60" aria-hidden="true" />
+                Direction
               </p>
               <h2
                 id="objectives"
-                className="mt-1 font-heading text-h2 font-semibold uppercase tracking-[0.03em] text-foreground"
+                className="mt-3 font-heading text-h2 font-semibold tracking-[-0.02em] text-foreground"
               >
                 Career objectives
               </h2>
@@ -193,13 +189,15 @@ export default async function AboutPage() {
             </p>
           </div>
 
-          <div className="mt-6 grid gap-px border border-border bg-border md:grid-cols-2">
-            <article className="flex min-w-0 flex-col bg-card p-4 sm:p-6">
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+            <article className="fb-card flex min-w-0 flex-col p-5 sm:p-6">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-heading text-base font-semibold uppercase tracking-[0.04em] text-foreground">
+                <h3 className="font-heading text-lg font-semibold tracking-[-0.015em] text-foreground">
                   Employment
                 </h3>
-                <span className="font-mono text-[10px] tabular-nums text-ink-faint">01</span>
+                <span className="rounded-full bg-foreground/[0.06] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums text-ink-muted">
+                  01
+                </span>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
                 Full-time roles building and operating practical AI systems — from enterprise RAG
@@ -210,12 +208,14 @@ export default async function AboutPage() {
               </div>
             </article>
 
-            <article className="flex min-w-0 flex-col bg-card p-4 sm:p-6">
+            <article className="fb-card flex min-w-0 flex-col p-5 sm:p-6">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-heading text-base font-semibold uppercase tracking-[0.04em] text-foreground">
+                <h3 className="font-heading text-lg font-semibold tracking-[-0.015em] text-foreground">
                   Freelance
                 </h3>
-                <span className="font-mono text-[10px] tabular-nums text-ink-faint">02</span>
+                <span className="rounded-full bg-foreground/[0.06] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums text-ink-muted">
+                  02
+                </span>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
                 Selected engagements: AI applications, RAG systems, document intelligence, AI
@@ -231,19 +231,19 @@ export default async function AboutPage() {
 
       {/* Section 3: Balanced Skills & Capabilities Matrix */}
       <section id="skills" aria-labelledby="skills-heading" className="bg-background">
-        <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-14">
+        <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex size-9 shrink-0 items-center justify-center border border-border-strong bg-bg-subtle text-foreground">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-foreground/[0.06] text-foreground">
                 <Layers className="size-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-faint">
-                  03 // Capability Matrix
+                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-brand-700 dark:text-brand-300">
+                  Capability Matrix
                 </p>
                 <h2
                   id="skills-heading"
-                  className="font-heading text-h2 font-semibold uppercase tracking-[0.03em] text-foreground"
+                  className="font-heading text-h2 font-semibold tracking-[-0.02em] text-foreground"
                 >
                   Skills &amp; capabilities
                 </h2>
@@ -251,14 +251,14 @@ export default async function AboutPage() {
             </div>
             <Link
               href="/flight"
-              className="inline-flex items-center gap-1.5 border border-border bg-card px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted transition-colors hover:border-foreground hover:text-foreground"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:border-brand-400/60 hover:text-foreground"
             >
               <Compass className="size-3.5" aria-hidden="true" />
               <span>Interactive Simulation</span>
             </Link>
           </div>
 
-          <div className="mt-6 grid gap-px border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {SKILL_GROUPS.map((group, idx) => {
               const isLast = idx === SKILL_GROUPS.length - 1;
               const mdSpan = isLast && SKILL_GROUPS.length % 2 === 1 ? "md:col-span-2" : "";
@@ -270,12 +270,12 @@ export default async function AboutPage() {
                     : "lg:col-span-1"
                 : "";
               return (
-                <article key={group.name} className={`flex min-w-0 flex-col bg-card p-5 ${mdSpan} ${lgSpan}`}>
-                  <div className="flex items-center justify-between gap-2 border-b border-border pb-2.5">
-                    <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.06em] text-foreground">
+                <article key={group.name} className={`fb-card flex min-w-0 flex-col p-5 sm:p-6 ${mdSpan} ${lgSpan}`}>
+                  <div className="flex items-center justify-between gap-2 border-b border-border/80 pb-3">
+                    <h3 className="font-heading text-sm font-semibold tracking-[-0.01em] text-foreground">
                       {group.name}
                     </h3>
-                    <span className="shrink-0 font-mono text-[10px] tabular-nums text-ink-faint">
+                    <span className="shrink-0 font-mono text-[10.5px] tabular-nums text-ink-faint">
                       {String(idx + 1).padStart(2, "0")} · {String(group.skills.length).padStart(2, "0")}
                     </span>
                   </div>
@@ -283,7 +283,7 @@ export default async function AboutPage() {
                     {group.skills.map((skill) => (
                       <li
                         key={skill}
-                        className="inline-flex items-center border border-border bg-bg-subtle px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-foreground"
+                        className="inline-flex items-center rounded-full bg-foreground/[0.06] px-2.5 py-1 font-mono text-[10.5px] font-medium tracking-[0.03em] text-foreground"
                       >
                         {skill}
                       </li>
@@ -297,19 +297,19 @@ export default async function AboutPage() {
       </section>
 
       {/* Section 4: Education & Activities */}
-      <section id="education" aria-labelledby="education-heading" className="border-t border-border bg-bg-subtle">
-        <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-14">
+      <section id="education" aria-labelledby="education-heading" className="border-t border-border bg-bg-subtle/60">
+        <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-16">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center border border-border-strong bg-card text-foreground">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-foreground/[0.06] text-foreground">
               <GraduationCap className="size-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-faint">
-                04 // Credentials
+              <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-brand-700 dark:text-brand-300">
+                Credentials
               </p>
               <h2
                 id="education-heading"
-                className="font-heading text-h2 font-semibold uppercase tracking-[0.03em] text-foreground"
+                className="font-heading text-h2 font-semibold tracking-[-0.02em] text-foreground"
               >
                 Education &amp; training
               </h2>
@@ -324,13 +324,13 @@ export default async function AboutPage() {
             <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
               Activities &amp; leadership
             </h3>
-            <div className="mt-4 grid gap-px border border-border bg-border md:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-3">
               {ACTIVITIES.map((activity, idx) => (
-                <article key={activity.name} className="bg-card p-5">
-                  <p className="font-mono text-[10px] tabular-nums text-ink-faint">
+                <article key={activity.name} className="fb-card p-5 sm:p-6">
+                  <p className="font-mono text-[10.5px] font-semibold tabular-nums text-brand-700 dark:text-brand-300">
                     {String(idx + 1).padStart(2, "0")}
                   </p>
-                  <h4 className="mt-1.5 font-heading text-sm font-semibold uppercase tracking-[0.02em] text-foreground">
+                  <h4 className="mt-1.5 font-heading text-base font-semibold tracking-[-0.01em] text-foreground">
                     {activity.name}
                   </h4>
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{activity.role}</p>

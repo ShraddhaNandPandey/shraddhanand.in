@@ -2,6 +2,7 @@ import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
 import { FooterBar } from "@/components/layout/FooterBar";
 import { FooterGate, FooterBarGate } from "@/components/layout/FooterGate";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { PageTransitionShell } from "@/components/layout/PageTransitionShell";
 import { PageViewTracker } from "@/components/layout/PageViewTracker";
 import { PublicNav } from "@/components/layout/PublicNav";
@@ -78,7 +79,7 @@ export default async function PublicLayout({
   }
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -105,6 +106,7 @@ export default async function PublicLayout({
         <FooterBar />
       </FooterBarGate>
       <CommandPalette entries={paletteEntries} email={identity.email} />
+      <MobileBottomNav />
       <SiteDronePilot />
       <PageViewTracker />
     </div>

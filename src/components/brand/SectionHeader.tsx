@@ -29,20 +29,17 @@ export function SectionHeader({
       )}
     >
       {eyebrow ? (
-        <p className="inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">
+        <p className="inline-flex w-fit items-center gap-2 rounded-full bg-foreground/[0.06] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
           <span
             aria-hidden="true"
-            className="h-px w-5 shrink-0 bg-foreground/45"
+            className="size-1.5 shrink-0 rounded-full bg-foreground/60"
           />
-          <span aria-hidden="true" className="shrink-0 text-foreground/45">
-            {"//"}
-          </span>
           <span>{eyebrow}</span>
         </p>
       ) : null}
       <h2
         id={headingId}
-        className="text-h2 font-semibold uppercase tracking-[0.04em] break-words text-balance text-foreground"
+        className="text-h2 font-semibold tracking-[-0.02em] break-words text-balance text-foreground"
       >
         {title}
       </h2>

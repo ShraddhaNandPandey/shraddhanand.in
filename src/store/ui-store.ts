@@ -20,6 +20,8 @@ type UiState = {
   setLearningTierFilter: (filter: LearningTierFilter) => void;
   learningAuthOpen: boolean;
   setLearningAuthOpen: (open: boolean) => void;
+  droneAirborne: boolean;
+  setDroneAirborne: (airborne: boolean) => void;
 };
 
 export const useUiStore = create<UiState>((set) => ({
@@ -33,4 +35,6 @@ export const useUiStore = create<UiState>((set) => ({
   setLearningTierFilter: (filter) => set({ learningTierFilter: filter }),
   learningAuthOpen: false,
   setLearningAuthOpen: (open) => set({ learningAuthOpen: open }),
+  droneAirborne: false,
+  setDroneAirborne: (airborne) => set({ droneAirborne: airborne }),
 }));

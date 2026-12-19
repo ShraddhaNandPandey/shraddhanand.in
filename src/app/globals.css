@@ -78,18 +78,19 @@
   --color-info: var(--info);
   --color-info-tint: var(--info-tint);
 
-  /* Sharp aerospace radius tokens */
-  --radius-sm: 0px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 2px;
+  /* Firebase-inspired smooth radius tokens */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
 }
 
-/* Elevation — crisp dark/monochrome shadows */
+/* Elevation — soft Firebase dark-charcoal depth & warm ambient glow */
 @theme {
-  --shadow-e1: 0 1px 2px rgba(0, 0, 0, 0.12);
-  --shadow-e2: 0 8px 24px rgba(0, 0, 0, 0.28);
-  --shadow-e3: 0 16px 48px rgba(0, 0, 0, 0.45);
+  --shadow-e1: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-e2: 0 10px 30px -8px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --shadow-e3: 0 22px 56px -12px rgba(0, 0, 0, 0.42);
+  --shadow-glow: 0 0 32px -8px rgba(255, 255, 255, 0.14);
   --animate-float: float 6s ease-in-out infinite alternate;
   --animate-float-slow: float 8s ease-in-out infinite alternate-reverse;
 
@@ -120,139 +121,139 @@
 }
 
 :root {
-  --radius: 0px;
+  --radius: 1rem;
 
-  /* Aerospace Daylight Blueprint — bright ceramic & cool titanium surfaces */
-  --background: #f8f9fb;
-  --foreground: #0b1220;
+  /* Full Pure Black & White — Light Mode */
+  --background: #ffffff;
+  --foreground: #000000;
   --card: #ffffff;
-  --card-foreground: #0b1220;
+  --card-foreground: #000000;
   --popover: #ffffff;
-  --popover-foreground: #0b1220;
-  --primary: #0f172a;
+  --popover-foreground: #000000;
+  --primary: #000000;
   --primary-foreground: #ffffff;
-  --secondary: #eef2f7;
-  --secondary-foreground: #0f172a;
-  --muted: #eff2f6;
-  --muted-foreground: #475569;
-  --accent: #e8eef7;
-  --accent-foreground: #0f172a;
-  --destructive: #dc2626;
-  --border: #dde3ec;
-  --input: #d5dce6;
-  --ring: #2563eb;
+  --secondary: #f2f2f2;
+  --secondary-foreground: #000000;
+  --muted: #f5f5f5;
+  --muted-foreground: #525252;
+  --accent: #ebebeb;
+  --accent-foreground: #000000;
+  --destructive: #000000;
+  --border: rgba(0, 0, 0, 0.08);
+  --input: rgba(0, 0, 0, 0.14);
+  --ring: #000000;
 
-  --bg-subtle: #eff2f6;
-  --bg-tint: #e8eef7;
-  --ink: #0b1220;
-  --ink-muted: #475569;
-  --ink-faint: #64748b;
-  --border-strong: #b8c4d6;
+  --bg-subtle: #f5f5f5;
+  --bg-tint: #ececec;
+  --ink: #000000;
+  --ink-muted: #4a4a4a;
+  --ink-faint: #666666;
+  --border-strong: rgba(0, 0, 0, 0.16);
 
-  /* Aerospace blueprint steel-cobalt scale (bright & airy in light mode) */
-  --brand-50: #f0f6ff;
-  --brand-100: #e0edff;
-  --brand-200: #c2dafc;
-  --brand-300: #93bbf8;
-  --brand-400: #6096f2;
-  --brand-500: #3b76e8;
-  --brand-600: #1d4ed8;
-  --brand-700: #1e40af;
-  --brand-800: #1e3a8a;
-  --brand-900: #172554;
-  --brand-950: #0b1220;
+  /* Pure Monochrome Scale */
+  --brand-50: #fafafa;
+  --brand-100: #f5f5f5;
+  --brand-200: #e5e5e5;
+  --brand-300: #d4d4d4;
+  --brand-400: #737373;
+  --brand-500: #525252;
+  --brand-600: #262626;
+  --brand-700: #171717;
+  --brand-800: #0a0a0a;
+  --brand-900: #000000;
+  --brand-950: #000000;
 
-  /* Status tones — WCAG 2.1 AA (4.5:1) against tint chips */
+  /* Pure Monochrome Status Tones + Subtle Green for Live/Active Signals Only */
   --success: #15803d;
   --success-tint: #f0fdf4;
-  --warning: #b45309;
-  --warning-tint: #fffbeb;
-  --error: #b91c1c;
-  --error-tint: #fef2f2;
-  --info: #1d4ed8;
-  --info-tint: #eff6ff;
+  --warning: #000000;
+  --warning-tint: #f2f2f2;
+  --error: #000000;
+  --error-tint: #ececec;
+  --info: #000000;
+  --info-tint: #f2f2f2;
 
-  --chart-1: #1d4ed8;
-  --chart-2: #3b82f6;
-  --chart-3: #64748b;
-  --chart-4: #94a3b8;
-  --chart-5: #cbd5e1;
+  --chart-1: #000000;
+  --chart-2: #404040;
+  --chart-3: #737373;
+  --chart-4: #a3a3a3;
+  --chart-5: #d4d4d4;
 
-  --sidebar: #f1f5f9;
-  --sidebar-foreground: #0b1220;
-  --sidebar-primary: #1d4ed8;
+  --sidebar: #f5f5f5;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #000000;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e2e8f0;
-  --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: #dde3ec;
-  --sidebar-ring: #2563eb;
+  --sidebar-accent: #e5e5e5;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #e2e2e2;
+  --sidebar-ring: #000000;
 }
 
 .dark {
-  /* SpaceX obsidian aerospace theme */
+  /* Full Pure Black & White — Dark Mode */
   --background: #000000;
   --foreground: #ffffff;
-  --card: #0a0a0a;
+  --card: #0d0d0d;
   --card-foreground: #ffffff;
-  --popover: #0a0a0a;
+  --popover: #111111;
   --popover-foreground: #ffffff;
   --primary: #ffffff;
   --primary-foreground: #000000;
-  --secondary: #141414;
+  --secondary: #161616;
   --secondary-foreground: #ffffff;
   --muted: #111111;
-  --muted-foreground: #a1a1aa;
-  --accent: #18181b;
+  --muted-foreground: #a3a3a3;
+  --accent: #1a1a1a;
   --accent-foreground: #ffffff;
-  --destructive: #ef4444;
-  --border: #222222;
-  --input: #262626;
+  --destructive: #ffffff;
+  --border: rgba(255, 255, 255, 0.075);
+  --input: rgba(255, 255, 255, 0.14);
   --ring: #ffffff;
 
   --bg-subtle: #080808;
-  --bg-tint: #111111;
+  --bg-tint: #131313;
   --ink: #ffffff;
-  --ink-muted: #a1a1aa;
-  --ink-faint: #71717a;
-  --border-strong: #3f3f46;
+  --ink-muted: #a3a3a3;
+  --ink-faint: #8c8c8c;
+  --border-strong: rgba(255, 255, 255, 0.16);
 
-  /* Monochrome aerospace steel-white scale — 300/400 bright silver/white for dark:text-brand-* */
-  --brand-50: #fafafa;
-  --brand-100: #f4f4f5;
-  --brand-200: #e4e4e7;
-  --brand-300: #e4e4e7;
-  --brand-400: #ffffff;
-  --brand-500: #a1a1aa;
-  --brand-600: #71717a;
-  --brand-700: #3f3f46;
-  --brand-800: #27272a;
-  --brand-900: #18181b;
-  --brand-950: #09090b;
+  /* Pure Monochrome Scale */
+  --brand-50: #ffffff;
+  --brand-100: #fafafa;
+  --brand-200: #f5f5f5;
+  --brand-300: #ffffff;
+  --brand-400: #d4d4d4;
+  --brand-500: #a3a3a3;
+  --brand-600: #737373;
+  --brand-700: #525252;
+  --brand-800: #262626;
+  --brand-900: #141414;
+  --brand-950: #000000;
 
   --chart-1: #ffffff;
-  --chart-2: #d4d4d8;
-  --chart-3: #a1a1aa;
-  --chart-4: #71717a;
-  --chart-5: #3f3f46;
+  --chart-2: #d4d4d4;
+  --chart-3: #a3a3a3;
+  --chart-4: #737373;
+  --chart-5: #404040;
 
-  --sidebar: #0a0a0a;
+  --sidebar: #060606;
   --sidebar-foreground: #ffffff;
   --sidebar-primary: #ffffff;
   --sidebar-primary-foreground: #000000;
-  --sidebar-accent: #18181b;
+  --sidebar-accent: #161616;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #222222;
   --sidebar-ring: #ffffff;
 
-  /* Status tones in dark — WCAG 2.1 AA (≥ 5.8:1) */
+  /* Pure Monochrome Status Tones + Subtle Green for Live/Active Signals Only */
   --success: #4ade80;
-  --success-tint: #052e16;
-  --warning: #fbbf24;
-  --warning-tint: #451a03;
-  --error: #f87171;
-  --error-tint: #450a0a;
-  --info: #93c5fd;
-  --info-tint: #172554;
+  --success-tint: rgba(74, 222, 128, 0.10);
+  --warning: #e5e5e5;
+  --warning-tint: rgba(255, 255, 255, 0.08);
+  --error: #ffffff;
+  --error-tint: rgba(255, 255, 255, 0.12);
+  --info: #d4d4d4;
+  --info-tint: rgba(255, 255, 255, 0.08);
 }
 
 @layer base {
@@ -263,6 +264,8 @@
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
     color-scheme: light;
     scrollbar-width: thin;
     scrollbar-color: var(--border-strong) var(--bg-subtle);
@@ -270,7 +273,7 @@
 
   html.dark {
     color-scheme: dark;
-    scrollbar-color: #3f3f46 #000000;
+    scrollbar-color: #3a3a3a #000000;
   }
 
   ::-webkit-scrollbar {
@@ -288,12 +291,12 @@
 
   ::-webkit-scrollbar-thumb {
     background: var(--border-strong);
-    border-radius: 0px;
+    border-radius: 9999px;
   }
 
   .dark ::-webkit-scrollbar-thumb {
-    background: #3f3f46;
-    border-radius: 0px;
+    background: #3a3a3a;
+    border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
@@ -315,10 +318,17 @@
   body {
     @apply bg-background text-foreground;
     overflow-x: clip;
+    overscroll-behavior-y: none;
     /* Literal stacks: the next/font variables live on <body>, not :root */
     font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     font-size: 1rem;
     line-height: 1.7;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
   }
 
   /* Headings use the heading font with tight aerospace tracking */
@@ -358,19 +368,64 @@
 
 @layer components {
 
-  /* Eyebrow label — monospace uppercase aerospace telemetry style */
+  /* Eyebrow label — Firebase-inspired warm accent telemetry style */
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     line-height: 1.4;
-    font-weight: 500;
-    letter-spacing: 0.16em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ink-muted);
+    color: var(--brand-600);
   }
 
   .dark .eyebrow {
-    color: var(--ink-muted);
+    color: var(--brand-300);
+  }
+
+  /* Clean elevated surface card — relies on subtle tonal depth rather than heavy borders */
+  .fb-card {
+    border-radius: 1.25rem;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    box-shadow: var(--shadow-e1);
+    transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fb-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-e2);
+  }
+
+  /* Whisper-soft monochrome moonlight glow — pure editorial calm */
+  .fb-glow-hero {
+    background-image:
+      radial-gradient(55% 42% at 50% 0%, rgba(17, 17, 19, 0.035) 0%, transparent 72%),
+      radial-gradient(36% 40% at 86% 20%, rgba(113, 113, 122, 0.04) 0%, transparent 70%);
+  }
+
+  .dark .fb-glow-hero {
+    background-image:
+      radial-gradient(55% 44% at 50% -4%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 45%, transparent 76%),
+      radial-gradient(38% 42% at 86% 20%, rgba(255, 255, 255, 0.035) 0%, transparent 70%);
+  }
+
+  /* Monochrome platinum gradient text */
+  .fb-gradient-text {
+    background-image: linear-gradient(120deg, #111113 0%, #3f3f46 60%, #111113 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark .fb-gradient-text {
+    background-image: linear-gradient(120deg, #ffffff 0%, #d4d4d8 55%, #a1a1aa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   /* Skip-to-content link — visually hidden until focused */

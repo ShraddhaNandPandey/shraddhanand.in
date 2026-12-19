@@ -23,11 +23,11 @@ export function ProjectCard({
     overflowCount > 0 ? project.technologies.slice(5).join(", ") : undefined;
 
   return (
-    <article className="group relative flex min-w-0 flex-col overflow-hidden border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/50 hover:shadow-e2 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <article className="fb-card group relative flex min-w-0 flex-col overflow-hidden hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       {/* Top Telemetry Strip */}
-      <div className="flex items-center justify-between gap-2 border-b border-border bg-bg-subtle/40 px-4 py-2.5 sm:px-5">
-        <div className="flex min-w-0 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
-          <span className="shrink-0 font-semibold tabular-nums text-foreground">
+      <div className="flex items-center justify-between gap-2 bg-foreground/[0.03] px-4 py-2.5 sm:px-5">
+        <div className="flex min-w-0 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em]">
+          <span className="shrink-0 font-semibold tabular-nums text-brand-600 dark:text-brand-300">
             {idxLabel}
           </span>
           <span className="shrink-0 text-border-strong" aria-hidden="true">
@@ -58,8 +58,8 @@ export function ProjectCard({
       </div>
 
       {/* Content Body */}
-      <div className="flex flex-1 flex-col p-5">
-        <h2 className="font-heading text-lg font-semibold uppercase leading-snug tracking-[0.02em] text-foreground">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h2 className="font-heading text-lg font-semibold leading-snug tracking-[-0.015em] text-foreground">
           <Link
             href={`/projects/${project.slug}`}
             className="outline-none transition-colors hover:text-brand-600 focus-visible:underline dark:hover:text-brand-300"
@@ -77,7 +77,7 @@ export function ProjectCard({
           {visibleTech.map((tech) => (
             <span
               key={tech}
-              className="border border-border bg-bg-subtle px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-ink-muted"
+              className="rounded-full bg-foreground/[0.06] px-2.5 py-0.5 font-mono text-[10px] tracking-[0.04em] text-ink-muted"
             >
               {tech}
             </span>
@@ -85,7 +85,7 @@ export function ProjectCard({
           {overflowCount > 0 ? (
             <span
               title={overflowTitle}
-              className="border border-border bg-bg-subtle px-2 py-0.5 font-mono text-[10px] text-ink-faint"
+              className="rounded-full bg-foreground/[0.06] px-2.5 py-0.5 font-mono text-[10px] text-ink-faint"
             >
               +{overflowCount}
             </span>
@@ -94,10 +94,10 @@ export function ProjectCard({
       </div>
 
       {/* Unified Action Footer Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-bg-subtle/40 px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-foreground/[0.03] px-4 py-3 sm:px-5">
         <Link
           href={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground outline-none transition-colors hover:text-brand-600 focus-visible:underline dark:hover:text-brand-300"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 outline-none transition-colors hover:text-brand-600 focus-visible:underline dark:text-brand-300 dark:hover:text-brand-200"
         >
           <span>Inspect Case Study</span>
           <ArrowUpRight

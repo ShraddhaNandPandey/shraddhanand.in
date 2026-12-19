@@ -82,9 +82,9 @@ export function Timeline({ roles }: { roles: Role[] }) {
     : 0;
 
   return (
-    <div className="flex w-full min-w-0 flex-col overflow-hidden border border-border bg-card">
+    <div className="flex w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-e1">
       {/* Top Engineering Telemetry Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-border bg-bg-subtle px-3.5 py-2.5 sm:gap-3 sm:px-4 print:hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-border bg-bg-subtle/80 px-3.5 py-3 sm:gap-3 sm:px-5 print:hidden">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-foreground">
             <Terminal className="size-3.5 text-ink-faint" aria-hidden="true" />
@@ -115,17 +115,17 @@ export function Timeline({ roles }: { roles: Role[] }) {
         <div
           role="group"
           aria-label="Timeline view mode"
-          className="inline-flex gap-px border border-border bg-border"
+          className="inline-flex gap-1 rounded-full border border-border bg-card p-0.5"
         >
           <button
             type="button"
             onClick={() => setViewMode("workbench")}
             aria-pressed={viewMode === "workbench"}
             className={cn(
-              "inline-flex min-h-8 items-center gap-1.5 rounded-none px-3 font-mono text-[10px] font-medium uppercase tracking-[0.12em] transition-colors",
+              "inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors",
               viewMode === "workbench"
-                ? "bg-foreground text-background"
-                : "bg-card text-ink-muted hover:bg-bg-subtle hover:text-foreground"
+                ? "bg-primary text-primary-foreground"
+                : "text-ink-muted hover:bg-bg-subtle hover:text-foreground"
             )}
           >
             <GitCommitHorizontal className="size-3.5" aria-hidden="true" />
@@ -136,10 +136,10 @@ export function Timeline({ roles }: { roles: Role[] }) {
             onClick={() => setViewMode("log")}
             aria-pressed={viewMode === "log"}
             className={cn(
-              "inline-flex min-h-8 items-center gap-1.5 rounded-none px-3 font-mono text-[10px] font-medium uppercase tracking-[0.12em] transition-colors",
+              "inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors",
               viewMode === "log"
-                ? "bg-foreground text-background"
-                : "bg-card text-ink-muted hover:bg-bg-subtle hover:text-foreground"
+                ? "bg-primary text-primary-foreground"
+                : "text-ink-muted hover:bg-bg-subtle hover:text-foreground"
             )}
           >
             <LayoutList className="size-3.5" aria-hidden="true" />
@@ -199,7 +199,7 @@ export function Timeline({ roles }: { roles: Role[] }) {
                       <motion.span
                         layoutId="career-graph-cursor"
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-foreground"
+                        className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-brand-400"
                         transition={
                           prefersReducedMotion
                             ? { duration: 0 }
@@ -377,13 +377,13 @@ export function Timeline({ roles }: { roles: Role[] }) {
                   </div>
 
                   {/* Vertical Up / Down Step Controls (44px touch targets) */}
-                  <div className="flex shrink-0 items-center gap-px self-end border border-border bg-border sm:self-auto">
+                  <div className="flex shrink-0 items-center gap-1.5 self-end sm:self-auto">
                     <button
                       type="button"
                       onClick={() => selectRole(safeIndex - 1)}
                       disabled={safeIndex === 0}
                       aria-label="Previous role"
-                      className="inline-flex size-11 items-center justify-center rounded-none bg-card text-foreground transition-colors hover:bg-bg-subtle disabled:pointer-events-none disabled:opacity-30"
+                      className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-bg-subtle text-foreground transition-colors hover:border-brand-400/60 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-30"
                     >
                       <ChevronUp className="size-4" aria-hidden="true" />
                     </button>
@@ -392,7 +392,7 @@ export function Timeline({ roles }: { roles: Role[] }) {
                       onClick={() => selectRole(safeIndex + 1)}
                       disabled={safeIndex === roles.length - 1}
                       aria-label="Next role"
-                      className="inline-flex size-11 items-center justify-center rounded-none bg-card text-foreground transition-colors hover:bg-bg-subtle disabled:pointer-events-none disabled:opacity-30"
+                      className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-bg-subtle text-foreground transition-colors hover:border-brand-400/60 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-30"
                     >
                       <ChevronDown className="size-4" aria-hidden="true" />
                     </button>
@@ -456,10 +456,10 @@ export function Timeline({ roles }: { roles: Role[] }) {
                           onClick={() => toggleTag(tag)}
                           aria-pressed={isSelected}
                           className={cn(
-                            "inline-flex items-center rounded-[2px] border px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.06em] transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                            "inline-flex items-center rounded-full border px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.06em] transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
                             isSelected
-                              ? "border-foreground bg-foreground text-background"
-                              : "border-border bg-card text-foreground hover:border-foreground/60"
+                              ? "border-primary bg-primary text-primary-foreground"
+                              : "border-border bg-card text-foreground hover:border-brand-400/60"
                           )}
                         >
                           {tag}
@@ -578,10 +578,10 @@ export function Timeline({ roles }: { roles: Role[] }) {
                         onClick={() => toggleTag(tag)}
                         aria-pressed={isSelected}
                         className={cn(
-                          "inline-flex items-center rounded-[2px] border px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.06em] transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                          "inline-flex min-h-8 items-center rounded-full border px-3 py-1 font-mono text-[10.5px] font-medium tracking-[0.04em] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           isSelected
-                            ? "border-foreground bg-foreground text-background"
-                            : "border-border bg-bg-subtle text-foreground hover:border-foreground/60"
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border bg-bg-subtle text-foreground hover:border-brand-400/60"
                         )}
                       >
                         {tag}
@@ -656,9 +656,9 @@ export function EducationCards({ education }: { education: Education[] }) {
   if (education.length === 0) return null;
 
   return (
-    <div className="w-full min-w-0 overflow-hidden border border-border bg-card">
+    <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-e1">
       {/* Top Telemetry Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1 border-b border-border bg-bg-subtle px-3.5 py-2.5 sm:gap-3 sm:px-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1 border-b border-border bg-bg-subtle/80 px-4 py-3 sm:gap-3 sm:px-5">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:gap-3">
           <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-foreground">
             <Terminal className="size-3.5 shrink-0 text-ink-faint" aria-hidden="true" />
@@ -757,7 +757,7 @@ export function EducationCards({ education }: { education: Education[] }) {
                     aria-label={`${item.scoreLabel} ${item.score}`}
                   >
                     <div
-                      className="h-full bg-foreground transition-[width] duration-500 ease-out motion-reduce:transition-none"
+                      className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-300 transition-[width] duration-500 ease-out motion-reduce:transition-none"
                       style={{ width: `${fill}%` }}
                     />
                     <span

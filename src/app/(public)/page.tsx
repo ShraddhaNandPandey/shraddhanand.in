@@ -1,10 +1,8 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  Briefcase,
   Download,
   Flame,
-  GraduationCap,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -29,29 +27,22 @@ import { getPublishedLearningFeed } from "@/lib/learning-db";
 import type { PublicLearningEntry } from "@/lib/learning-types";
 import type { BlogPost, Project, ResearchEntry, Role, Service } from "@/lib/content/types";
 import { JsonLd, personJsonLd, routeMetadata, websiteJsonLd } from "@/lib/seo";
-import { TRUST_STRIP } from "@/lib/site";
-import type { LucideIcon } from "lucide-react";
 
 /**
- * Homepage — SpaceX-inspired aerospace minimalism:
- *  - Stark monochrome surfaces, uppercase display typography, orbital telemetry,
- *    sharp 0px/2px geometry, and crisp 1px hairlines.
- *  - Fully CMS-driven section order (falls back to Hero -> Recent Experience -> Contact).
+ * Homepage — Firebase-inspired dark obsidian & warm amber brand showcase.
+ * Fully CMS-driven section order (falls back to Hero -> Recent Experience -> Contact).
  */
 
 export async function generateMetadata(): Promise<Metadata> {
   const identity = await getSiteIdentity();
   return routeMetadata({
-    title: { absolute: `${identity.brandName} — ${identity.identityLine}` },
+    title: {
+      absolute: `${identity.legalName} (${identity.brandName}) — ${identity.identityLine}`,
+    },
     description: identity.intro,
     path: "/",
   });
 }
-
-const TRUST_ICONS: Record<(typeof TRUST_STRIP)[number]["icon"], LucideIcon> = {
-  building: Briefcase,
-  graduation: GraduationCap,
-};
 
 /* --------------------------- A. Hero --------------------------- */
 
@@ -61,9 +52,9 @@ function OrbitalBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
-      {/* Subtle aerospace telemetry coordinate grid */}
+      {/* Subtle coordinate grid */}
       <svg
-        className="absolute inset-0 size-full text-foreground/[0.045]"
+        className="absolute inset-0 size-full text-foreground/[0.025]"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -202,42 +193,50 @@ function OrbitalBackdrop() {
 function HeroSection({
   tagline,
   identityLine,
+  intro,
   latestLearning,
   learningStreak,
 }: {
   tagline: string;
   identityLine: string;
+  intro: string;
   latestLearning: PublicLearningEntry | null;
   learningStreak: number;
 }) {
   return (
     <section
       data-drone-stop="hero"
-      className="relative flex min-h-0 items-center overflow-hidden border-b border-border bg-background lg:min-h-[min(78svh,760px)]"
+      className="fb-glow-hero relative flex min-h-0 items-center overflow-hidden bg-background lg:min-h-[min(78svh,740px)]"
       aria-labelledby="hero-heading"
     >
       <OrbitalBackdrop />
 
-      <div className="relative mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6 sm:py-14 lg:py-20">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.28fr)_minmax(0,0.72fr)] lg:gap-14">
-          {/* Left — stark uppercase display headline, concise intro, rectangular CTAs */}
+      <div className="relative mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6 sm:py-14 lg:py-22">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-14">
+          {/* Left — clean display headline, borderless pill eyebrow, intro & pill CTAs */}
           <div className="relative flex min-w-0 flex-col items-start">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-ink-muted">
+            <p className="inline-flex items-center gap-2 rounded-full bg-foreground/[0.06] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+              <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
               {identityLine}
             </p>
 
             <h1
               id="hero-heading"
-              className="mt-4 max-w-3xl break-words font-heading text-display font-semibold uppercase leading-[1.05] tracking-[0.04em] text-foreground"
+              className="mt-5 max-w-3xl break-words font-heading text-display font-semibold leading-[1.06] tracking-[-0.03em] text-foreground"
             >
               {tagline}
             </h1>
 
-            <div className="mt-9 flex w-full flex-wrap items-end justify-between gap-6">
-              <div className="flex flex-wrap items-center gap-3">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+              {intro}
+            </p>
+
+            <div className="mt-7 flex w-full flex-wrap items-end justify-between gap-6 sm:mt-8">
+              <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
                 <Button
                   asChild
-                  className="group h-12 rounded-none border border-foreground bg-foreground px-5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-background transition-colors duration-150 hover:bg-background hover:text-foreground sm:px-7 sm:tracking-[0.16em]"
+                  size="lg"
+                  className="group h-12 rounded-full px-5 text-xs font-semibold active:scale-95 sm:px-7"
                 >
                   <Link href="/projects">
                     View work
@@ -250,7 +249,8 @@ function HeroSection({
                 <Button
                   variant="outline"
                   asChild
-                  className="h-12 rounded-none border border-border-strong bg-transparent px-4 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition-colors duration-150 hover:border-foreground hover:bg-foreground hover:text-background sm:px-6 sm:tracking-[0.16em]"
+                  size="lg"
+                  className="h-12 rounded-full px-4 text-xs font-semibold active:scale-95 sm:px-6"
                 >
                   <Link href="/resume">
                     <Download className="size-3.5" aria-hidden="true" />
@@ -270,62 +270,41 @@ function HeroSection({
           {/* Right — Live Daily Learning Product Showcase Card */}
           <div
             data-drone-stop="learning-card"
-            className="relative flex min-w-0 flex-col rounded-none border border-border bg-card/90 backdrop-blur-sm"
+            className="fb-card relative flex min-w-0 flex-col overflow-hidden bg-card/90 backdrop-blur-md"
           >
-            {/* Corner registration marks */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-px -top-px size-2.5 border-l border-t border-foreground/60"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-px -top-px size-2.5 border-r border-t border-foreground/60"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-px -left-px size-2.5 border-b border-l border-foreground/60"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-px -right-px size-2.5 border-b border-r border-foreground/60"
-            />
-
             {/* Top Live Signal & Streak Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-border bg-bg-subtle/60 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.14em] sm:px-5 sm:tracking-[0.16em]">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 bg-foreground/[0.03] px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.12em] sm:px-5">
               <span className="inline-flex items-center gap-2 font-semibold text-foreground">
-                <span className="relative flex size-1.5" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success/75 motion-reduce:hidden" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-success" />
-                </span>
+                <span className="size-2 rounded-full bg-success" aria-hidden="true" />
                 DAILY LEARNING
               </span>
-              <span className="inline-flex items-center gap-1 font-semibold tabular-nums text-foreground">
-                <Flame className="size-3 text-warning" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-foreground/[0.07] px-2.5 py-0.5 font-semibold tabular-nums text-foreground">
+                <Flame className="size-3" aria-hidden="true" />
                 {String(learningStreak).padStart(2, "0")} DAY STREAK
               </span>
             </div>
 
             {/* Concept Spotlight */}
-            <div className="flex flex-1 flex-col p-4 sm:p-6">
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
               {latestLearning ? (
                 <>
-                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-faint">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-brand-700 dark:text-brand-300">
                     DAY {String(latestLearning.dayNumber).padStart(2, "0")} · {latestLearning.topic}
                   </p>
-                  <h2 className="mt-2 font-heading text-lg font-semibold uppercase leading-snug tracking-[0.02em] text-foreground">
+                  <h2 className="mt-2 font-heading text-lg font-semibold leading-snug tracking-[-0.015em] text-foreground">
                     <Link
                       href={`/learning/${latestLearning.slug}`}
-                      className="outline-none transition-colors hover:text-brand-600 focus-visible:underline dark:hover:text-brand-300"
+                      className="rounded-sm outline-none transition-colors hover:text-brand-700 focus-visible:ring-2 focus-visible:ring-ring dark:hover:text-brand-300"
                     >
                       {latestLearning.title}
                     </Link>
                   </h2>
-                  <p className="mt-3 border-l-2 border-foreground/70 pl-3.5 text-sm leading-relaxed text-ink-muted">
+                  <p className="mt-3 border-l-2 border-brand-500/70 pl-3.5 text-sm leading-relaxed text-ink-muted">
                     {latestLearning.summary}
                   </p>
                   <Link
                     href={`/learning/${latestLearning.slug}`}
-                    className="group mt-5 inline-flex w-fit items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground underline-offset-4 hover:underline"
+                    className="group mt-3 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-md text-xs font-semibold text-brand-700 outline-none transition-colors hover:text-brand-600 focus-visible:ring-2 focus-visible:ring-ring dark:text-brand-300 dark:hover:text-brand-200"
                   >
                     <span>Read today&apos;s note</span>
                     <ArrowUpRight
@@ -336,52 +315,31 @@ function HeroSection({
                 </>
               ) : (
                 <>
-                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-faint">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-brand-700 dark:text-brand-300">
                     ONE CONCEPT A DAY · PLAIN ENGLISH
                   </p>
-                  <h2 className="mt-2 font-heading text-lg font-semibold uppercase leading-snug tracking-[0.02em] text-foreground">
+                  <h2 className="mt-2 font-heading text-lg font-semibold leading-snug tracking-[-0.015em] text-foreground">
                     AI, Automation &amp; Engineering Explained Simply
                   </h2>
-                  <p className="mt-3 border-l-2 border-foreground/70 pl-3.5 text-sm leading-relaxed text-ink-muted">
+                  <p className="mt-3 border-l-2 border-brand-500/70 pl-3.5 text-sm leading-relaxed text-ink-muted">
                     Daily bite-sized engineering breakdowns anyone can understand in 2 minutes.
                   </p>
                 </>
               )}
             </div>
 
-            {/* Bottom Full-Width Explore CTA */}
+            {/* Bottom Subtle Explore Link (keeps primary visual focus on Hero View Work CTA) */}
             <Link
               href="/learning"
-              className="group flex items-center justify-between border-t border-border bg-foreground px-4 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-background transition-colors hover:bg-card hover:text-foreground sm:px-5"
+              className="group flex min-h-11 items-center justify-between bg-foreground/[0.04] px-5 py-3 text-xs font-semibold text-foreground outline-none transition-colors hover:bg-foreground/[0.08] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             >
               <span>Explore Daily Learning</span>
               <ArrowRight
-                className="size-3.5 transition-transform duration-150 group-hover:translate-x-1"
+                className="size-4 text-brand-600 transition-transform duration-150 group-hover:translate-x-1 dark:text-brand-300"
                 aria-hidden="true"
               />
             </Link>
           </div>
-        </div>
-
-        {/* Bottom hairline trust strip */}
-        <div className="mt-14 border-t border-border pt-6">
-          <ul className="flex flex-wrap items-center gap-x-10 gap-y-3">
-            {TRUST_STRIP.map((item) => {
-              const Icon = TRUST_ICONS[item.icon];
-              return (
-                <li
-                  key={item.text}
-                  className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.06em] text-ink-muted"
-                >
-                  <Icon
-                    className="size-3.5 shrink-0 text-foreground"
-                    aria-hidden="true"
-                  />
-                  <span>{item.text}</span>
-                </li>
-              );
-            })}
-          </ul>
         </div>
       </div>
     </section>
@@ -422,10 +380,10 @@ function SnapshotSection() {
     <section
       data-drone-stop="snapshot"
       aria-label="Professional snapshot"
-      className="border-b border-border bg-bg-subtle"
+      className="bg-bg-subtle/50"
     >
-      <div className="mx-auto max-w-[1200px] px-6 max-[380px]:px-4">
-        <div className="grid gap-px border-x border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SNAPSHOT_TILES.map((tile) => (
             <Link
               key={tile.label}
@@ -435,12 +393,12 @@ function SnapshotSection() {
                   ? "MAZAGON DOCK · NAVAL NO-FLY ZONE"
                   : undefined
               }
-              className="focus-ring group flex flex-col justify-between gap-2 rounded-none bg-bg-subtle px-5 py-6 transition-colors hover:bg-card/80 sm:px-6 sm:py-7"
+              className="fb-card focus-ring group flex min-w-0 flex-col justify-between gap-2 p-5 hover:-translate-y-0.5 sm:p-6"
             >
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-faint transition-colors group-hover:text-foreground">
+              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-brand-600 dark:text-brand-300">
                 {tile.label}
               </span>
-              <p className="font-heading text-base font-semibold uppercase tracking-[0.03em] text-foreground">
+              <p className="font-heading text-base font-semibold tracking-[-0.015em] text-foreground">
                 {tile.primary}
               </p>
               <p className="font-mono text-xs text-ink-muted">{tile.secondary}</p>
@@ -474,7 +432,7 @@ function FeaturedProjectsSection({
           <SectionHeader eyebrow="Selected work" title={title} headingId="projects-heading" />
           <Link
             href="/projects"
-            className="focus-ring group inline-flex min-h-11 items-center gap-2 rounded-none border border-border px-4 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+            className="focus-ring group inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground/[0.06] px-4 text-xs font-semibold text-foreground transition-all hover:bg-foreground/[0.11]"
           >
             All projects
             <ArrowRight
@@ -483,7 +441,7 @@ function FeaturedProjectsSection({
             />
           </Link>
         </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {featured.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
@@ -505,14 +463,14 @@ function ExpertiseSection({ title }: { title: string }) {
     >
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <SectionHeader eyebrow="Capabilities" title={title} headingId="expertise-heading" />
-        <div className="mt-10 grid gap-px rounded-none border border-border bg-border md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
           {areas.map((area, index) => (
-            <article key={area.name} className="flex min-w-0 flex-col gap-4 bg-card p-5 sm:p-7 lg:p-8">
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-heading text-h4 uppercase tracking-[0.04em] text-foreground">
+            <article key={area.name} className="fb-card flex min-w-0 flex-col gap-4 p-5 sm:p-7 lg:p-8">
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="font-heading text-h4 tracking-[-0.015em] text-foreground">
                   {area.name}
                 </h3>
-                <span className="font-mono text-xs tracking-[0.14em] text-ink-faint">
+                <span className="rounded-full bg-foreground/[0.06] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink-muted">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
@@ -551,10 +509,10 @@ function ExperienceHighlightsSection({
     >
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeader eyebrow="Mission log" title={title} headingId="experience-heading" />
+          <SectionHeader eyebrow="Experience" title={title} headingId="experience-heading" />
           <Link
             href="/experience"
-            className="focus-ring group inline-flex min-h-11 items-center gap-2 rounded-none border border-border px-4 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition-colors duration-150 hover:border-foreground hover:bg-foreground hover:text-background"
+            className="focus-ring group inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground/[0.06] px-4 text-xs font-semibold text-foreground transition-all hover:bg-foreground/[0.11]"
           >
             Full timeline
             <ArrowRight
@@ -564,16 +522,7 @@ function ExperienceHighlightsSection({
           </Link>
         </div>
 
-        {/* Column headers for flight manifest table */}
-        <div
-          aria-hidden="true"
-          className="mt-10 hidden grid-cols-[220px_minmax(0,1fr)] gap-10 border-t border-border px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-faint md:grid"
-        >
-          <span>PERIOD // STATION</span>
-          <span>ASSIGNMENT // OPERATIONS</span>
-        </div>
-
-        <ol className="mt-8 divide-y divide-border border-y border-border md:mt-0">
+        <ol className="mt-10 grid grid-cols-1 gap-5">
           {recent.map((role) => (
             <li
               key={`${role.organization}-${role.period}`}
@@ -582,10 +531,10 @@ function ExperienceHighlightsSection({
                   ? "MAZAGON DOCK · NAVAL NO-FLY ZONE"
                   : undefined
               }
-              className="grid gap-5 py-8 transition-colors duration-150 hover:bg-bg-subtle/60 md:grid-cols-[220px_minmax(0,1fr)] md:gap-10 md:px-4"
+              className="fb-card grid grid-cols-1 gap-5 p-5 sm:p-7 md:grid-cols-[220px_minmax(0,1fr)] md:gap-10"
             >
               <div className="flex min-w-0 flex-col gap-1.5">
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-foreground">
+                <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-brand-600 dark:text-brand-300">
                   {role.period}
                 </span>
                 <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">
@@ -597,10 +546,10 @@ function ExperienceHighlightsSection({
                 <div className="flex items-start gap-3.5">
                   <CompanyLogo organization={role.organization} size="sm" />
                   <div className="min-w-0">
-                    <h3 className="font-heading text-h4 uppercase tracking-[0.04em] text-foreground">
+                    <h3 className="font-heading text-h4 tracking-[-0.015em] text-foreground">
                       {role.title}
                     </h3>
-                    <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.1em] text-ink-muted">
+                    <p className="mt-0.5 text-xs font-medium text-ink-muted">
                       {role.organization}
                     </p>
                   </div>
@@ -613,7 +562,7 @@ function ExperienceHighlightsSection({
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-2 size-1 shrink-0 bg-foreground"
+                        className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-400"
                       />
                       {item}
                     </li>
@@ -649,7 +598,7 @@ function ResearchHighlightsSection({
           <SectionHeader eyebrow="Research" title={title} headingId="research-heading" />
           <Link
             href="/research"
-            className="focus-ring group inline-flex min-h-11 items-center gap-2 rounded-none border border-border px-4 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+            className="focus-ring group inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground/[0.06] px-4 text-xs font-semibold text-foreground transition-all hover:bg-foreground/[0.11]"
           >
             All research
             <ArrowRight
@@ -661,7 +610,7 @@ function ResearchHighlightsSection({
 
         <Link
           href={`/research/${entry.slug}`}
-          className="focus-ring group mt-8 flex flex-col justify-between gap-6 rounded-none border border-border bg-card p-7 transition-colors duration-150 hover:border-foreground sm:p-8 lg:flex-row lg:items-center"
+          className="fb-card focus-ring group mt-8 flex flex-col justify-between gap-6 p-6 hover:-translate-y-0.5 sm:p-8 lg:flex-row lg:items-center"
         >
           <div className="min-w-0 max-w-2xl space-y-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -670,12 +619,12 @@ function ResearchHighlightsSection({
                 <StatusBadge key={category} label={category} tone="neutral" />
               ))}
             </div>
-            <h3 className="font-heading text-h3 uppercase tracking-[0.03em] text-foreground">
+            <h3 className="font-heading text-h3 tracking-[-0.015em] text-foreground">
               {entry.title}
             </h3>
             <p className="text-sm leading-relaxed text-ink-muted">{entry.summary}</p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-brand-700 dark:text-brand-300">
             Read overview
             <ArrowUpRight
               className="size-4 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -712,7 +661,7 @@ function ServicesSection({
           <SectionHeader eyebrow="Services" title={title} headingId="services-heading" />
           <Link
             href="/services"
-            className="focus-ring group inline-flex min-h-11 items-center gap-2 rounded-none border border-border px-4 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+            className="focus-ring group inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground/[0.06] px-4 text-xs font-semibold text-foreground transition-all hover:bg-foreground/[0.11]"
           >
             All services
             <ArrowRight
@@ -722,16 +671,16 @@ function ServicesSection({
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-px border border-border bg-border lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {shown.map((service, index) => (
             <article
               key={service.slug}
-              className="flex min-w-0 flex-col gap-3 rounded-none bg-card p-5 sm:p-6 lg:p-7"
+              className="fb-card flex min-w-0 flex-col gap-3 p-6 lg:p-7"
             >
-              <span className="font-mono text-xs font-semibold tracking-[0.14em] text-ink-faint">
+              <span className="w-fit rounded-full bg-foreground/[0.06] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink-muted">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-heading text-h4 uppercase tracking-[0.04em] text-foreground">
+              <h3 className="font-heading text-h4 tracking-[-0.015em] text-foreground">
                 {service.name}
               </h3>
               <p className="text-sm leading-relaxed text-ink-muted">{service.description}</p>
@@ -758,7 +707,7 @@ function WritingSection({ posts, title }: { posts: BlogPost[]; title: string }) 
           <SectionHeader eyebrow="Writing" title={title} headingId="writing-heading" />
           <Link
             href="/blog"
-            className="focus-ring group inline-flex min-h-11 items-center gap-2 rounded-none border border-border px-4 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+            className="focus-ring group inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground/[0.06] px-4 text-xs font-semibold text-foreground transition-all hover:bg-foreground/[0.11]"
           >
             All articles
             <ArrowRight
@@ -767,20 +716,20 @@ function WritingSection({ posts, title }: { posts: BlogPost[]; title: string }) 
             />
           </Link>
         </div>
-        <div className="mt-10 grid gap-px border border-border bg-border lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {posts.slice(0, 3).map((post) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="focus-ring group flex min-w-0 flex-col gap-3 rounded-none bg-card p-5 transition-colors duration-150 hover:bg-foreground hover:text-background sm:p-6 lg:p-7"
+              className="fb-card focus-ring group flex min-w-0 flex-col gap-3 p-6 hover:-translate-y-0.5 lg:p-7"
             >
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-faint transition-colors group-hover:text-background/70">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-600 dark:text-brand-300">
                 {post.category}
               </span>
-              <h3 className="font-heading text-h4 uppercase tracking-[0.03em] text-foreground transition-colors group-hover:text-background">
+              <h3 className="font-heading text-h4 tracking-[-0.015em] text-foreground transition-colors group-hover:text-brand-600 dark:group-hover:text-brand-300">
                 {post.title}
               </h3>
-              <p className="line-clamp-2 text-sm leading-relaxed text-ink-muted transition-colors group-hover:text-background/80">
+              <p className="line-clamp-2 text-sm leading-relaxed text-ink-muted">
                 {post.excerpt}
               </p>
             </Link>
@@ -816,32 +765,34 @@ const CTA_DOORS = [
 
 function ContactCTASection({ title }: { title: string }) {
   return (
-    <section data-drone-stop="cta" aria-labelledby="cta-heading" className="bg-background">
+    <section data-drone-stop="cta" aria-labelledby="cta-heading" className="fb-glow-hero relative overflow-hidden bg-background">
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <div className="max-w-xl">
-          <SectionHeader eyebrow="Communications" title={title} headingId="cta-heading" />
+          <SectionHeader eyebrow="Contact" title={title} headingId="cta-heading" />
         </div>
-        <div className="mt-10 grid gap-px border border-border bg-border lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {CTA_DOORS.map((door) => (
             <Link
               key={door.title}
               href={door.href}
-              className="focus-ring group flex min-w-0 flex-col justify-between gap-8 rounded-none bg-card p-5 transition-colors duration-150 hover:bg-foreground hover:text-background sm:gap-10 sm:p-6 lg:p-7"
+              className="fb-card focus-ring group flex min-w-0 flex-col justify-between gap-8 p-6 hover:-translate-y-1 sm:gap-10 lg:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-semibold tracking-[0.16em] text-ink-faint transition-colors group-hover:text-background/70">
+                <span className="rounded-full bg-foreground/[0.06] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink-muted">
                   {door.index}
                 </span>
-                <ArrowUpRight
-                  className="size-5 shrink-0 text-ink-faint transition-all duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-background"
-                  aria-hidden="true"
-                />
+                <span className="flex size-9 items-center justify-center rounded-full bg-foreground/[0.06] text-ink-muted transition-all duration-150 group-hover:bg-primary group-hover:text-primary-foreground">
+                  <ArrowUpRight
+                    className="size-4 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
               </div>
               <div>
-                <h3 className="font-heading text-base font-semibold uppercase tracking-[0.08em] text-foreground transition-colors group-hover:text-background">
+                <h3 className="font-heading text-lg font-semibold tracking-[-0.015em] text-foreground transition-colors group-hover:text-brand-600 dark:group-hover:text-brand-300">
                   {door.title}
                 </h3>
-                <p className="mt-2 text-sm text-ink-muted transition-colors group-hover:text-background/80">
+                <p className="mt-2 text-sm text-ink-muted">
                   {door.description}
                 </p>
               </div>
@@ -947,6 +898,7 @@ export default async function HomePage() {
       <HeroSection
         tagline={identity.tagline}
         identityLine={identity.identityLine}
+        intro={identity.intro}
         latestLearning={learningFeed.entries[0] ?? null}
         learningStreak={learningFeed.stats.currentStreak}
       />

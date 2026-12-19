@@ -28,7 +28,7 @@ export function ThemeToggle() {
           variant="ghost"
           size="icon"
           aria-label="Toggle color theme"
-          className="size-10 rounded-[2px] border border-transparent text-ink-muted transition-colors hover:border-border hover:bg-accent hover:text-foreground sm:size-9"
+          className="size-11 rounded-full border border-transparent text-ink-muted transition-colors hover:border-border hover:bg-card hover:text-foreground sm:size-8"
         >
           <span className="relative flex size-4 items-center justify-center">
             <Sun
@@ -54,44 +54,44 @@ export function ThemeToggle() {
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        className="min-w-40 rounded-[2px] border-border bg-popover p-1"
+        className="min-w-40 rounded-xl border-border bg-popover p-1.5 shadow-e2"
       >
         <DropdownMenuItem
           onClick={() => setTheme("light")}
-          className="rounded-[2px] font-mono text-[11px] uppercase tracking-[0.12em]"
+          className="rounded-lg text-xs font-medium"
         >
           <Sun className="size-3.5" aria-hidden="true" />
           Light
           {mounted && theme === "light" ? (
             <span
               aria-hidden="true"
-              className="ml-auto size-1.5 bg-foreground"
+              className="ml-auto size-2 rounded-full bg-brand-600 dark:bg-brand-300"
             />
           ) : null}
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => setTheme("dark")}
-          className="rounded-[2px] font-mono text-[11px] uppercase tracking-[0.12em]"
+          className="rounded-lg text-xs font-medium"
         >
           <Moon className="size-3.5" aria-hidden="true" />
           Dark
           {mounted && theme === "dark" ? (
             <span
               aria-hidden="true"
-              className="ml-auto size-1.5 bg-foreground"
+              className="ml-auto size-2 rounded-full bg-brand-600 dark:bg-brand-300"
             />
           ) : null}
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => setTheme("system")}
-          className="rounded-[2px] font-mono text-[11px] uppercase tracking-[0.12em]"
+          className="rounded-lg text-xs font-medium"
         >
           <Monitor className="size-3.5" aria-hidden="true" />
           System
           {mounted && theme === "system" ? (
             <span
               aria-hidden="true"
-              className="ml-auto size-1.5 bg-foreground"
+              className="ml-auto size-2 rounded-full bg-brand-600 dark:bg-brand-300"
             />
           ) : null}
         </DropdownMenuItem>

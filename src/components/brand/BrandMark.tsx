@@ -1,12 +1,12 @@
+import { useId } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * BrandMark — SpaceX-inspired monochrome aerospace identity:
- *  - Pure obsidian black (#000000) sharp square (rx="2") with a crisp 1px
- *    white hairline border (#FFFFFF at 25% opacity).
- *  - Bold angular geometric "S" in pure #FFFFFF paired with a sweeping
- *    orbital trajectory arc launching up and right to an apex node.
- *  - Wide-tracked uppercase aerospace wordmark (SHRADDHANAND.).
+ * BrandMark — SHRADDHANAND. flagship brand monogram & wordmark:
+ *  - Rounded obsidian squircle (rx="14") with subtle warm rim highlight.
+ *  - Bold geometric "S" in crisp white paired with a warm Firebase amber-gold
+ *    orbital trajectory arc launching up and right to an illuminated apex node.
+ *  - React `useId()` guarantees unique SVG gradient IDs across multiple instances.
  */
 
 export const BRAND_S_PATH =
@@ -28,10 +28,11 @@ export function BrandMark({
   wordmarkClassName,
   className,
 }: BrandMarkProps) {
-  const idSuffix = `${size}-${variant}`;
+  const uid = useId().replace(/:/g, "");
+  const gradId = `shr-arc-${uid}`;
 
   return (
-    <span className={cn("inline-flex items-center gap-2 sm:gap-3", className)}>
+    <span className={cn("inline-flex items-center gap-2.5", className)}>
       <svg
         width={size}
         height={size}
@@ -39,67 +40,67 @@ export function BrandMark({
         fill="none"
         role="img"
         aria-label="SHRADDHANAND. monogram"
-        className="shrink-0 transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        className="shrink-0 transition-transform duration-200 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       >
         <defs>
           <linearGradient
-            id={`shr-arc-${idSuffix}`}
+            id={gradId}
             x1="15"
             y1="55"
             x2="56"
             y2="9"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.18" />
-            <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.75" />
+            <stop offset="0%" stopColor="#71717A" stopOpacity="0.25" />
+            <stop offset="55%" stopColor="#D4D4D8" stopOpacity="0.82" />
             <stop offset="100%" stopColor="#FFFFFF" stopOpacity="1" />
           </linearGradient>
         </defs>
 
-        {/* Obsidian aerospace square with crisp 1px hairline border */}
-        <rect width="64" height="64" rx="2" fill="#000000" />
+        {/* Pure black squircle badge with white hairline rim */}
+        <rect width="64" height="64" rx="14" fill="#000000" />
         <rect
-          x="0.5"
-          y="0.5"
-          width="63"
-          height="63"
-          rx="1.5"
+          x="0.75"
+          y="0.75"
+          width="62.5"
+          height="62.5"
+          rx="13.25"
           stroke="#FFFFFF"
-          strokeOpacity="0.25"
-          strokeWidth="1"
+          strokeOpacity="0.24"
+          strokeWidth="1.5"
         />
 
-        {/* Bold angular geometric "S" */}
+        {/* Bold geometric "S" */}
         <path
           d={BRAND_S_PATH}
           stroke="#FFFFFF"
           strokeWidth="4.8"
-          strokeLinecap="square"
-          strokeLinejoin="miter"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
 
-        {/* Sweeping SpaceX-style orbital trajectory arc */}
+        {/* Sweeping platinum-to-white orbital trajectory arc */}
         <path
-          d="M15 55 C39 54 53 38 56 9.5"
-          stroke={`url(#shr-arc-${idSuffix})`}
-          strokeWidth="2.4"
-          strokeLinecap="butt"
+          d="M15 54 C39 53 53 38 55 11"
+          stroke={`url(#${gradId})`}
+          strokeWidth="2.8"
+          strokeLinecap="round"
         />
 
-        {/* Orbital apex telemetry point */}
-        <rect x="54.2" y="7.5" width="3.2" height="3.2" fill="#FFFFFF" />
+        {/* Illuminated orbital apex node */}
+        <circle cx="55" cy="10.5" r="2.5" fill="#FFFFFF" />
       </svg>
 
       {variant === "lockup" ? (
         <span
           className={cn(
-            "font-heading font-semibold uppercase tracking-[0.12em] whitespace-nowrap text-foreground select-none sm:tracking-[0.22em]",
+            "font-heading text-xs font-semibold uppercase tracking-[0.11em] whitespace-nowrap text-foreground select-none sm:text-[13px] sm:tracking-[0.14em]",
             wordmarkClassName
           )}
-          style={{ fontSize: `clamp(11px, ${size * 0.52}px, 5vw)`, lineHeight: 1 }}
+          style={{ lineHeight: 1 }}
         >
           SHRADDHANAND
-          <span className="text-foreground/55">.</span>
+          <span className="text-brand-600 dark:text-brand-300">.</span>
         </span>
       ) : null}
     </span>
