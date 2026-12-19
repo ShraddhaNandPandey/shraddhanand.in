@@ -4,12 +4,24 @@ import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 /**
- * AD-06 `storage` adapter — local disk with validated uploads.
- * Production swap: Supabase Storage by re-implementing this module (same
- * interface); MediaAsset rows keep storage keys either way.
+ * AD-06 `storage` adapter — local disk in development, Supabase Storage in
+ * production when `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set.
+ * MediaAsset rows keep storage keys either way.
  */
 
 export const UPLOAD_ROOT = path.join(process.cwd(), "uploads");
+
+function getSupabaseStorageConfig(): { url: string; serviceRoleKey: string; bucket: string } | null {
+  const url = process.env.SUPABASE_URL?.trim().replace(/\/+$/, "");
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!url || !serviceRoleKey) return null;
+  const bucket = process.env.SUPABASE_STORAGE_BUCKET?.trim() || "portfolio-media";
+  return { url, serviceRoleKey, bucket };
+}
+
+function encodeStorageKey(storageKey: string): string {
+  return storageKey.split("/").map((segment) => encodeURIComponent(segment)).join("/");
+}
 
 export const STORAGE_FOLDERS = ["profile", "projects", "research", "blog", "resume", "misc"] as const;
 export type StorageFolder = (typeof STORAGE_FOLDERS)[number];
@@ -126,8 +138,27 @@ export async function saveUpload(
   const folder = input.folder as StorageFolder;
   const storageKey = `${folder}/${randomUUID()}.${info.extension}`;
   const target = storagePath(storageKey);
-  await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, input.bytes);
+  const supabase = getSupabaseStorageConfig();
+  if (supabase) {
+    const endpoint = `${supabase.url}/storage/v1/object/${encodeURIComponent(supabase.bucket)}/${encodeStorageKey(storageKey)}`;
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${supabase.serviceRoleKey}`,
+        apikey: supabase.serviceRoleKey,
+        "Content-Type": info.detectedMime,
+        "x-upsert": "true",
+      },
+      body: Buffer.from(input.bytes),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!res.ok) {
+      throw new Error(`Supabase Storage upload failed (${res.status}).`);
+    }
+  } else {
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, input.bytes);
+  }
   return {
     storageKey,
     detectedMime: info.detectedMime,
@@ -139,6 +170,22 @@ export async function saveUpload(
 
 export async function removeUpload(storageKey: string): Promise<void> {
   const target = storagePath(storageKey);
+  const supabase = getSupabaseStorageConfig();
+  if (supabase) {
+    const endpoint = `${supabase.url}/storage/v1/object/${encodeURIComponent(supabase.bucket)}/${encodeStorageKey(storageKey)}`;
+    const res = await fetch(endpoint, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${supabase.serviceRoleKey}`,
+        apikey: supabase.serviceRoleKey,
+      },
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!res.ok && res.status !== 404) {
+      throw new Error(`Supabase Storage delete failed (${res.status}).`);
+    }
+    return;
+  }
   if (existsSync(target)) {
     await unlink(target);
   }
@@ -146,6 +193,22 @@ export async function removeUpload(storageKey: string): Promise<void> {
 
 export async function readUpload(storageKey: string): Promise<Uint8Array> {
   const target = storagePath(storageKey);
+  const supabase = getSupabaseStorageConfig();
+  if (supabase) {
+    const endpoint = `${supabase.url}/storage/v1/object/${encodeURIComponent(supabase.bucket)}/${encodeStorageKey(storageKey)}`;
+    const res = await fetch(endpoint, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${supabase.serviceRoleKey}`,
+        apikey: supabase.serviceRoleKey,
+      },
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!res.ok) {
+      throw new Error(`Supabase Storage read failed (${res.status}).`);
+    }
+    return new Uint8Array(await res.arrayBuffer());
+  }
   const buffer = await readFile(target);
   return new Uint8Array(buffer);
 }
