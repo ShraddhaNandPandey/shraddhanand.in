@@ -121,14 +121,16 @@ export function ResumeManager({ rows }: { rows: ResumeRow[] }) {
           <ul className="mt-3 flex flex-col gap-2">
             {rows.map((row) => (
               <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3">
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-ink">
-                    {row.originalName}
+                <div className="min-w-0 max-w-full flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="min-w-0 truncate text-sm font-medium text-ink">
+                      {row.originalName}
+                    </p>
                     {row.isActive ? (
-                      <Badge variant="outline" className="ml-2 border-success/30 bg-success-tint text-success">active</Badge>
+                      <Badge variant="outline" className="shrink-0 border-success/30 bg-success-tint text-success">active</Badge>
                     ) : null}
-                  </p>
-                  <p className="text-xs text-ink-faint">
+                  </div>
+                  <p className="break-all text-xs text-ink-faint">
                     {row.fileName} · {row.sizeKB} KB · uploaded {row.createdAt}
                   </p>
                 </div>

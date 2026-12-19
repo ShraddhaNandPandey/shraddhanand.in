@@ -64,8 +64,8 @@ export function BrandedCover({
         <span className="absolute bottom-3 left-3 h-2.5 w-2.5 border-b border-l border-slate-900/25 dark:border-white/30" />
       </div>
 
-      <div className="relative flex flex-col items-center gap-3 px-6 text-center transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-        <span className="flex size-12 items-center justify-center rounded-none border border-slate-900/20 bg-white/80 backdrop-blur-xs transition-colors duration-200 group-hover:border-slate-900/40 group-hover:bg-white dark:border-white/25 dark:bg-white/5 dark:group-hover:border-white/50 dark:group-hover:bg-white/10">
+      <div className="relative flex flex-col items-center gap-2 px-4 text-center transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:gap-3 sm:px-6">
+        <span className="flex size-10 items-center justify-center rounded-none border border-slate-900/20 bg-white/80 backdrop-blur-xs transition-colors duration-200 group-hover:border-slate-900/40 group-hover:bg-white dark:border-white/25 dark:bg-white/5 dark:group-hover:border-white/50 dark:group-hover:bg-white/10 sm:size-12">
           <Icon className="size-5 text-slate-900 dark:text-white" aria-hidden="true" />
         </span>
         <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-700 dark:text-neutral-300">
@@ -73,7 +73,7 @@ export function BrandedCover({
         </p>
       </div>
 
-      <span className="absolute bottom-3 right-3 flex size-8 items-center justify-center rounded-[2px] border border-slate-900/15 bg-white shadow-xs dark:border-white/20 dark:bg-white/95">
+      <span className="absolute bottom-2.5 right-2.5 flex size-7 items-center justify-center rounded-[2px] border border-slate-900/15 bg-white shadow-xs dark:border-white/20 dark:bg-white/95 sm:bottom-3 sm:right-3 sm:size-8">
         <BrandMark variant="mark" size={20} />
       </span>
     </div>

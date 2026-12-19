@@ -103,8 +103,8 @@ export default async function AdminInquiriesPage({
           </p>
         </div>
       ) : (
-        <div className="mt-4 overflow-hidden rounded-xl border border-border bg-card">
-          <table className="w-full text-left text-sm">
+        <div className="mt-4 overflow-x-auto rounded-xl border border-border bg-card">
+          <table className="w-full min-w-[520px] text-left text-sm">
             <thead>
               <tr className="border-b border-border bg-bg-subtle text-xs uppercase tracking-wide text-ink-muted">
                 <th scope="col" className="px-4 py-3 font-semibold">Subject</th>
@@ -117,8 +117,8 @@ export default async function AdminInquiriesPage({
             <tbody>
               {rows.map((inquiry) => (
                 <tr key={inquiry.id} className="border-b border-border last:border-0 hover:bg-bg-subtle/60">
-                  <td className="max-w-[280px] px-4 py-3">
-                    <Link href={`/admin/inquiries/${inquiry.id}`} className="font-medium text-ink underline-offset-2 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                  <td className="max-w-[200px] px-4 py-3 sm:max-w-[280px]">
+                    <Link href={`/admin/inquiries/${inquiry.id}`} className="break-words font-medium text-ink underline-offset-2 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50">
                       {inquiry.subject}
                     </Link>
                     <p className="truncate text-xs text-ink-faint md:hidden">{inquiry.name} · {inquiry.email}</p>
@@ -131,7 +131,7 @@ export default async function AdminInquiriesPage({
                   <td className="hidden px-4 py-3 text-xs text-ink-muted lg:table-cell">
                     {inquiry.createdAt.toLocaleString("en-GB", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                   </td>
-                  <td className="px-4 py-3"><InquiryStatusBadge status={inquiry.status} /></td>
+                  <td className="whitespace-nowrap px-4 py-3"><InquiryStatusBadge status={inquiry.status} /></td>
                 </tr>
               ))}
             </tbody>
@@ -140,7 +140,7 @@ export default async function AdminInquiriesPage({
       )}
 
       {totalPages > 1 ? (
-        <nav aria-label="Inquiries pagination" className="mt-4 flex items-center justify-between">
+        <nav aria-label="Inquiries pagination" className="mt-4 flex flex-wrap items-center justify-between gap-2">
           {page <= 1 ? (
             <Button variant="outline" className="h-11" disabled>
               Previous

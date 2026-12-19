@@ -68,7 +68,7 @@ function WebhooksVsPollingBlueprint() {
       {/* Top Telemetry Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em]">
         <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
-          <Layers className="size-3.5 text-brand-600 dark:text-brand-300" aria-hidden="true" />
+          <Layers className="size-3.5 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
           System Architecture // Polling vs. Event-Driven Webhooks
         </span>
         <span className="text-[9px] text-ink-faint">Click any block to inspect</span>
@@ -83,19 +83,20 @@ function WebhooksVsPollingBlueprint() {
           backgroundSize: "24px 24px",
         }}
       >
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           {/* LEFT PANEL: POLLING */}
-          <div className="border border-warning/40 bg-card/95 p-4 backdrop-blur-xs">
-            <div className="mb-3 flex items-center justify-between gap-2 border-b border-border pb-2 font-mono text-[10px] uppercase tracking-[0.12em]">
+          <div className="min-w-0 border border-warning/40 bg-card/95 p-3 backdrop-blur-xs sm:p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2 font-mono text-[10px] uppercase tracking-[0.12em]">
               <span className="font-semibold text-warning">Pattern A · Polling (Pull)</span>
               <span className="border border-warning/35 bg-warning-tint px-1.5 py-0.5 text-[9px] text-warning">
                 Inefficient
               </span>
             </div>
 
+            <div className="overflow-x-auto pb-1">
             <svg
               viewBox="0 0 380 185"
-              className="h-auto w-full overflow-visible"
+              className="h-auto w-full min-w-[300px] overflow-visible"
               role="img"
               aria-label="Coded vector architecture diagram of Polling repeated request loop"
             >
@@ -271,20 +272,22 @@ function WebhooksVsPollingBlueprint() {
                 BURNS CPU &amp; RATE LIMITS · DELAYED BY TIMER
               </text>
             </svg>
+            </div>
           </div>
 
           {/* RIGHT PANEL: WEBHOOKS */}
-          <div className="border border-success/45 bg-card/95 p-4 backdrop-blur-xs">
-            <div className="mb-3 flex items-center justify-between gap-2 border-b border-border pb-2 font-mono text-[10px] uppercase tracking-[0.12em]">
+          <div className="min-w-0 border border-success/45 bg-card/95 p-3 backdrop-blur-xs sm:p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2 font-mono text-[10px] uppercase tracking-[0.12em]">
               <span className="font-semibold text-success">Pattern B · Webhook (Push)</span>
               <span className="border border-success/40 bg-success-tint px-1.5 py-0.5 text-[9px] text-success">
                 Real-Time
               </span>
             </div>
 
+            <div className="overflow-x-auto pb-1">
             <svg
               viewBox="0 0 380 185"
-              className="h-auto w-full overflow-visible"
+              className="h-auto w-full min-w-[300px] overflow-visible"
               role="img"
               aria-label="Coded vector architecture diagram of event-driven Webhook instant push"
             >
@@ -470,6 +473,7 @@ function WebhooksVsPollingBlueprint() {
                 0 WASTED CALLS · INSTANT PUSH · PRODUCTION STANDARD
               </text>
             </svg>
+            </div>
           </div>
         </div>
       </div>
@@ -547,7 +551,7 @@ function IdempotencyBlueprint() {
       {/* Top Telemetry Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em]">
         <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
-          <ShieldCheck className="size-3.5 text-success" aria-hidden="true" />
+          <ShieldCheck className="size-3.5 shrink-0 text-success" aria-hidden="true" />
           System Architecture // 3× Network Retries → @unique Guard → 1× Safe Write
         </span>
         <span className="text-[9px] text-ink-faint">Click any block to inspect</span>
@@ -562,10 +566,10 @@ function IdempotencyBlueprint() {
           backgroundSize: "24px 24px",
         }}
       >
-        <div className="border border-border bg-card/95 p-4 backdrop-blur-xs">
+        <div className="overflow-x-auto border border-border bg-card/95 p-2.5 pb-3 backdrop-blur-xs sm:p-4">
           <svg
             viewBox="0 0 780 215"
-            className="h-auto w-full overflow-visible"
+            className="h-auto w-full min-w-[640px] overflow-visible"
             role="img"
             aria-label="Coded vector architecture blueprint of Idempotency Key filtering 3 webhook retries into 1 safe database write"
           >
@@ -905,7 +909,7 @@ function TransformerBlueprint() {
       {/* Top Telemetry Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em]">
         <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
-          <Cpu className="size-3.5 text-success" aria-hidden="true" />
+          <Cpu className="size-3.5 shrink-0 text-success" aria-hidden="true" />
           System Architecture // Decoder-Only Transformer Block (N× Layers)
         </span>
         <span className="text-[9px] text-ink-faint">Click any layer to inspect</span>
@@ -920,10 +924,10 @@ function TransformerBlueprint() {
           backgroundSize: "24px 24px",
         }}
       >
-        <div className="border border-border bg-card/95 p-4 backdrop-blur-xs">
+        <div className="overflow-x-auto border border-border bg-card/95 p-2.5 pb-3 backdrop-blur-xs sm:p-4">
           <svg
             viewBox="0 0 820 230"
-            className="h-auto w-full overflow-visible"
+            className="h-auto w-full min-w-[680px] overflow-visible"
             role="img"
             aria-label="Coded vector architecture diagram of a Transformer neural network from tokenization through multi-head self-attention, residual connections, feed-forward MLP, to softmax next-token prediction"
           >
@@ -1265,7 +1269,7 @@ function GenericConceptBlueprint({
     <div className="mt-6 border border-border-strong bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em]">
         <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
-          <Cpu className="size-3.5 text-brand-600 dark:text-brand-300" aria-hidden="true" />
+          <Cpu className="size-3.5 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
           System Concept Blueprint // {topic}
         </span>
         <span className="text-[9px] text-ink-faint">Click stages to trace</span>
@@ -1279,7 +1283,7 @@ function GenericConceptBlueprint({
           backgroundSize: "24px 24px",
         }}
       >
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
           {stages.map((stage, idx) => (
             <button
               key={stage}

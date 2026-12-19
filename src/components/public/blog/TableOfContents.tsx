@@ -46,7 +46,7 @@ export function TableOfContents({
               href={`#${entry.id}`}
               aria-current={activeId === entry.id ? "true" : undefined}
               className={cn(
-                "-ml-px flex min-h-9 items-center border-l-2 py-1.5 pr-2 text-sm leading-snug outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                "-ml-px flex min-h-9 items-center border-l-2 py-1.5 pr-2 text-sm leading-snug break-words outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50",
                 entry.level === "h3" ? "pl-7" : "pl-3",
                 activeId === entry.id
                   ? "border-foreground font-medium text-foreground"

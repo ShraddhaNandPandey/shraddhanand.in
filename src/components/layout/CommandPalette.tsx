@@ -187,7 +187,7 @@ export function CommandPalette({
       </CommandList>
       <div
         aria-hidden="true"
-        className="flex items-center justify-between border-t border-border bg-bg-subtle px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted"
+        className="hidden items-center justify-between border-t border-border bg-bg-subtle px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted sm:flex"
       >
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5">

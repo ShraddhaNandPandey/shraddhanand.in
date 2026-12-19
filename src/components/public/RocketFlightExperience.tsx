@@ -439,8 +439,8 @@ export function RocketFlightExperience({
     if (sim.stars.length === 0) {
       for (let i = 0; i < 220; i++) {
         sim.stars.push({
-          x: Math.random() * 2400,
-          y: Math.random() * 1200,
+          x: Math.random(),
+          y: Math.random(),
           b: 0.25 + Math.random() * 0.75,
           sz: Math.random() < 0.12 ? 2 : 1,
         });
@@ -466,7 +466,7 @@ export function RocketFlightExperience({
       const rect = container.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       sim.width = Math.max(320, rect.width);
-      sim.height = Math.max(320, rect.height);
+      sim.height = Math.max(200, Math.floor(rect.height));
       canvas.width = Math.floor(sim.width * dpr);
       canvas.height = Math.floor(sim.height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -868,9 +868,9 @@ export function RocketFlightExperience({
         const offsetX = -camera.x * 0.06 * PX;
         const offsetY = camera.y * 0.06 * PX;
         for (const star of stars) {
-          let x = (star.x + offsetX) % W;
+          let x = (star.x * W + offsetX) % W;
           if (x < 0) x += W;
-          let y = (star.y + offsetY) % H;
+          let y = (star.y * H + offsetY) % H;
           if (y < 0) y += H;
           ctx.fillStyle = `rgba(255, 255, 255, ${opacity * star.b})`;
           ctx.fillRect(x, y, star.sz, star.sz);
@@ -1413,8 +1413,13 @@ export function RocketFlightExperience({
   }, [beacons, resetSimulation]);
 
   const handleTouchStart = useCallback(
-    (code: string) => (e: React.PointerEvent) => {
+    (code: string) => (e: React.PointerEvent<HTMLButtonElement>) => {
       e.preventDefault();
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore if pointer capture is unsupported
+      }
       if (code === "Space") triggerLaunch();
       keysRef.current[code] = true;
     },
@@ -1422,7 +1427,14 @@ export function RocketFlightExperience({
   );
 
   const handleTouchEnd = useCallback(
-    (code: string) => () => {
+    (code: string) => (e: React.PointerEvent<HTMLButtonElement>) => {
+      try {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // Ignore
+      }
       keysRef.current[code] = false;
     },
     []
@@ -1433,17 +1445,17 @@ export function RocketFlightExperience({
   return (
     <div
       ref={containerRef}
-      className="relative h-[calc(100dvh-64px)] min-h-[560px] w-full overflow-hidden bg-background text-foreground select-none"
+      className="relative h-[calc(100dvh-64px)] min-h-[280px] w-full overflow-hidden bg-background text-foreground select-none sm:min-h-[420px]"
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
 
       {/* Top-left Minimalist Flight Telemetry HUD */}
-      <div className="pointer-events-none absolute left-4 top-4 z-10 w-[220px] border border-border-strong/60 bg-card/85 p-3 shadow-e1 backdrop-blur-md sm:left-6 sm:top-6">
-        <div className="flex items-center justify-between border-b border-border/70 pb-2 font-mono text-[9px] uppercase tracking-[0.16em] text-ink-muted">
-          <span className="font-semibold text-foreground">
+      <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 w-[166px] border border-border-strong/60 bg-card/85 p-2 shadow-e1 backdrop-blur-md sm:left-6 sm:top-6 sm:w-[244px] sm:p-3">
+        <div className="flex items-center justify-between gap-1.5 border-b border-border/70 pb-1.5 font-mono text-[8.5px] uppercase tracking-[0.1em] text-ink-muted sm:pb-2 sm:text-[9px] sm:tracking-[0.16em]">
+          <span className="truncate font-semibold text-foreground">
             {mission.code} {"//"} {mission.name}
           </span>
-          <span ref={statusElRef} className="font-semibold text-brand-600 dark:text-brand-300">
+          <span ref={statusElRef} className="shrink-0 font-semibold text-brand-600 dark:text-brand-300">
             READY
           </span>
         </div>
@@ -1480,13 +1492,13 @@ export function RocketFlightExperience({
         </div>
 
         {/* Compact Flight Nav & Guidance Strip */}
-        <div className="mt-2.5 flex items-center justify-between border-t border-border/70 pt-2 font-mono text-[9px] tabular-nums">
-          <span ref={windElRef} className="text-ink-muted">CALM</span>
-          <span ref={padNavElRef} className="font-semibold text-foreground">PAD 0 m</span>
+        <div className="mt-2 flex items-center justify-between gap-1 border-t border-border/70 pt-1.5 font-mono text-[8.5px] tabular-nums sm:mt-2.5 sm:pt-2 sm:text-[9px]">
+          <span ref={windElRef} className="hidden text-ink-muted sm:inline">CALM</span>
+          <span ref={padNavElRef} className="truncate font-semibold text-foreground">PAD 0 m</span>
           {mission.mode === "landing" ? (
-            <span ref={burnGuideElRef} className="font-semibold text-ink-muted">STANDBY</span>
+            <span ref={burnGuideElRef} className="shrink-0 font-semibold text-ink-muted">STANDBY</span>
           ) : (
-            <span className={targetAltReached ? "text-success font-semibold" : "text-ink-muted"}>
+            <span className={targetAltReached ? "shrink-0 font-semibold text-success" : "shrink-0 text-ink-muted"}>
               {targetAltReached ? "REACHED" : `${mission.targetAlt.toLocaleString()} M`}
             </span>
           )}
@@ -1501,14 +1513,15 @@ export function RocketFlightExperience({
       </div>
 
       {/* Top-right Sleek Actions Capsule */}
-      <div className="absolute right-4 top-4 z-20 flex items-center border border-border-strong/60 bg-card/85 p-0.5 shadow-e1 backdrop-blur-md sm:right-6 sm:top-6">
+      <div className="absolute right-2.5 top-2.5 z-20 flex items-center border border-border-strong/60 bg-card/85 p-0.5 shadow-e1 backdrop-blur-md sm:right-6 sm:top-6">
         <button
           type="button"
           onClick={() => setManifestOpen((prev) => !prev)}
-          className="inline-flex h-8 items-center gap-1.5 px-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:bg-bg-subtle"
+          className="inline-flex h-8 items-center gap-1.5 px-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground transition-colors hover:bg-bg-subtle sm:px-2.5 sm:tracking-[0.14em]"
         >
-          <List className="size-3.5" aria-hidden="true" />
-          Skills {unlockedIds.length}/{beacons.length}
+          <List className="size-3.5 shrink-0" aria-hidden="true" />
+          <span className="hidden min-[420px]:inline">Skills </span>
+          <span className="tabular-nums">{unlockedIds.length}/{beacons.length}</span>
         </button>
         <div className="h-4 w-px bg-border" />
         <button
@@ -1524,7 +1537,7 @@ export function RocketFlightExperience({
 
       {/* Active Sky Skill Acquired HUD Pill */}
       {activeBeacon && (uiState === "flight" || uiState === "ignition") && !manifestOpen ? (
-        <aside className="pointer-events-auto absolute right-4 top-16 z-20 w-[min(260px,calc(100vw-2rem))] border border-border-strong/70 bg-card/90 p-2.5 shadow-e2 backdrop-blur-md sm:right-6 animate-in fade-in slide-in-from-top-2 duration-150">
+        <aside className="pointer-events-auto absolute inset-x-3 bottom-20 z-20 border border-border-strong/70 bg-card/90 p-2.5 shadow-e2 backdrop-blur-md sm:inset-x-auto sm:bottom-auto sm:right-6 sm:top-16 sm:w-[min(260px,calc(100vw-2rem))] animate-in fade-in slide-in-from-top-2 duration-150">
           <div className="flex items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.14em]">
             <span className="flex items-center gap-1 font-semibold text-success">
               <Check className="size-3" aria-hidden="true" />
@@ -1600,8 +1613,8 @@ export function RocketFlightExperience({
         </div>
       ) : null}
 
-      {/* Bottom Integrated Flight Control Rail (Desktop) */}
-      <div className="pointer-events-none absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-3 border border-border-strong/60 bg-card/85 px-4 py-1.5 shadow-e1 backdrop-blur-md sm:flex">
+      {/* Bottom Integrated Flight Control Rail (Fine-pointer desktop) */}
+      <div className="pointer-events-none absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-3 border border-border-strong/60 bg-card/85 px-4 py-1.5 shadow-e1 backdrop-blur-md [@media(hover:hover)_and_(pointer:fine)]:sm:flex">
         <div className="flex items-center gap-2">
           <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-faint">THRUST</span>
           <div className="h-1.5 w-24 overflow-hidden border border-border bg-bg-subtle">
@@ -1614,15 +1627,14 @@ export function RocketFlightExperience({
         </p>
       </div>
 
-      {/* Touch Controls for Mobile / Tablet */}
+      {/* Touch Controls for Mobile / Coarse-pointer Tablets & Landscape Phones */}
       {uiState !== "ready" ? (
-        <div className="absolute inset-x-4 bottom-4 z-20 flex items-center justify-between gap-2 sm:hidden">
+        <div className="absolute inset-x-4 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-20 flex items-center justify-between gap-2 [@media(hover:hover)_and_(pointer:fine)]:sm:hidden">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onPointerDown={handleTouchStart("ArrowLeft")}
               onPointerUp={handleTouchEnd("ArrowLeft")}
-              onPointerLeave={handleTouchEnd("ArrowLeft")}
               onPointerCancel={handleTouchEnd("ArrowLeft")}
               aria-label="Rotate left"
               className="touch-none inline-flex size-11 items-center justify-center border border-border-strong/60 bg-card/80 text-foreground shadow-e1 backdrop-blur-md active:bg-foreground active:text-background"
@@ -1633,7 +1645,6 @@ export function RocketFlightExperience({
               type="button"
               onPointerDown={handleTouchStart("ArrowRight")}
               onPointerUp={handleTouchEnd("ArrowRight")}
-              onPointerLeave={handleTouchEnd("ArrowRight")}
               onPointerCancel={handleTouchEnd("ArrowRight")}
               aria-label="Rotate right"
               className="touch-none inline-flex size-11 items-center justify-center border border-border-strong/60 bg-card/80 text-foreground shadow-e1 backdrop-blur-md active:bg-foreground active:text-background"
@@ -1646,7 +1657,6 @@ export function RocketFlightExperience({
               type="button"
               onPointerDown={handleTouchStart("ArrowDown")}
               onPointerUp={handleTouchEnd("ArrowDown")}
-              onPointerLeave={handleTouchEnd("ArrowDown")}
               onPointerCancel={handleTouchEnd("ArrowDown")}
               aria-label="Cut throttle"
               className="touch-none inline-flex h-11 items-center gap-1 border border-border-strong/60 bg-card/80 px-2.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-ink-muted shadow-e1 backdrop-blur-md active:bg-foreground active:text-background"
@@ -1658,7 +1668,6 @@ export function RocketFlightExperience({
               type="button"
               onPointerDown={handleTouchStart("Space")}
               onPointerUp={handleTouchEnd("Space")}
-              onPointerLeave={handleTouchEnd("Space")}
               onPointerCancel={handleTouchEnd("Space")}
               aria-label="Engage thrust"
               className="touch-none inline-flex h-11 items-center gap-1.5 border border-foreground bg-foreground px-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-background shadow-e1 active:opacity-85"
@@ -1672,8 +1681,8 @@ export function RocketFlightExperience({
 
       {/* Mission Briefing / Debrief Overlay */}
       {uiState === "ready" || uiState === "landed" || uiState === "crashed" ? (
-        <div className="absolute inset-0 z-20 flex items-center justify-center overflow-y-auto bg-background/70 p-4 backdrop-blur-xs sm:p-6">
-          <div className="w-full max-w-2xl border border-border-strong bg-card/95 p-5 shadow-e3 sm:p-8">
+        <div className="absolute inset-0 z-20 flex justify-center overflow-y-auto bg-background/70 p-3 backdrop-blur-xs sm:p-6">
+          <div className="my-auto w-full max-w-2xl border border-border-strong bg-card/95 p-4 shadow-e3 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
               <span>
                 {brandName} {"//"} {legalName}
@@ -1761,7 +1770,7 @@ export function RocketFlightExperience({
                   <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-ink-muted">
                     {mission.objective}
                   </p>
-                  <div className="mt-4 grid grid-cols-3 gap-px border border-border bg-border font-mono text-xs">
+                  <div className="mt-4 grid grid-cols-1 gap-px border border-border bg-border font-mono text-xs min-[380px]:grid-cols-3">
                     <div className="bg-bg-subtle p-2.5">
                       <p className="text-[10px] tracking-[0.12em] text-ink-faint">
                         {mission.mode === "landing" ? "ENTRY ALT" : "TARGET ALT"}
@@ -1795,7 +1804,7 @@ export function RocketFlightExperience({
                 </>
               ) : (
                 <>
-                  <div className="mt-4 grid grid-cols-4 gap-px border border-border bg-border font-mono">
+                  <div className="mt-4 grid grid-cols-2 gap-px border border-border bg-border font-mono sm:grid-cols-4">
                     <div className="bg-bg-subtle p-2.5">
                       <p className="text-[10px] tracking-[0.12em] text-ink-faint">APOGEE</p>
                       <p className="mt-0.5 text-xs font-semibold text-foreground">

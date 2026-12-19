@@ -61,15 +61,15 @@ export default async function PublicLayout({
 
   if (settings.maintenanceMode) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-bg-tint px-6 text-center">
-        <BrandMark size={56} />
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-bg-tint px-6 text-center">
+        <BrandMark variant="mark" size={48} />
         <div>
           <h1 className="font-heading text-h3 text-foreground">Back shortly</h1>
           <p className="mx-auto mt-3 max-w-md text-body text-ink-muted">
             The site is in maintenance mode. It will be back online very soon — in the meantime you can reach me by email.
           </p>
         </div>
-        <a href={`mailto:${settings.contactEmail}`} className="inline-flex min-h-11 items-center text-sm font-medium text-brand-600 underline-offset-2 hover:underline dark:text-brand-300">
+        <a href={`mailto:${settings.contactEmail}`} className="inline-flex min-h-11 max-w-full items-center break-all text-sm font-medium text-brand-600 underline-offset-2 hover:underline dark:text-brand-300">
           {settings.contactEmail}
         </a>
         <PageViewTracker />
@@ -78,7 +78,7 @@ export default async function PublicLayout({
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col">
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -95,7 +95,7 @@ export default async function PublicLayout({
           isBookmarked: note.isBookmarked,
         }))}
       />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="w-full min-w-0 flex-1">
         <PageTransitionShell>{children}</PageTransitionShell>
       </main>
       <FooterGate>

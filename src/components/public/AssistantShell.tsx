@@ -68,38 +68,42 @@ export function AssistantShell({
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
       {/* Chat column */}
-      <div className="flex min-h-[580px] flex-col overflow-hidden rounded-none border border-border bg-card">
-        <div className="flex flex-wrap items-center gap-3 border-b border-border bg-bg-subtle px-5 py-4">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-none border border-border-strong bg-background text-foreground">
-            <Sparkles className="size-4" aria-hidden="true" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <p className="font-heading text-sm font-semibold uppercase tracking-[0.06em] text-foreground">
-                Ask Shraddhanand
+      <div className="flex h-[min(640px,calc(100dvh-10rem))] min-h-[420px] flex-col overflow-hidden rounded-none border border-border bg-card">
+        <div className="flex flex-col gap-3 border-b border-border bg-bg-subtle px-4 py-3.5 sm:flex-row sm:items-center sm:px-5 sm:py-4">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-none border border-border-strong bg-background text-foreground">
+              <Sparkles className="size-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <p className="font-heading text-sm font-semibold uppercase tracking-[0.06em] text-foreground">
+                  Ask Shraddhanand
+                </p>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "size-2 shrink-0 rounded-full",
+                    assistantEnabled ? "bg-success" : "bg-ink-faint"
+                  )}
+                />
+              </div>
+              <p className="flex items-center gap-1.5 font-mono text-[11px] text-ink-faint">
+                <Clock3 className="size-3.5 shrink-0" aria-hidden="true" />
+                <span className="min-w-0 break-words">
+                  {assistantEnabled
+                    ? "Grounded in published portfolio content, with citations"
+                    : "The assistant is currently unavailable"}
+                </span>
               </p>
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "size-2 rounded-full",
-                  assistantEnabled ? "bg-success" : "bg-ink-faint"
-                )}
-              />
             </div>
-            <p className="flex items-center gap-1.5 font-mono text-[11px] text-ink-faint">
-              <Clock3 className="size-3.5 shrink-0" aria-hidden="true" />
-              {assistantEnabled
-                ? "Grounded in published portfolio content, with citations"
-                : "The assistant is currently unavailable"}
-            </p>
           </div>
           <button
             type="button"
             onClick={chat.clearConversation}
             disabled={chat.loading}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-none border border-border bg-card px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted outline-none transition-colors hover:border-foreground hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-45"
+            className="inline-flex min-h-9 w-fit shrink-0 items-center gap-1.5 rounded-none border border-border bg-card px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-muted outline-none transition-colors hover:border-foreground hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-45"
           >
-            <MessageSquarePlus className="size-3.5" aria-hidden="true" />
+            <MessageSquarePlus className="size-3.5 shrink-0" aria-hidden="true" />
             New conversation
           </button>
         </div>
@@ -129,7 +133,7 @@ export function AssistantShell({
               role="log"
               aria-live="polite"
               aria-label="Conversation"
-              className="branded-scrollbar flex min-h-80 flex-1 flex-col gap-4 overflow-y-auto px-5 py-6"
+              className="branded-scrollbar flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-5 sm:px-5 sm:py-6"
             >
               <MessageList messages={chat.messages} stage={chat.stage} onFeedback={chat.sendFeedback} />
             </div>

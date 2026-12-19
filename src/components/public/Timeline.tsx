@@ -338,8 +338,8 @@ export function Timeline({ roles }: { roles: Role[] }) {
                 className="flex flex-1 flex-col"
               >
                 {/* Inspector Header */}
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border p-4 sm:p-6">
-                  <div className="flex min-w-0 flex-1 items-start gap-4">
+                <div className="flex flex-col gap-3 border-b border-border p-4 sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:p-6">
+                  <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
                     <CompanyLogo
                       organization={activeRole.organization}
                       size="md"
@@ -377,7 +377,7 @@ export function Timeline({ roles }: { roles: Role[] }) {
                   </div>
 
                   {/* Vertical Up / Down Step Controls (44px touch targets) */}
-                  <div className="flex shrink-0 items-center gap-px border border-border bg-border">
+                  <div className="flex shrink-0 items-center gap-px self-end border border-border bg-border sm:self-auto">
                     <button
                       type="button"
                       onClick={() => selectRole(safeIndex - 1)}
@@ -540,7 +540,7 @@ export function Timeline({ roles }: { roles: Role[] }) {
                 <div className="flex items-start gap-3.5">
                   <CompanyLogo organization={role.organization} size="sm" />
                   <div className="min-w-0">
-                    <h3 className="font-heading text-lg font-semibold tracking-[-0.015em] text-foreground">
+                    <h3 className="break-words font-heading text-lg font-semibold tracking-[-0.015em] text-foreground">
                       {role.title}
                     </h3>
                     <p className="mt-0.5 text-sm font-medium text-ink-muted">
@@ -561,7 +561,7 @@ export function Timeline({ roles }: { roles: Role[] }) {
                       >
                         {formatStep(idx)}
                       </span>
-                      <span className="flex-1 px-4 py-3 text-foreground/90">
+                      <span className="min-w-0 flex-1 px-4 py-3 text-foreground/90">
                         {item}
                       </span>
                     </li>
@@ -658,16 +658,16 @@ export function EducationCards({ education }: { education: Education[] }) {
   return (
     <div className="border border-border bg-card">
       {/* Top Telemetry Bar */}
-      <div className="flex items-center justify-between gap-3 border-b border-border bg-bg-subtle px-4 py-2.5">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1 border-b border-border bg-bg-subtle px-4 py-2.5 sm:gap-3">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:gap-3">
           <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-foreground">
-            <Terminal className="size-3.5 text-ink-faint" aria-hidden="true" />
+            <Terminal className="size-3.5 shrink-0 text-ink-faint" aria-hidden="true" />
             education.log
           </span>
           <span className="text-border-strong" aria-hidden="true">
             /
           </span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint tabular-nums">
+          <span className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint tabular-nums">
             {String(education.length).padStart(2, "0")}{" "}
             {education.length === 1 ? "credential" : "credentials"}
           </span>
@@ -679,7 +679,7 @@ export function EducationCards({ education }: { education: Education[] }) {
       </div>
 
       {/* Calibrated Credential Columns */}
-      <ol className="grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3">
+      <ol className="grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3 [&>li:last-child:nth-child(odd)]:md:col-span-2 lg:[&>li:last-child:nth-child(odd)]:col-span-1">
         {education.map((item, index) => {
           const fill = parseScoreFill(item.score, item.scoreLabel);
           const isLatest = index === 0;
@@ -718,20 +718,20 @@ export function EducationCards({ education }: { education: Education[] }) {
 
                 {/* Key-Value Specification Rows */}
                 <dl className="mt-4 flex flex-col divide-y divide-border border-y border-border text-xs">
-                  <div className="grid grid-cols-[52px_1fr] gap-2 py-2.5">
+                  <div className="grid grid-cols-[52px_minmax(0,1fr)] gap-2 py-2.5">
                     <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
                       Inst
                     </dt>
-                    <dd className="leading-snug text-ink-muted">
+                    <dd className="min-w-0 leading-snug text-ink-muted">
                       {item.institution}
                     </dd>
                   </div>
                   {item.board ? (
-                    <div className="grid grid-cols-[52px_1fr] gap-2 py-2.5">
+                    <div className="grid grid-cols-[52px_minmax(0,1fr)] gap-2 py-2.5">
                       <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
                         Board
                       </dt>
-                      <dd className="font-mono text-[11px] uppercase tracking-[0.06em] text-foreground">
+                      <dd className="min-w-0 font-mono text-[11px] uppercase tracking-[0.06em] text-foreground">
                         {item.board}
                       </dd>
                     </div>

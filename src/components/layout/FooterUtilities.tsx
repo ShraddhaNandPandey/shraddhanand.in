@@ -108,7 +108,7 @@ export function BackToTopButton() {
       type="button"
       onClick={scrollToTop}
       aria-label="Scroll back to top"
-      className="inline-flex min-h-8 items-center gap-1.5 border border-border bg-card px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted transition-colors hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60"
+      className="inline-flex min-h-10 items-center gap-1.5 border border-border bg-card px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted transition-colors hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-8"
     >
       <ArrowUp className="size-3" aria-hidden="true" />
       Top

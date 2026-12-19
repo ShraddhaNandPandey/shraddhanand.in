@@ -50,11 +50,11 @@ export default async function ResumePage() {
               </a>
             ) : (
               <span
-                className="inline-flex min-h-11 cursor-not-allowed items-center gap-2 rounded-none border border-border bg-card px-4 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-faint"
+                className="inline-flex min-h-11 max-w-full cursor-not-allowed items-center gap-2 rounded-none border border-border bg-card px-4 py-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-faint"
                 aria-disabled="true"
                 title="Available after the owner uploads the active resume PDF (PH-02)"
               >
-                <FileWarning className="size-4" aria-hidden="true" />
+                <FileWarning className="size-4 shrink-0" aria-hidden="true" />
                 Download PDF — pending owner upload
               </span>
             )}
@@ -80,8 +80,8 @@ export default async function ResumePage() {
                 href={`mailto:${SITE.email}`}
                 className="inline-flex items-center gap-1.5 outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 print:text-inherit"
               >
-                <Mail className="size-4 text-foreground print:text-inherit" aria-hidden="true" />
-                {SITE.email}
+                <Mail className="size-4 shrink-0 text-foreground print:text-inherit" aria-hidden="true" />
+                <span className="break-all">{SITE.email}</span>
               </a>
               <a
                 href={SITE.linkedin}
@@ -89,7 +89,7 @@ export default async function ResumePage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 print:text-inherit"
               >
-                <Linkedin className="size-4 text-foreground print:text-inherit" aria-hidden="true" />
+                <Linkedin className="size-4 shrink-0 text-foreground print:text-inherit" aria-hidden="true" />
                 {SITE.linkedin.replace("https://www.linkedin.com/in/", "linkedin.com/in/")}
               </a>
             </div>
@@ -137,15 +137,15 @@ export default async function ResumePage() {
             <h2 id="edu" className="resume-heading">Education</h2>
             <div className="mt-4 flex flex-col gap-4">
               {EDUCATION.map((item) => (
-                <article key={item.degree} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <div>
+                <article key={item.degree} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-6">
+                  <div className="min-w-0">
                     <h3 className="font-heading font-semibold text-foreground">{item.degree}</h3>
                     <p className="text-sm text-ink-muted">
                       {item.institution}
                       {item.board ? ` · ${item.board}` : ""}
                     </p>
                   </div>
-                  <div className="text-right">
+                  <div className="text-left sm:shrink-0 sm:text-right">
                     <p className="text-sm font-medium text-ink-muted">{item.period}</p>
                     <p className="font-mono text-sm font-semibold text-foreground print:text-inherit">
                       {item.scoreLabel}: {item.score}

@@ -935,7 +935,8 @@ export function stepDroneFlightFrame(ctx: DroneFlightFrameContext): void {
       const marginTop = 20;
       const marginBottom = vw < 640 ? 64 : 76;
       const fenceApron = 26;
-      const portalZone = vw < 640 ? 82 : 115;
+      const portalZone = Math.min(vw < 640 ? 64 : 115, Math.round(vw * 0.2));
+      const spawnOffset = Math.max(portalZone + 14, 70);
       const crossEdgePx = 22;
 
       nfzBounds = {
@@ -957,7 +958,7 @@ export function stepDroneFlightFrame(ctx: DroneFlightFrameContext): void {
           (inputX < -0.25 || p.vx < -15)
         ) {
           p.borderCooldownUntil = now + 800;
-          p.x = vw - 70;
+          p.x = Math.max(crossEdgePx + 18, vw - spawnOffset);
           p.vx = Math.min(p.vx, -260);
           p.trail = [];
           p.hoverLocked = false;
@@ -994,7 +995,7 @@ export function stepDroneFlightFrame(ctx: DroneFlightFrameContext): void {
           (inputX > 0.25 || p.vx > 15)
         ) {
           p.borderCooldownUntil = now + 800;
-          p.x = 70;
+          p.x = Math.min(vw - crossEdgePx - 18, spawnOffset);
           p.vx = Math.max(p.vx, 260);
           p.trail = [];
           p.hoverLocked = false;

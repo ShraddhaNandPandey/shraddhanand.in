@@ -284,7 +284,7 @@ export function LearningHeatmap({
         </div>
 
         <div
-          className="grid flex-1 gap-1"
+          className="grid max-w-[360px] flex-1 gap-1"
           style={{ gridTemplateColumns: `repeat(${weeksCount}, minmax(0, 1fr))` }}
         >
           {weeks.map((week, wIdx) => (
@@ -330,12 +330,12 @@ export function LearningHeatmap({
       <div className="mt-3 min-h-[54px] border border-border bg-bg-subtle/60 px-2.5 py-2">
         {inspectedDate ? (
           <div className="flex flex-col gap-0.5">
-            <div className="flex items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.12em]">
-              <span className="font-semibold text-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.12em]">
+              <span className="shrink-0 font-semibold text-foreground">
                 {formatShortDate(inspectedDate)}
               </span>
               {inspectedFirst ? (
-                <span className="border border-success/40 bg-success-tint px-1.5 py-0.5 text-[8px] font-semibold text-success">
+                <span className="max-w-full truncate border border-success/40 bg-success-tint px-1.5 py-0.5 text-[8px] font-semibold text-success">
                   {inspectedFirst.topic}
                 </span>
               ) : (
@@ -414,7 +414,7 @@ export function LearningHeatmap({
           <div
             role="dialog"
             aria-label="Choose a date to filter daily learning notes"
-            className="absolute bottom-full left-0 right-0 z-30 mb-1.5 border border-border-strong bg-card shadow-e2"
+            className="absolute bottom-full left-0 z-50 mb-1.5 w-full max-w-[320px] border border-border-strong bg-card shadow-e2"
             onMouseLeave={() => setHoveredDate(null)}
           >
             {/* Popover Month Header */}

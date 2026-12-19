@@ -147,17 +147,17 @@ export default async function AdminDashboardPage() {
         {/* Availability */}
         <section aria-labelledby="dash-availability" className="rounded-xl border border-border bg-card p-5 shadow-e1">
           <h2 id="dash-availability" className="font-heading text-base font-semibold text-foreground">Availability (live on the public site)</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-lg border border-border bg-bg-subtle p-4">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <div className="min-w-0 rounded-lg border border-border bg-bg-subtle p-4">
               <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">Employment</p>
-              <Badge variant="outline" className="mt-2 border-success/30 bg-success-tint text-success">
+              <Badge variant="outline" className="mt-2 max-w-full whitespace-normal border-success/30 bg-success-tint text-left text-success">
                 {profile?.employmentLabel ?? "—"}
               </Badge>
               <p className="mt-2 text-xs text-ink-faint">status: {profile?.employmentStatus ?? "—"}</p>
             </div>
-            <div className="rounded-lg border border-border bg-bg-subtle p-4">
+            <div className="min-w-0 rounded-lg border border-border bg-bg-subtle p-4">
               <p className="text-xs font-semibold uppercase tracking-wide text-ink-faint">Freelance</p>
-              <Badge variant="outline" className="mt-2 border-brand-600/30 bg-brand-100 text-brand-900">
+              <Badge variant="outline" className="mt-2 max-w-full whitespace-normal border-brand-600/30 bg-brand-100 text-left text-brand-900">
                 {profile?.freelanceLabel ?? "—"}
               </Badge>
               <p className="mt-2 text-xs text-ink-faint">status: {profile?.freelanceStatus ?? "—"}</p>
@@ -239,7 +239,7 @@ export default async function AdminDashboardPage() {
           <ol className="mt-4 flex flex-col gap-2">
             {recentAudit.map((entry) => (
               <li key={entry.id} className="flex items-baseline justify-between gap-3 border-b border-border pb-2 last:border-0">
-                <span className="text-sm text-ink">{auditLabel(entry.action, entry.entityLabel)}</span>
+                <span className="min-w-0 break-words text-sm text-ink">{auditLabel(entry.action, entry.entityLabel)}</span>
                 <span className="shrink-0 text-xs text-ink-faint">
                   {entry.createdAt.toLocaleString("en-GB", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                 </span>

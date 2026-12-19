@@ -24,7 +24,7 @@ export function LearningMarkdown({ content }: { content: string }) {
         return (
           <code
             key={idx}
-            className="border border-border bg-bg-subtle px-1.5 py-0.5 font-mono text-[0.85em] text-foreground"
+            className="border border-border bg-bg-subtle px-1.5 py-0.5 font-mono text-[0.85em] [overflow-wrap:anywhere] text-foreground"
           >
             {part.slice(1, -1)}
           </code>
@@ -52,7 +52,7 @@ export function LearningMarkdown({ content }: { content: string }) {
             href={linkMatch[2]}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:text-brand-600 hover:decoration-foreground dark:hover:text-brand-300"
+            className="font-medium [overflow-wrap:anywhere] text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:text-brand-600 hover:decoration-foreground dark:hover:text-brand-300"
           >
             {linkMatch[1]}
           </a>
@@ -190,7 +190,7 @@ export function LearningMarkdown({ content }: { content: string }) {
                 aria-hidden="true"
                 className="mt-2.5 size-1.5 shrink-0 bg-foreground/60"
               />
-              <span>{renderInline(item)}</span>
+              <span className="min-w-0 flex-1 break-words">{renderInline(item)}</span>
             </li>
           ))}
         </ul>
@@ -209,10 +209,10 @@ export function LearningMarkdown({ content }: { content: string }) {
         <ol key={`ol-${i}`} className="my-3 flex flex-col gap-2">
           {items.map((item, idx) => (
             <li key={idx} className="flex items-start gap-2.5 text-base leading-relaxed text-ink-muted">
-              <span className="mt-0.5 font-mono text-xs font-semibold tabular-nums text-foreground">
+              <span className="mt-0.5 shrink-0 font-mono text-xs font-semibold tabular-nums text-foreground">
                 {String(idx + 1).padStart(2, "0")}.
               </span>
-              <span>{renderInline(item)}</span>
+              <span className="min-w-0 flex-1 break-words">{renderInline(item)}</span>
             </li>
           ))}
         </ol>
@@ -247,5 +247,5 @@ export function LearningMarkdown({ content }: { content: string }) {
     );
   }
 
-  return <div className="max-w-none">{elements}</div>;
+  return <div className="max-w-none break-words">{elements}</div>;
 }

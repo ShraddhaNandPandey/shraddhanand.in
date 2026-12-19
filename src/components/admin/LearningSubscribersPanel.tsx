@@ -96,9 +96,9 @@ export function LearningSubscribersPanel({
       {/* Quick Manual Pro Grant Bar (for VIPs, UPI transfers, or local OTP testing) */}
       <form
         onSubmit={handleGrant}
-        className="flex flex-col gap-2.5 border-b border-border bg-bg-subtle/40 px-4 py-3 sm:flex-row sm:items-center"
+        className="flex flex-col gap-2.5 border-b border-border bg-bg-subtle/40 px-4 py-3 md:flex-row md:items-center"
       >
-        <div className="flex flex-1 items-center gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <UserPlus className="size-4 shrink-0 text-ink-faint" aria-hidden="true" />
           <input
             type="email"
@@ -106,15 +106,15 @@ export function LearningSubscribersPanel({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Grant Pro access by email (e.g. member@domain.com)…"
-            className="h-9 flex-1 border border-border bg-background px-3 font-mono text-xs text-foreground outline-none placeholder:text-ink-faint focus-visible:border-foreground"
+            className="h-9 w-full min-w-0 flex-1 border border-border bg-background px-3 font-mono text-xs text-foreground outline-none placeholder:text-ink-faint focus-visible:border-foreground"
           />
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <select
             value={days}
             onChange={(e) => setDays(Number(e.target.value) === 365 ? 365 : 30)}
             aria-label="Pro access duration"
-            className="h-9 border border-border bg-background px-2.5 font-mono text-xs text-foreground outline-none focus-visible:border-foreground"
+            className="h-9 min-w-0 flex-1 border border-border bg-background px-2.5 font-mono text-xs text-foreground outline-none focus-visible:border-foreground sm:flex-none"
           >
             <option value={30}>30 Days (Monthly)</option>
             <option value={365}>365 Days (Yearly)</option>
@@ -122,7 +122,7 @@ export function LearningSubscribersPanel({
           <button
             type="submit"
             disabled={isPending}
-            className="inline-flex h-9 items-center gap-1.5 border border-foreground bg-foreground px-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-transparent hover:text-foreground disabled:opacity-60"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap border border-foreground bg-foreground px-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-transparent hover:text-foreground disabled:opacity-60"
           >
             {isPending && !busyId ? (
               <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
@@ -158,7 +158,7 @@ export function LearningSubscribersPanel({
         </p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="w-full min-w-[620px] text-left text-sm">
             <thead className="border-b border-border font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
               <tr>
                 <th className="px-4 py-2.5">Email</th>
@@ -179,7 +179,7 @@ export function LearningSubscribersPanel({
                 return (
                   <tr key={sub.id} className="hover:bg-bg-subtle/40">
                     <td className="px-4 py-2.5 font-mono text-xs text-foreground">{sub.email}</td>
-                    <td className="px-4 py-2.5">
+                    <td className="whitespace-nowrap px-4 py-2.5">
                       <span
                         className={cn(
                           "inline-flex border px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em]",
@@ -195,7 +195,7 @@ export function LearningSubscribersPanel({
                       {sub.planCode ?? "—"}
                       {sub.provider ? ` · ${sub.provider}` : ""}
                     </td>
-                    <td className="px-4 py-2.5 font-mono text-xs tabular-nums text-ink-faint">
+                    <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs tabular-nums text-ink-faint">
                       {sub.currentPeriodEnd ? sub.currentPeriodEnd.slice(0, 10) : "—"}
                     </td>
                     <td className="whitespace-nowrap px-4 py-2.5 text-right">

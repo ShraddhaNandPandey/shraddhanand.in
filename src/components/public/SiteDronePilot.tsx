@@ -285,8 +285,8 @@ export function SiteDronePilot() {
   const downwashRef = useRef<DownwashParticle[]>([]);
   const pointerRef = useRef({ x: -9999, y: -9999, active: false });
 
-  // Respect OS prefers-reduced-motion & sync responsive drone scaling to screen dimensions
-  // (Keep Flight Deck open by default on mobile so the 360° Analog Joystick is immediately visible!)
+  // Respect OS prefers-reduced-motion, sync responsive drone scaling, and auto-minimize
+  // Flight Deck on compact/short screens (minimized bar keeps the 360° stick + boost reachable).
   useEffect(() => {
     if (typeof window === "undefined") return;
     const timers: number[] = [];
@@ -294,7 +294,14 @@ export function SiteDronePilot() {
       const next = computeViewportDroneScale(window.innerWidth, window.innerHeight);
       setViewportDroneScale((prev) => (Math.abs(prev - next) < 0.005 ? prev : next));
     };
-    timers.push(window.setTimeout(syncViewportScale, 0));
+    timers.push(
+      window.setTimeout(() => {
+        syncViewportScale();
+        if (window.innerWidth < 640 || window.innerHeight < 540) {
+          setHudMinimized(true);
+        }
+      }, 0)
+    );
     window.addEventListener("resize", syncViewportScale, { passive: true });
 
     if (typeof window.matchMedia === "function") {
@@ -511,11 +518,14 @@ export function SiteDronePilot() {
 
     // Real catch-up flight time (already airborne -> zero arming pause! ~0.9s per sector)
     const transitMs = sectorsAway < 0.45 ? 160 : Math.round(sectorsAway * 900);
+    const marginX = Math.min(120, Math.round(vw * 0.22));
+    const minY = 92;
+    const maxY = Math.max(minY, vh - Math.min(240, Math.round(vh * 0.42)));
     const arrivalX =
       fromSide === "left"
-        ? Math.max(140, Math.min(vw - 200, vw * 0.54))
-        : Math.max(160, Math.min(vw - 200, vw * 0.46));
-    const arrivalY = Math.max(115, Math.min(vh - 280, vh * 0.36));
+        ? Math.max(marginX, Math.min(vw - marginX, vw * 0.54))
+        : Math.max(marginX, Math.min(vw - marginX, vw * 0.46));
+    const arrivalY = Math.max(minY, Math.min(maxY, vh * 0.34));
 
     // Immediately tuck drone off-screen on the chase side so it never teleports for even 1 frame!
     p.x = fromSide === "left" ? -180 : vw + 180;
@@ -615,10 +625,10 @@ export function SiteDronePilot() {
       if (padEl && padEl.isConnected) {
         const rect = padEl.getBoundingClientRect();
         if (rect.width > 10 && rect.height > 10) {
+          const btnRect = padEl.querySelector("button")?.getBoundingClientRect() ?? rect;
           const result = {
-            x: rect.left + rect.width / 2,
-            // Exact parked drone center inside 98px pad button (centered at height / 2 = 49px)
-            y: rect.top + 49,
+            x: btnRect.left + btnRect.width / 2,
+            y: btnRect.top + btnRect.height / 2,
             found: true,
           };
           dockCacheRef.current = { ...result, updatedAt: now, path: "/" };
@@ -799,7 +809,14 @@ export function SiteDronePilot() {
     );
     const visibleLink = candidates.find((el) => {
       const r = el.getBoundingClientRect();
-      return r.width > 4 && r.height > 4 && r.top >= -10 && r.left >= -10;
+      return (
+        r.width > 4 &&
+        r.height > 4 &&
+        r.top >= -10 &&
+        r.bottom <= vh + 10 &&
+        r.left >= -10 &&
+        r.right <= vw + 10
+      );
     });
 
     let tx = vw * 0.5;
@@ -953,8 +970,11 @@ export function SiteDronePilot() {
 
       const spawnX = fromTop ? vw * 0.56 : -170;
       const spawnY = fromTop ? -140 : Math.max(115, vh * 0.3);
-      const arrivalX = Math.max(140, Math.min(vw - 200, vw * 0.54));
-      const arrivalY = Math.max(115, Math.min(vh - 280, vh * 0.36));
+      const summonMarginX = Math.min(120, Math.round(vw * 0.22));
+      const summonMinY = 92;
+      const summonMaxY = Math.max(summonMinY, vh - Math.min(240, Math.round(vh * 0.42)));
+      const arrivalX = Math.max(summonMarginX, Math.min(vw - summonMarginX, vw * 0.54));
+      const arrivalY = Math.max(summonMinY, Math.min(summonMaxY, vh * 0.34));
 
       initialSpatial = fromTop
         ? { x: 0.35, y: 10.5, z: -5.6 }
@@ -1946,7 +1966,7 @@ export function SiteDronePilot() {
                 : "Ready to fly — launch Recon Drone"
             }
             className={cn(
-              "group fixed bottom-4 right-4 z-[85] inline-flex items-center gap-2 border bg-card/95 px-2.5 py-1.5 text-left shadow-[0_10px_28px_rgba(0,0,0,0.22)] backdrop-blur-md transition-colors dark:shadow-[0_10px_28px_rgba(0,0,0,0.48)] sm:bottom-5 sm:right-5",
+              "group fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-[85] inline-flex min-h-9 items-center gap-2 border bg-card/95 px-2.5 py-1.5 text-left shadow-[0_10px_28px_rgba(0,0,0,0.22)] backdrop-blur-md transition-colors dark:shadow-[0_10px_28px_rgba(0,0,0,0.48)] sm:bottom-5 sm:right-5 sm:min-h-0",
               isBelowMinCharge
                 ? "cursor-not-allowed border-error/50 opacity-85"
                 : isFullyCharged
@@ -2068,7 +2088,7 @@ export function SiteDronePilot() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.16 }}
                 className={cn(
-                  "pointer-events-none fixed inset-y-0 z-[82] flex w-auto min-w-14 items-center",
+                  "pointer-events-none fixed inset-y-0 z-[93] flex w-auto min-w-14 items-start pt-28 sm:items-center sm:pt-0",
                   telemetry.edgePortal.side === "left"
                     ? "left-0 justify-start border-l-2 border-success bg-gradient-to-r from-success/20 to-transparent pl-2.5"
                     : "right-0 justify-end border-r-2 border-success bg-gradient-to-l from-success/20 to-transparent pr-2.5"
@@ -2101,7 +2121,7 @@ export function SiteDronePilot() {
               >
                 <div
                   className={cn(
-                    "flex items-center gap-2 border bg-card/95 px-3 py-1 font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] shadow-[0_8px_24px_rgba(0,0,0,0.22)] backdrop-blur-md dark:shadow-[0_8px_24px_rgba(0,0,0,0.48)]",
+                    "flex items-center gap-2 border bg-card/95 px-2.5 py-1 font-mono text-[8.5px] font-semibold uppercase tracking-[0.08em] shadow-[0_8px_24px_rgba(0,0,0,0.22)] backdrop-blur-md dark:shadow-[0_8px_24px_rgba(0,0,0,0.48)] sm:px-3 sm:text-[9.5px] sm:tracking-[0.14em]",
                     topHudPill.tone === "error"
                       ? "border-error/75 text-error"
                       : topHudPill.tone === "warning"

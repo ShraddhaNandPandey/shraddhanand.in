@@ -57,7 +57,7 @@ export default async function AboutPage() {
 
       {/* Section 1: Introduction + HR-Ready Identity Dossier */}
       <section aria-labelledby="introduction" className="bg-background">
-        <div className="mx-auto grid max-w-[1200px] items-start gap-8 px-6 py-10 max-[380px]:px-4 lg:grid-cols-[minmax(0,1.35fr)_340px] lg:gap-12 lg:py-14">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] items-start gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1.35fr)_340px] lg:gap-12 lg:py-14">
           <div className="flex flex-col gap-4">
             <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-faint">
               01 // About
@@ -109,7 +109,7 @@ export default async function AboutPage() {
           </div>
 
           {/* Right: Structured Technical Identity Card */}
-          <aside className="relative border border-border bg-card">
+          <aside className="relative min-w-0 border border-border bg-card">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -left-px -top-px size-2 border-l border-t border-foreground/60"
@@ -158,13 +158,13 @@ export default async function AboutPage() {
               </div>
               <div className="px-4 py-2.5">
                 <dt className="text-[9px] uppercase tracking-[0.14em] text-ink-faint">Direct Email</dt>
-                <dd className="mt-0.5">
+                <dd className="mt-0.5 min-w-0">
                   <a
                     href={`mailto:${identity.email}`}
-                    className="inline-flex items-center gap-1.5 text-foreground underline-offset-4 hover:underline"
+                    className="inline-flex max-w-full min-w-0 items-center gap-1.5 text-foreground underline-offset-4 hover:underline"
                   >
                     <Mail className="size-3 shrink-0 text-ink-muted" aria-hidden="true" />
-                    <span className="truncate">{identity.email}</span>
+                    <span className="min-w-0 truncate">{identity.email}</span>
                   </a>
                 </dd>
               </div>
@@ -175,7 +175,7 @@ export default async function AboutPage() {
 
       {/* Section 2: Career Objectives */}
       <section aria-labelledby="objectives" className="border-y border-border bg-bg-subtle">
-        <div className="mx-auto max-w-[1200px] px-6 py-10 max-[380px]:px-4 lg:py-14">
+        <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-faint">
@@ -194,7 +194,7 @@ export default async function AboutPage() {
           </div>
 
           <div className="mt-6 grid gap-px border border-border bg-border md:grid-cols-2">
-            <article className="flex flex-col bg-card p-6">
+            <article className="flex min-w-0 flex-col bg-card p-4 sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-heading text-base font-semibold uppercase tracking-[0.04em] text-foreground">
                   Employment
@@ -210,7 +210,7 @@ export default async function AboutPage() {
               </div>
             </article>
 
-            <article className="flex flex-col bg-card p-6">
+            <article className="flex min-w-0 flex-col bg-card p-4 sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-heading text-base font-semibold uppercase tracking-[0.04em] text-foreground">
                   Freelance
@@ -231,13 +231,13 @@ export default async function AboutPage() {
 
       {/* Section 3: Balanced Skills & Capabilities Matrix */}
       <section id="skills" aria-labelledby="skills-heading" className="bg-background">
-        <div className="mx-auto max-w-[1200px] px-6 py-10 max-[380px]:px-4 lg:py-14">
+        <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center border border-border-strong bg-bg-subtle text-foreground">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex size-9 shrink-0 items-center justify-center border border-border-strong bg-bg-subtle text-foreground">
                 <Layers className="size-4" aria-hidden="true" />
               </span>
-              <div>
+              <div className="min-w-0">
                 <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-faint">
                   03 // Capability Matrix
                 </p>
@@ -259,40 +259,51 @@ export default async function AboutPage() {
           </div>
 
           <div className="mt-6 grid gap-px border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
-            {SKILL_GROUPS.map((group, idx) => (
-              <article key={group.name} className="flex flex-col bg-card p-5">
-                <div className="flex items-center justify-between gap-2 border-b border-border pb-2.5">
-                  <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.06em] text-foreground">
-                    {group.name}
-                  </h3>
-                  <span className="font-mono text-[10px] tabular-nums text-ink-faint">
-                    {String(idx + 1).padStart(2, "0")} · {String(group.skills.length).padStart(2, "0")}
-                  </span>
-                </div>
-                <ul className="mt-3.5 flex flex-wrap gap-1.5">
-                  {group.skills.map((skill) => (
-                    <li
-                      key={skill}
-                      className="inline-flex items-center border border-border bg-bg-subtle px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-foreground"
-                    >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+            {SKILL_GROUPS.map((group, idx) => {
+              const isLast = idx === SKILL_GROUPS.length - 1;
+              const mdSpan = isLast && SKILL_GROUPS.length % 2 === 1 ? "md:col-span-2" : "";
+              const lgSpan = isLast
+                ? SKILL_GROUPS.length % 3 === 1
+                  ? "lg:col-span-3"
+                  : SKILL_GROUPS.length % 3 === 2
+                    ? "lg:col-span-2"
+                    : "lg:col-span-1"
+                : "";
+              return (
+                <article key={group.name} className={`flex min-w-0 flex-col bg-card p-5 ${mdSpan} ${lgSpan}`}>
+                  <div className="flex items-center justify-between gap-2 border-b border-border pb-2.5">
+                    <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.06em] text-foreground">
+                      {group.name}
+                    </h3>
+                    <span className="shrink-0 font-mono text-[10px] tabular-nums text-ink-faint">
+                      {String(idx + 1).padStart(2, "0")} · {String(group.skills.length).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <ul className="mt-3.5 flex flex-wrap gap-1.5">
+                    {group.skills.map((skill) => (
+                      <li
+                        key={skill}
+                        className="inline-flex items-center border border-border bg-bg-subtle px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-foreground"
+                      >
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Section 4: Education & Activities */}
       <section id="education" aria-labelledby="education-heading" className="border-t border-border bg-bg-subtle">
-        <div className="mx-auto max-w-[1200px] px-6 py-10 max-[380px]:px-4 lg:py-14">
-          <div className="flex items-center gap-3">
-            <span className="flex size-9 items-center justify-center border border-border-strong bg-card text-foreground">
+        <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-14">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center border border-border-strong bg-card text-foreground">
               <GraduationCap className="size-4" aria-hidden="true" />
             </span>
-            <div>
+            <div className="min-w-0">
               <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-faint">
                 04 // Credentials
               </p>

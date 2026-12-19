@@ -67,14 +67,14 @@ export function ProjectsExplorer({
   return (
     <div className="flex flex-col gap-6">
       {hasFilters ? (
-        <div className="flex items-center justify-between border-b border-border pb-3 font-mono text-[11px] uppercase tracking-[0.12em]">
-          <p className="text-ink-muted" role="status">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border pb-3 font-mono text-[11px] uppercase tracking-[0.12em]">
+          <p className="min-w-0 break-words text-ink-muted" role="status">
             Filtered: {category ?? query} ({String(filtered.length).padStart(2, "0")})
           </p>
           <button
             type="button"
             onClick={clearAll}
-            className="text-foreground underline underline-offset-4 transition-opacity hover:opacity-75"
+            className="shrink-0 whitespace-nowrap text-foreground underline underline-offset-4 transition-opacity hover:opacity-75"
           >
             Show all
           </button>

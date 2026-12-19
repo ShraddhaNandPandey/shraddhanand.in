@@ -16,9 +16,9 @@ export function LivePreviewEmbed({ url, title }: { url: string; title: string })
   return (
     <div className="overflow-hidden rounded-none border border-border bg-card">
       {/* Browser chrome bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-subtle px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-subtle px-3 py-2.5 sm:px-4">
         <div className="flex min-w-0 items-center gap-2">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
+          <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
             <span className="size-2 rounded-none bg-border-strong" />
             <span className="size-2 rounded-none bg-border-strong" />
             <span className="size-2 rounded-none bg-border-strong" />
@@ -28,7 +28,7 @@ export function LivePreviewEmbed({ url, title }: { url: string; title: string })
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <div
             role="group"
             aria-label="Preview viewport size"
@@ -78,7 +78,9 @@ export function LivePreviewEmbed({ url, title }: { url: string; title: string })
         <div
           className={cn(
             "overflow-hidden rounded-none border border-border bg-white transition-all duration-300 motion-reduce:transition-none",
-            viewport === "desktop" ? "h-[560px] w-full" : "h-[640px] w-full max-w-[390px]"
+            viewport === "desktop"
+              ? "h-[min(560px,68dvh)] min-h-[320px] w-full"
+              : "h-[min(640px,72dvh)] min-h-[360px] w-full max-w-[390px]"
           )}
         >
           <iframe

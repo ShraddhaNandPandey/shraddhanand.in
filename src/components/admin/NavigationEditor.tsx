@@ -75,7 +75,7 @@ export function NavigationEditor({ items }: { items: NavItemRow[] }) {
         const group = items.filter((item) => item.location === location.value);
         return (
           <section key={location.value} aria-labelledby={`nav-${location.value}`} className="rounded-xl border border-border bg-card p-5 shadow-e1">
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <h2 id={`nav-${location.value}`} className="font-heading text-base font-semibold text-foreground">{location.label}</h2>
               <Button variant="outline" size="sm" className="h-9 gap-1.5" onClick={() => openNew(location.value)}>
                 <Plus className="size-4" aria-hidden="true" /> Add link
@@ -87,12 +87,12 @@ export function NavigationEditor({ items }: { items: NavItemRow[] }) {
               <ul className="flex flex-col gap-2">
                 {group.map((item, index) => (
                   <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-bg-subtle px-3 py-2.5">
-                    <div className="min-w-0">
+                    <div className="min-w-0 max-w-full flex-1">
                       <p className="truncate text-sm font-medium text-ink">
                         {item.label} <span className="text-xs text-ink-faint">→ {item.href}</span>
                       </p>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                       <Badge variant="outline" className={item.isVisible ? "border-success/30 bg-success-tint text-success" : "border-border bg-bg-subtle text-ink-muted"}>
                         {item.isVisible ? "visible" : "hidden"}
                       </Badge>

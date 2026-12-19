@@ -140,8 +140,8 @@ export function LearningForm({ initial }: { initial?: LearningEntryRecord }) {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-      <div className="grid gap-4 border border-border bg-card p-5 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="flex flex-col gap-1.5">
+      <div className="grid gap-4 border border-border bg-card p-5 sm:grid-cols-2 xl:grid-cols-4">
+        <label className="flex min-w-0 flex-col gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
             Date *
           </span>
@@ -150,18 +150,18 @@ export function LearningForm({ initial }: { initial?: LearningEntryRecord }) {
             required
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="h-10 border border-input bg-background px-3 font-mono text-xs text-foreground outline-none focus-visible:border-foreground"
+            className="h-10 w-full min-w-0 border border-input bg-background px-3 font-mono text-xs text-foreground outline-none focus-visible:border-foreground"
           />
         </label>
 
-        <label className="flex flex-col gap-1.5">
+        <label className="flex min-w-0 flex-col gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
             Topic *
           </span>
           <select
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            className="h-10 border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:border-foreground"
+            className="h-10 w-full min-w-0 border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:border-foreground"
           >
             {LEARNING_TOPICS.map((t) => (
               <option key={t} value={t}>
@@ -171,14 +171,14 @@ export function LearningForm({ initial }: { initial?: LearningEntryRecord }) {
           </select>
         </label>
 
-        <label className="flex flex-col gap-1.5">
+        <label className="flex min-w-0 flex-col gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
             Mastery Level
           </span>
           <select
             value={confidence}
             onChange={(e) => setConfidence(e.target.value as LearningConfidence)}
-            className="h-10 border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:border-foreground"
+            className="h-10 w-full min-w-0 border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:border-foreground"
           >
             <option value="exploring">Exploring</option>
             <option value="understood">Understood</option>
@@ -186,7 +186,7 @@ export function LearningForm({ initial }: { initial?: LearningEntryRecord }) {
           </select>
         </label>
 
-        <label className="flex flex-col gap-1.5">
+        <label className="flex min-w-0 flex-col gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
             Study Time (mins)
           </span>
@@ -197,7 +197,7 @@ export function LearningForm({ initial }: { initial?: LearningEntryRecord }) {
             value={timeSpentMins}
             onChange={(e) => setTimeSpentMins(e.target.value)}
             placeholder="e.g. 45"
-            className="h-10 border border-input bg-background px-3 font-mono text-xs text-foreground outline-none focus-visible:border-foreground"
+            className="h-10 w-full min-w-0 border border-input bg-background px-3 font-mono text-xs text-foreground outline-none focus-visible:border-foreground"
           />
         </label>
       </div>
@@ -233,14 +233,14 @@ export function LearningForm({ initial }: { initial?: LearningEntryRecord }) {
         </label>
 
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
               Full Explanation (Markdown — Your Own Words) *
             </span>
             <button
               type="button"
               onClick={() => setPreviewMode((p) => !p)}
-              className="inline-flex items-center gap-1.5 border border-border bg-bg-subtle px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-foreground hover:border-foreground"
+              className="inline-flex shrink-0 items-center gap-1.5 border border-border bg-bg-subtle px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-foreground hover:border-foreground"
             >
               {previewMode ? (
                 <>
@@ -257,7 +257,7 @@ export function LearningForm({ initial }: { initial?: LearningEntryRecord }) {
           </div>
 
           {previewMode ? (
-            <div className="min-h-[240px] border border-border bg-background p-5">
+            <div className="min-h-[240px] overflow-x-auto break-words border border-border bg-background p-5">
               {explanationMd.trim() ? (
                 <LearningMarkdown content={explanationMd} />
               ) : (
@@ -319,7 +319,7 @@ export function LearningForm({ initial }: { initial?: LearningEntryRecord }) {
 
         {/* Optional Zero-Cost Study Agent Quiz JSON */}
         <div className="flex flex-col gap-1.5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
               Study Agent Quiz JSON (Optional — auto-generated if empty)
             </span>
@@ -341,7 +341,7 @@ export function LearningForm({ initial }: { initial?: LearningEntryRecord }) {
                   )
                 )
               }
-              className="border border-border bg-bg-subtle px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-ink-muted hover:border-foreground hover:text-foreground"
+              className="shrink-0 border border-border bg-bg-subtle px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-ink-muted hover:border-foreground hover:text-foreground"
             >
               Insert Template
             </button>
@@ -391,7 +391,7 @@ export function LearningForm({ initial }: { initial?: LearningEntryRecord }) {
           </label>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           {initial ? (
             <Button
               type="button"

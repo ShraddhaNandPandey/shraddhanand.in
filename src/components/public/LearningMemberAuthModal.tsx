@@ -137,29 +137,29 @@ export function LearningMemberAuthModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="member-otp-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex justify-center overflow-y-auto bg-black/70 p-3 backdrop-blur-[2px] sm:p-4"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) resetAndClose();
       }}
     >
-      <div className="w-full max-w-md border border-border-strong bg-card shadow-e2">
+      <div className="my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto border border-border-strong bg-card shadow-e2">
         {/* Header Bar */}
-        <div className="flex items-center justify-between border-b border-border bg-bg-subtle px-5 py-3">
-          <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground">
-            <KeyRound className="size-3.5 text-brand-600 dark:text-brand-300" aria-hidden="true" />
-            Pro Member Sign In // OTP
+        <div className="flex items-center justify-between gap-2 border-b border-border bg-bg-subtle px-4 py-3 sm:px-5">
+          <span className="inline-flex min-w-0 items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground sm:tracking-[0.16em]">
+            <KeyRound className="size-3.5 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
+            <span className="truncate">Pro Member Sign In // OTP</span>
           </span>
           <button
             type="button"
             onClick={resetAndClose}
             aria-label="Close member sign-in modal"
-            className="flex size-7 items-center justify-center text-ink-muted transition-colors hover:text-foreground"
+            className="flex size-8 shrink-0 items-center justify-center text-ink-muted transition-colors hover:text-foreground"
           >
             <X className="size-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {step === "done" ? (
             <div className="flex flex-col items-center py-6 text-center">
               <CheckCircle2 className="size-8 text-success" aria-hidden="true" />
@@ -170,7 +170,7 @@ export function LearningMemberAuthModal({
                 Pro Access Unlocked
               </h2>
               <p className="mt-1 text-xs text-ink-muted">
-                Signed in as <span className="font-mono text-foreground">{email}</span>. Loading
+                Signed in as <span className="break-all font-mono text-foreground">{email}</span>. Loading
                 your notes…
               </p>
             </div>
@@ -242,12 +242,12 @@ export function LearningMemberAuthModal({
               >
                 Enter Verification Code
               </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+              <p className="mt-1.5 break-all text-xs leading-relaxed text-ink-muted">
                 {info || `We sent a 6-digit code to ${email}.`}
               </p>
 
               {devCode ? (
-                <div className="mt-3 flex items-center justify-between gap-2 border border-warning/40 bg-warning-tint px-3 py-2 font-mono text-xs">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border border-warning/40 bg-warning-tint px-3 py-2 font-mono text-xs">
                   <span className="text-warning">
                     LOCAL DEV OTP: <strong className="tracking-[0.2em]">{devCode}</strong>
                   </span>

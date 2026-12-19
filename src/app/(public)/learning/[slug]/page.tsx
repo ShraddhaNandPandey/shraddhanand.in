@@ -149,7 +149,7 @@ export default async function LearningDetailPage({
             />
           </div>
 
-          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px] xl:gap-10">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px] xl:gap-10">
             {/* LEFT MAIN CLASSROOM COLUMN */}
             <div className="min-w-0">
               {/* Lesson Header */}
@@ -259,9 +259,9 @@ export default async function LearningDetailPage({
                                 href={res.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 text-sm text-ink-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                                className="inline-flex max-w-full items-center gap-1.5 text-sm text-ink-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
                               >
-                                <span>{res.label || res.url}</span>
+                                <span className="min-w-0 [overflow-wrap:anywhere]">{res.label || res.url}</span>
                                 <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
                               </a>
                             </li>
@@ -293,7 +293,7 @@ export default async function LearningDetailPage({
                       </span>
                     </Link>
                   ) : (
-                    <div />
+                    <div className="hidden sm:block" />
                   )}
                   {next ? (
                     <Link
@@ -314,7 +314,7 @@ export default async function LearningDetailPage({
             </div>
 
             {/* RIGHT STICKY TEACHING RAIL — Lesson Outline + Cheat Sheet + Concept Check */}
-            <aside className="flex flex-col gap-5 lg:sticky lg:top-20">
+            <aside className="branded-scrollbar flex min-w-0 flex-col gap-5 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
               {/* 1. Lesson Snapshot & Analogy Cheat-Sheet */}
               <div className="border border-border bg-card">
                 <div className="flex items-center justify-between border-b border-border bg-bg-subtle px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">

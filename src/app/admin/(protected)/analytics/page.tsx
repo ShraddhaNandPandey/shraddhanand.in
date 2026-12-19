@@ -83,11 +83,11 @@ export default async function AdminAnalyticsPage() {
                     const width = Math.max(4, Math.round((row._count._all / max) * 100));
                     return (
                       <li key={row.path ?? "unknown"} className="flex items-center gap-3">
-                        <span className="w-40 shrink-0 truncate font-mono text-xs text-ink-muted">{row.path}</span>
+                        <span className="w-24 shrink-0 truncate font-mono text-xs text-ink-muted sm:w-36 xl:w-40">{row.path}</span>
                         <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-bg-subtle" aria-hidden="true">
                           <span className="block h-full rounded-full bg-brand-500" style={{ width: `${width}%` }} />
                         </span>
-                        <span className="w-10 text-right text-xs font-medium text-ink">{row._count._all}</span>
+                        <span className="w-10 shrink-0 text-right text-xs font-medium text-ink">{row._count._all}</span>
                       </li>
                     );
                   })}

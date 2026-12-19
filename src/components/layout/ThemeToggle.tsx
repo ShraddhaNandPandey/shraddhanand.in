@@ -28,7 +28,7 @@ export function ThemeToggle() {
           variant="ghost"
           size="icon"
           aria-label="Toggle color theme"
-          className="size-9 rounded-[2px] border border-transparent text-ink-muted transition-colors hover:border-border hover:bg-accent hover:text-foreground"
+          className="size-10 rounded-[2px] border border-transparent text-ink-muted transition-colors hover:border-border hover:bg-accent hover:text-foreground sm:size-9"
         >
           <span className="relative flex size-4 items-center justify-center">
             <Sun

@@ -32,9 +32,9 @@ export function SectionHeader({
         <p className="inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">
           <span
             aria-hidden="true"
-            className="h-px w-5 bg-foreground/45"
+            className="h-px w-5 shrink-0 bg-foreground/45"
           />
-          <span aria-hidden="true" className="text-foreground/45">
+          <span aria-hidden="true" className="shrink-0 text-foreground/45">
             {"//"}
           </span>
           <span>{eyebrow}</span>
@@ -42,7 +42,7 @@ export function SectionHeader({
       ) : null}
       <h2
         id={headingId}
-        className="text-h2 font-semibold uppercase tracking-[0.04em] text-foreground"
+        className="text-h2 font-semibold uppercase tracking-[0.04em] break-words text-balance text-foreground"
       >
         {title}
       </h2>

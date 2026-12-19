@@ -65,7 +65,7 @@ function Section({
             {section.bullets.map((item) => (
               <li key={item} className="flex items-start gap-2.5 leading-relaxed text-ink-muted">
                 <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-none bg-foreground/60" />
-                {item}
+                <span className="min-w-0 break-words">{item}</span>
               </li>
             ))}
           </ul>
@@ -147,17 +147,19 @@ export default async function ProjectCaseStudyPage({
       {/* Confidentiality restriction banner (v2 §7.3) */}
       {project.confidential ? (
         <div className="border-b border-border bg-warning-tint" role="note">
-          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-3 px-6 py-4 max-[380px]:px-4">
-            <Lock className="size-4 shrink-0 text-warning" aria-hidden="true" />
-            <p className="text-sm text-ink">
-              <span className="font-semibold">Details are limited;</span> this is professional work
-              performed for Mazagon Dock Shipbuilders Ltd. — internal documents, code, screenshots
-              and sensitive implementation details are not published. Contact me to discuss this
-              work.
-            </p>
+          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-3 px-4 py-4 sm:px-6">
+            <div className="flex min-w-[220px] flex-1 items-start gap-3">
+              <Lock className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
+              <p className="min-w-0 text-sm text-ink">
+                <span className="font-semibold">Details are limited;</span> this is professional work
+                performed for Mazagon Dock Shipbuilders Ltd. — internal documents, code, screenshots
+                and sensitive implementation details are not published. Contact me to discuss this
+                work.
+              </p>
+            </div>
             <Link
               href="/contact?type=career"
-              className="ml-auto inline-flex min-h-9 items-center rounded-none px-2 font-mono text-xs font-medium uppercase tracking-[0.1em] text-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="inline-flex min-h-9 shrink-0 items-center rounded-none px-2 font-mono text-xs font-medium uppercase tracking-[0.1em] text-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:ml-auto"
             >
               Contact me →
             </Link>
@@ -192,7 +194,7 @@ export default async function ProjectCaseStudyPage({
               Technology stack
             </h2>
             <div className="mt-4 overflow-x-auto rounded-none border border-border">
-              <table className="w-full min-w-125 border-collapse text-left text-sm">
+              <table className="w-full border-collapse text-left text-sm sm:min-w-125">
                 <thead>
                   <tr className="border-b border-border bg-bg-subtle">
                     <th scope="col" className="px-4 py-3 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-foreground">
@@ -206,10 +208,10 @@ export default async function ProjectCaseStudyPage({
                 <tbody>
                   {cs.technology.map((row) => (
                     <tr key={row.area} className="border-b border-border last:border-b-0">
-                      <th scope="row" className="px-4 py-3 align-top font-medium text-foreground">
+                      <th scope="row" className="break-words px-4 py-3 align-top font-medium text-foreground">
                         {row.area}
                       </th>
-                      <td className="px-4 py-3 text-ink-muted">{row.items}</td>
+                      <td className="break-words px-4 py-3 text-ink-muted">{row.items}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -276,7 +278,7 @@ export default async function ProjectCaseStudyPage({
               </h2>
               <div className="mt-4 flex flex-wrap gap-3">
                 {cs.links.map((link) => (
-                  <Button key={link.href} variant="outline" asChild className="h-11 rounded-none px-5 font-mono text-xs uppercase tracking-[0.12em]">
+                  <Button key={link.href} variant="outline" asChild className="h-auto min-h-11 max-w-full whitespace-normal rounded-none px-5 py-2.5 text-center font-mono text-xs uppercase tracking-[0.12em]">
                     <a href={link.href} target="_blank" rel="noopener noreferrer">
                       {link.label}
                       <ExternalLink className="size-4" aria-hidden="true" />

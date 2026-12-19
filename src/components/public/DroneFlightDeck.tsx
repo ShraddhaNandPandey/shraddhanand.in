@@ -264,14 +264,14 @@ export function DroneFlightDeck({
       exit={{ opacity: 0, y: 20 }}
       transition={{ duration: 0.22 }}
       className={cn(
-        "fixed bottom-4 right-4 z-[95] border border-border-strong bg-card/95 shadow-[0_18px_50px_rgba(0,0,0,0.55)] backdrop-blur-md sm:bottom-5 sm:right-5",
+        "fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom))] right-4 z-[95] max-h-[calc(100dvh-5rem-env(safe-area-inset-bottom))] overflow-y-auto border border-border-strong bg-card/95 shadow-[0_18px_50px_rgba(0,0,0,0.55)] backdrop-blur-md sm:bottom-5 sm:right-5",
         hudMinimized ? "w-auto max-w-[calc(100vw-2rem)]" : "left-4 sm:left-auto sm:w-[448px]"
       )}
     >
       {hudMinimized ? (
         <div className="flex flex-wrap items-center gap-2 bg-bg-subtle px-2.5 py-2 font-mono text-[9.5px] uppercase tracking-[0.1em] sm:px-3">
-          {/* Always keep a compact 360° analog thumbstick + boost reachable on small screens even when minimized! */}
-          <div className="flex items-center gap-1 sm:hidden">
+          {/* Keep compact 360° analog thumbstick + boost reachable on mobile & coarse-pointer tablets when minimized! */}
+          <div className="flex items-center gap-1 [@media(hover:hover)_and_(pointer:fine)]:sm:hidden">
             <AnalogThumbstick
               compact
               activeDirs={activeDirs}
@@ -469,16 +469,16 @@ export function DroneFlightDeck({
       ) : (
         <>
           {/* Header Telemetry Strip */}
-          <div className="flex items-center justify-between gap-2 border-b border-border bg-bg-subtle px-3.5 py-2 font-mono text-[9.5px] uppercase tracking-[0.11em]">
-            <div className="flex items-center gap-1.5 font-semibold text-foreground">
-              <Radar className="size-3.5 text-success" aria-hidden="true" />
-              <span className="tabular-nums text-success">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle px-2.5 py-2 font-mono text-[9.5px] uppercase tracking-[0.06em] sm:px-3.5 sm:tracking-[0.11em]">
+            <div className="flex min-w-0 items-center gap-1.5 font-semibold text-foreground">
+              <Radar className="size-3.5 shrink-0 text-success" aria-hidden="true" />
+              <span className="truncate tabular-nums text-success">
                 {telemetry.rpm.toLocaleString()} RPM
               </span>
               <span className="text-ink-faint">·</span>
               <span
                 className={cn(
-                  "inline-flex items-center gap-0.5 tabular-nums",
+                  "inline-flex shrink-0 items-center gap-0.5 tabular-nums",
                   telemetry.batteryPct <= 20
                     ? "text-error"
                     : telemetry.batteryVolts < 22.4
@@ -488,29 +488,29 @@ export function DroneFlightDeck({
                 title="6S LiPo Battery Charge & Live Load Voltage"
               >
                 {telemetry.batteryPct <= 20 ? (
-                  <BatteryLow className="size-3" aria-hidden="true" />
+                  <BatteryLow className="size-3 shrink-0" aria-hidden="true" />
                 ) : (
-                  <Battery className="size-3" aria-hidden="true" />
+                  <Battery className="size-3 shrink-0" aria-hidden="true" />
                 )}
-                {roundedBattery}% ({telemetry.batteryVolts.toFixed(1)}V)
+                {roundedBattery}%<span className="hidden sm:inline"> ({telemetry.batteryVolts.toFixed(1)}V)</span>
               </span>
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => setAutoEnterOnHover((v) => !v)}
                 title="Automatically open links after hovering 1.2s"
                 className={cn(
-                  "inline-flex h-6 items-center gap-1 border px-1.5 text-[8.5px] font-semibold transition-colors",
+                  "inline-flex h-7 items-center gap-1 border px-1.5 text-[8.5px] font-semibold transition-colors sm:h-6",
                   autoEnterOnHover
                     ? "border-warning/50 bg-warning-tint text-warning"
                     : "border-border bg-card text-ink-faint hover:text-foreground"
                 )}
               >
-                <Zap className="size-2.5" aria-hidden="true" />
-                <span>AUTO</span>
+                <Zap className="size-2.5 shrink-0" aria-hidden="true" />
+                <span className="hidden sm:inline">AUTO</span>
               </button>
 
               <button
@@ -520,18 +520,18 @@ export function DroneFlightDeck({
                 title={muted ? "Unmute rotor & wind audio (M)" : "Mute rotor & wind audio (M)"}
                 aria-label={muted ? "Unmute drone sound" : "Mute drone sound"}
                 className={cn(
-                  "inline-flex h-6 items-center gap-1 border px-1.5 text-[8.5px] font-semibold transition-colors",
+                  "inline-flex h-7 items-center gap-1 border px-1.5 text-[8.5px] font-semibold transition-colors sm:h-6",
                   muted
                     ? "border-border bg-card text-ink-faint hover:text-foreground"
                     : "border-success/40 bg-success-tint text-success"
                 )}
               >
                 {muted ? (
-                  <VolumeX className="size-3" aria-hidden="true" />
+                  <VolumeX className="size-3 shrink-0" aria-hidden="true" />
                 ) : (
-                  <Volume2 className="size-3" aria-hidden="true" />
+                  <Volume2 className="size-3 shrink-0" aria-hidden="true" />
                 )}
-                <span>{muted ? "OFF" : "SFX"}</span>
+                <span className="hidden sm:inline">{muted ? "OFF" : "SFX"}</span>
               </button>
 
               <button
@@ -553,9 +553,9 @@ export function DroneFlightDeck({
                     ? "Cancel return to home"
                     : "Return to charging dock and land"
                 }
-                className="inline-flex h-6 items-center gap-1 border border-error/40 bg-error/10 px-1.5 text-[8.5px] font-semibold text-error transition-colors hover:bg-error hover:text-white disabled:opacity-50"
+                className="inline-flex h-7 items-center gap-1 border border-error/40 bg-error/10 px-1.5 text-[8.5px] font-semibold text-error transition-colors hover:bg-error hover:text-white disabled:opacity-50 sm:h-6"
               >
-                <Power className="size-2.5" aria-hidden="true" />
+                <Power className="size-2.5 shrink-0" aria-hidden="true" />
                 <span>
                   {phase === "arming"
                     ? "ARMING"
@@ -573,7 +573,7 @@ export function DroneFlightDeck({
                 onClick={() => setHudMinimized(true)}
                 title="Minimize Flight Deck"
                 aria-label="Minimize flight controller"
-                className="inline-flex h-6 w-6 items-center justify-center border border-border bg-card text-ink-muted transition-colors hover:border-foreground hover:text-foreground"
+                className="inline-flex h-7 w-7 items-center justify-center border border-border bg-card text-ink-muted transition-colors hover:border-foreground hover:text-foreground sm:h-6 sm:w-6"
               >
                 <Minus className="size-3" aria-hidden="true" />
               </button>
@@ -628,7 +628,7 @@ export function DroneFlightDeck({
             </button>
 
             <div
-              className="flex items-end gap-1 border border-border bg-card px-2 py-1"
+              className="hidden items-end gap-1 border border-border bg-card px-2 py-1 sm:flex"
               title="Live 4-Motor Differential RPM Mixer (M1-M4)"
             >
               {telemetry.motorPct.map((pct, idx) => (
@@ -698,19 +698,21 @@ export function DroneFlightDeck({
           {/* Milestone 01 Tracker: Blind Restricted-Zone Identification by Photo Capture */}
           <div className="border-b border-border bg-bg-subtle/60 px-3.5 py-2">
             {telemetry.nfzReconUnlocked ? (
-              <div className="flex items-center justify-between gap-2 font-mono text-[8.5px] uppercase tracking-[0.12em]">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-success">
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-success" />
-                  M1 COMPLETE · {telemetry.reconCapturedCount}/{telemetry.reconRequiredCount} ZONES IDENTIFIED
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[8.5px] uppercase tracking-[0.12em]">
+                <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-success">
+                  <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-success" />
+                  <span className="truncate">
+                    M1 COMPLETE · {telemetry.reconCapturedCount}/{telemetry.reconRequiredCount} ZONES
+                  </span>
                 </span>
-                <span className="tabular-nums text-ink-muted">NFZ RADAR 220PX</span>
+                <span className="shrink-0 tabular-nums text-ink-muted">NFZ RADAR 220PX</span>
               </div>
             ) : (
               <>
-                <div className="flex items-center justify-between gap-2 font-mono text-[8.5px] uppercase tracking-[0.12em]">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
-                    <Camera className="size-3 text-warning" aria-hidden="true" />
-                    M1 // IDENTIFY RESTRICTED ZONES
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[8.5px] uppercase tracking-[0.12em]">
+                  <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-foreground">
+                    <Camera className="size-3 shrink-0 text-warning" aria-hidden="true" />
+                    <span className="truncate">M1 // RESTRICTED ZONES</span>
                   </span>
                   <div className="flex items-center gap-1.5">
                     <div className="flex items-center gap-1" aria-hidden="true">
@@ -770,13 +772,14 @@ export function DroneFlightDeck({
 
             <div className="flex min-w-0 flex-col gap-2">
               <div className="border border-border bg-background px-2.5 py-2">
-                <div className="flex items-center justify-between gap-2 font-mono text-[8.5px] uppercase tracking-[0.12em]">
+                <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-[8.5px] uppercase tracking-[0.12em]">
                   <span className="inline-flex items-center gap-1 text-ink-faint">
-                    <Crosshair className="size-2.5 text-success" aria-hidden="true" />
-                    {lockedTarget ? "Target Locked" : "Airspeed / Thr"}
+                    <Crosshair className="size-2.5 shrink-0 text-success" aria-hidden="true" />
+                    <span className="hidden sm:inline">{lockedTarget ? "Target Locked" : "Airspeed / Thr"}</span>
+                    <span className="sm:hidden">{lockedTarget ? "Locked" : "THR"}</span>
                   </span>
                   <span className="tabular-nums text-foreground">
-                    {telemetry.speedMs.toFixed(1)} m/s · THR {telemetry.throttlePct}%
+                    {telemetry.speedMs.toFixed(1)} m/s<span className="hidden sm:inline"> · THR {telemetry.throttlePct}%</span>
                   </span>
                 </div>
                 <div className="mt-1.5 h-1 w-full bg-bg-subtle">
@@ -840,19 +843,19 @@ export function DroneFlightDeck({
                     type="button"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => engageTarget(lockedTarget)}
-                    className="inline-flex h-8 items-center justify-center gap-1 border border-success bg-success px-2 font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-black transition-opacity hover:opacity-90"
+                    className="inline-flex h-auto min-h-8 items-center justify-center gap-1 border border-success bg-success px-2 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-black transition-opacity hover:opacity-90 sm:tracking-[0.1em]"
                   >
                     <Navigation className="size-3 shrink-0" aria-hidden="true" />
-                    <span className="truncate">Open (E)</span>
+                    <span className="truncate">Open<span className="hidden sm:inline"> (E)</span></span>
                   </button>
                   <button
                     type="button"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={capturePhoto}
-                    className="inline-flex h-8 items-center justify-center gap-1 border border-border-strong bg-card px-2 font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+                    className="inline-flex h-auto min-h-8 items-center justify-center gap-1 border border-border-strong bg-card px-2 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background sm:tracking-[0.1em]"
                   >
                     <Camera className="size-3 shrink-0" aria-hidden="true" />
-                    <span className="truncate">Snap (Enter)</span>
+                    <span className="truncate">Snap<span className="hidden sm:inline"> (Enter)</span></span>
                   </button>
                 </div>
               ) : (
@@ -862,20 +865,24 @@ export function DroneFlightDeck({
                   disabled={phase !== "flying"}
                   onClick={capturePhoto}
                   className={cn(
-                    "inline-flex h-8 w-full items-center justify-center gap-1.5 border font-mono text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors",
+                    "inline-flex h-auto min-h-8 w-full items-center justify-center gap-1.5 border px-2 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors sm:tracking-[0.12em]",
                     phase !== "flying"
                       ? "cursor-not-allowed border-border bg-bg-subtle text-ink-faint"
                       : "border-border-strong bg-card text-foreground hover:border-foreground hover:bg-foreground hover:text-background"
                   )}
                 >
-                  <Camera className="size-3" aria-hidden="true" />
-                  <span>
-                    {phase === "flying" ? "Snap Recon Photo (Enter)" : "Standby"}
+                  <Camera className="size-3 shrink-0" aria-hidden="true" />
+                  <span className="truncate">
+                    {phase === "flying" ? (
+                      <>Snap Photo<span className="hidden sm:inline"> (Enter)</span></>
+                    ) : (
+                      "Standby"
+                    )}
                   </span>
                 </button>
               )}
 
-              <p className="font-mono text-[8px] uppercase tracking-[0.09em] text-ink-faint">
+              <p className="hidden font-mono text-[8px] uppercase tracking-[0.09em] text-ink-faint sm:block">
                 <span className="text-foreground">Enter</span> Photo ·{" "}
                 <span className="text-foreground">E</span> Open ·{" "}
                 <span className="text-foreground">1/2/3</span> Mode ·{" "}

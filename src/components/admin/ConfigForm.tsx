@@ -99,7 +99,7 @@ export function ConfigForm({
         </div>
       ) : null}
       {[...groups.entries()].map(([group, groupFields]) => (
-        <fieldset key={group} className="rounded-xl border border-border bg-bg-subtle/60 p-5">
+        <fieldset key={group} className="min-w-0 rounded-xl border border-border bg-bg-subtle/60 p-5">
           <legend className="px-2 font-heading text-sm font-semibold uppercase tracking-wide text-ink-muted">{group}</legend>
           <div className="grid gap-5 sm:grid-cols-2">
             {groupFields.map((field) => {
@@ -187,7 +187,7 @@ export function ConfigForm({
           </div>
         </fieldset>
       ))}
-      <div className="sticky bottom-4 flex items-center gap-3 rounded-xl border border-border bg-card/95 p-4 shadow-e2 backdrop-blur">
+      <div className="sticky bottom-4 flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card/95 p-4 shadow-e2 backdrop-blur">
         <Button type="submit" disabled={pending} className="h-11 px-5">
           {pending ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Save className="size-4" aria-hidden="true" />}
           {pending ? "Saving…" : submitLabel}

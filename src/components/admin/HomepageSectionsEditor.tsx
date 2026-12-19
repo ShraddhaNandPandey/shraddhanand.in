@@ -88,11 +88,11 @@ export function HomepageSectionsEditor({ sections }: { sections: HomeSectionRow[
         return (
           <div key={section.id} className="rounded-xl border border-border bg-card p-4 shadow-e1">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="flex size-8 items-center justify-center rounded-md bg-brand-100 font-mono text-xs font-semibold text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-100 font-mono text-xs font-semibold text-brand-700 dark:bg-brand-950 dark:text-brand-300">
                   {index + 1}
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-ink">{section.key}</p>
                   <p className="text-xs text-ink-faint">{section.description || "Section"}</p>
                 </div>

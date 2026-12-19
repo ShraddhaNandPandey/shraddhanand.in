@@ -24,7 +24,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-none border px-2.5 py-1 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.12em]",
+        "inline-flex max-w-full items-center gap-1.5 rounded-none border px-2.5 py-1 font-mono text-[10px] font-medium uppercase leading-snug tracking-[0.12em]",
         TONES[tone],
         className
       )}

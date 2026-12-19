@@ -51,11 +51,11 @@ export function PageHeader({
         </svg>
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 py-10 max-[380px]:px-4 lg:py-14">
+      <div className="relative mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:py-14">
         <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink-faint">
           {eyebrow}
         </p>
-        <h1 className="mt-2.5 max-w-4xl font-heading text-h1 font-semibold uppercase tracking-[0.03em] text-foreground">
+        <h1 className="mt-2.5 max-w-4xl break-words font-heading text-h1 font-semibold uppercase tracking-[0.03em] text-foreground">
           {title}
         </h1>
         {lede ? (

@@ -173,7 +173,7 @@ export function ResourceTable({
           ) : null}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-border bg-card">
+        <div className="overflow-x-auto rounded-xl border border-border bg-card">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-border bg-bg-subtle text-xs uppercase tracking-wide text-ink-muted">
@@ -187,10 +187,24 @@ export function ResourceTable({
               {rows.map((row) => (
                 <tr key={row.id} className="border-b border-border last:border-0 hover:bg-bg-subtle/60">
                   <td className="max-w-[280px] px-4 py-3">
-                    <Link href={`${basePath}/${row.id}`} className="font-medium text-ink underline-offset-2 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                    <Link href={`${basePath}/${row.id}`} className="break-words font-medium text-ink underline-offset-2 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50">
                       {row.title}
                     </Link>
-                    <p className="text-xs text-ink-faint md:hidden">{row.meta ?? ""}</p>
+                    <p className="break-words text-xs text-ink-faint md:hidden">{row.meta ?? ""}</p>
+                    {row.badge || row.secondaryBadge ? (
+                      <div className="mt-1 flex flex-wrap items-center gap-1 sm:hidden">
+                        {row.badge ? (
+                          <Badge variant="outline" className={STATUS_STYLES[row.badge] ?? "border-border text-ink-muted"}>
+                            {row.badge === "true" ? "visible" : row.badge === "false" ? "hidden" : row.badge}
+                          </Badge>
+                        ) : null}
+                        {row.secondaryBadge ? (
+                          <Badge variant="outline" className={STATUS_STYLES[row.secondaryBadge] ?? "border-border text-ink-muted"}>
+                            {row.secondaryBadge === "true" ? "flagged" : row.secondaryBadge === "false" ? "not set" : row.secondaryBadge}
+                          </Badge>
+                        ) : null}
+                      </div>
+                    ) : null}
                   </td>
                   <td className="hidden max-w-[260px] px-4 py-3 text-ink-muted md:table-cell">{row.meta ?? "—"}</td>
                   <td className="hidden px-4 py-3 sm:table-cell">
@@ -278,7 +292,7 @@ export function ResourceTable({
 
       {/* Pagination */}
       {totalPages > 1 ? (
-        <nav aria-label="Pagination" className="flex items-center justify-between gap-3">
+        <nav aria-label="Pagination" className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <Button
             variant="outline"
             disabled={page <= 1 || pending}

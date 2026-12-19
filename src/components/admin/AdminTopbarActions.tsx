@@ -45,9 +45,9 @@ export function AdminTopbarActions({
   };
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-2 sm:gap-4">
       <TooltipProvider delayDuration={0}>
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-4 xl:flex">
           <label className="flex items-center gap-2 text-xs font-medium text-ink-muted">
             <Tooltip>
               <TooltipTrigger asChild>
@@ -83,9 +83,9 @@ export function AdminTopbarActions({
         </div>
       </TooltipProvider>
       <form action={signOutAction}>
-        <Button variant="ghost" type="submit" className="h-11 gap-2 text-ink-muted" aria-label="Sign out of the admin panel">
+        <Button variant="ghost" type="submit" className="h-11 gap-2 px-2.5 text-ink-muted sm:px-4" aria-label="Sign out of the admin panel">
           <LogOut className="size-4" aria-hidden="true" />
-          Sign out
+          <span className="hidden min-[380px]:inline">Sign out</span>
         </Button>
       </form>
     </div>

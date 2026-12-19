@@ -33,12 +33,12 @@ export default async function ExperiencePage() {
 
       {/* Experience timeline (v2 §7.5) — print-friendly */}
       <section id="timeline" aria-labelledby="timeline-heading" className="bg-background">
-        <div className="mx-auto max-w-[1200px] px-6 py-8 max-[380px]:px-4 lg:py-12">
-          <div className="flex items-center gap-3">
-            <span className="flex size-9 items-center justify-center rounded-none border border-border-strong bg-bg-subtle text-foreground">
+        <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-12 lg:py-16">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-none border border-border-strong bg-bg-subtle text-foreground">
               <Briefcase className="size-4" aria-hidden="true" />
             </span>
-            <h1 id="timeline-heading" className="text-h2 font-semibold uppercase tracking-[0.04em] text-foreground">
+            <h1 id="timeline-heading" className="min-w-0 break-words text-h2 font-semibold uppercase tracking-[0.04em] text-foreground">
               Experience timeline
             </h1>
           </div>
@@ -50,12 +50,12 @@ export default async function ExperiencePage() {
 
       {/* Education history */}
       <section id="education" aria-labelledby="education-heading" className="border-y border-border bg-bg-subtle">
-        <div className="mx-auto max-w-[1200px] px-6 py-16 max-[380px]:px-4 lg:py-24">
-          <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-none border border-border-strong bg-card text-foreground">
-              <GraduationCap className="size-5" aria-hidden="true" />
+        <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-12 lg:py-16">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-none border border-border-strong bg-card text-foreground">
+              <GraduationCap className="size-4" aria-hidden="true" />
             </span>
-            <h2 id="education-heading" className="text-h2 font-semibold uppercase tracking-[0.04em] text-foreground">
+            <h2 id="education-heading" className="min-w-0 break-words text-h2 font-semibold uppercase tracking-[0.04em] text-foreground">
               Education history
             </h2>
           </div>
@@ -67,12 +67,12 @@ export default async function ExperiencePage() {
 
       {/* Technical training and activities */}
       <section id="activities" aria-labelledby="activities-heading" className="bg-background">
-        <div className="mx-auto max-w-[1200px] px-6 py-16 max-[380px]:px-4 lg:py-20">
-          <div className="flex items-center gap-3">
-            <span className="flex size-9 items-center justify-center rounded-none border border-border-strong bg-bg-subtle text-foreground">
+        <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-12 lg:py-16">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-none border border-border-strong bg-bg-subtle text-foreground">
               <Users className="size-4" aria-hidden="true" />
             </span>
-            <h2 id="activities-heading" className="text-h2 font-semibold uppercase tracking-[0.04em] text-foreground">
+            <h2 id="activities-heading" className="min-w-0 break-words text-h2 font-semibold uppercase tracking-[0.04em] text-foreground">
               Training &amp; activities
             </h2>
           </div>

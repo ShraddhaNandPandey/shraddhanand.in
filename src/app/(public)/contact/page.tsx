@@ -55,7 +55,7 @@ export default async function ContactPage({
             </div>
           </div>
 
-          <aside className="flex flex-col gap-6">
+          <aside className="flex min-w-0 flex-col gap-6">
             <div className="rounded-none border border-border bg-bg-subtle p-6">
               <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.08em] text-foreground">
                 Direct contact
@@ -67,7 +67,7 @@ export default async function ContactPage({
                     className="flex min-h-11 items-center gap-2.5 text-ink-muted outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     <Mail className="size-4 shrink-0 text-foreground" aria-hidden="true" />
-                    {identity.email}
+                    <span className="min-w-0 break-all">{identity.email}</span>
                   </a>
                 </li>
                 {identity.linkedin ? (

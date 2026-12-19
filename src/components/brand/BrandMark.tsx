@@ -31,7 +31,7 @@ export function BrandMark({
   const idSuffix = `${size}-${variant}`;
 
   return (
-    <span className={cn("inline-flex items-center gap-3", className)}>
+    <span className={cn("inline-flex items-center gap-2 sm:gap-3", className)}>
       <svg
         width={size}
         height={size}
@@ -93,10 +93,10 @@ export function BrandMark({
       {variant === "lockup" ? (
         <span
           className={cn(
-            "font-heading font-semibold uppercase tracking-[0.22em] text-foreground select-none",
+            "font-heading font-semibold uppercase tracking-[0.12em] whitespace-nowrap text-foreground select-none sm:tracking-[0.22em]",
             wordmarkClassName
           )}
-          style={{ fontSize: size * 0.52, lineHeight: 1 }}
+          style={{ fontSize: `clamp(11px, ${size * 0.52}px, 5vw)`, lineHeight: 1 }}
         >
           SHRADDHANAND
           <span className="text-foreground/55">.</span>

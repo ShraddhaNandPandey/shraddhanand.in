@@ -65,7 +65,7 @@ function WebhooksVsPollingLab() {
       {/* Lab Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle px-4 py-2.5">
         <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground">
-          <Zap className="size-3.5 text-success" aria-hidden="true" />
+          <Zap className="size-3.5 shrink-0 text-success" aria-hidden="true" />
           <span>Interactive Architecture Lab // Live Simulation</span>
         </div>
 
@@ -110,9 +110,10 @@ function WebhooksVsPollingLab() {
             </span>
           </div>
 
+          <div className="overflow-x-auto pb-1">
           <svg
             viewBox="0 0 760 112"
-            className="h-auto w-full overflow-visible"
+            className="h-auto w-full min-w-[600px] overflow-visible"
             role="img"
             aria-label="Animated polling request loop flowchart"
           >
@@ -233,6 +234,7 @@ function WebhooksVsPollingLab() {
               Mostly idle
             </text>
           </svg>
+          </div>
         </div>
 
         {/* Track B: WEBHOOK */}
@@ -246,9 +248,10 @@ function WebhooksVsPollingLab() {
             </span>
           </div>
 
+          <div className="overflow-x-auto pb-1">
           <svg
             viewBox="0 0 760 112"
-            className="h-auto w-full overflow-visible"
+            className="h-auto w-full min-w-[600px] overflow-visible"
             role="img"
             aria-label="Animated webhook instant push architecture flowchart"
           >
@@ -398,6 +401,7 @@ function WebhooksVsPollingLab() {
               {webhookStage === 4 ? "Active in 42ms · 200 OK" : "Instant DB Update"}
             </text>
           </svg>
+          </div>
         </div>
       </div>
 
@@ -476,11 +480,11 @@ function IdempotencyRetriesLab() {
       {/* Header + Mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle px-4 py-2.5">
         <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground">
-          <ShieldCheck className="size-3.5 text-success" aria-hidden="true" />
+          <ShieldCheck className="size-3.5 shrink-0 text-success" aria-hidden="true" />
           <span>Interactive Retry Simulator // Click Retry Multiple Times</span>
         </div>
 
-        <div className="inline-flex border border-border bg-card p-0.5 font-mono text-[10px] uppercase tracking-[0.1em]">
+        <div className="grid w-full grid-cols-2 border border-border bg-card p-0.5 font-mono text-[10px] uppercase tracking-[0.1em] sm:inline-flex sm:w-auto">
           <button
             type="button"
             onClick={() => switchMode(true)}
@@ -514,9 +518,9 @@ function IdempotencyRetriesLab() {
           <button
             type="button"
             onClick={sendWebhookAttempt}
-            className="inline-flex h-8 items-center gap-1.5 border border-foreground bg-foreground px-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-transparent hover:text-foreground"
+            className="inline-flex min-h-8 items-center gap-1.5 border border-foreground bg-foreground px-3.5 py-1.5 text-left font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-transparent hover:text-foreground"
           >
-            <RefreshCw className="size-3" aria-hidden="true" />
+            <RefreshCw className="size-3 shrink-0" aria-hidden="true" />
             <span>
               {attempts === 0
                 ? "1. Send Payment Webhook"
@@ -567,10 +571,10 @@ function IdempotencyRetriesLab() {
       </div>
 
       {/* Animated SVG Architecture Pipeline */}
-      <div className="bg-background p-4 sm:p-5">
+      <div className="overflow-x-auto bg-background p-3 pb-4 sm:p-5">
         <svg
           viewBox="0 0 760 170"
-          className="h-auto w-full overflow-visible"
+          className="h-auto w-full min-w-[600px] overflow-visible"
           role="img"
           aria-label="Interactive idempotency and retry architecture pipeline"
         >
@@ -948,7 +952,7 @@ function TransformerAttentionLab() {
       {/* Lab Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle px-4 py-2.5">
         <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground">
-          <Zap className="size-3.5 text-success" aria-hidden="true" />
+          <Zap className="size-3.5 shrink-0 text-success" aria-hidden="true" />
           <span>Interactive Self-Attention Lab // Why &quot;Bank&quot; Changes Meaning</span>
         </div>
 
@@ -1027,9 +1031,10 @@ function TransformerAttentionLab() {
           </span>
         </div>
 
+        <div className="overflow-x-auto pb-1">
         <svg
           viewBox="0 0 760 198"
-          className="h-auto w-full overflow-visible"
+          className="h-auto w-full min-w-[620px] overflow-visible"
           role="img"
           aria-label="Interactive self-attention arcs showing how each token attends to surrounding words"
         >
@@ -1178,6 +1183,7 @@ function TransformerAttentionLab() {
             );
           })}
         </svg>
+        </div>
 
         {/* Live Softmax Next-Token Probability Distribution */}
         <div className="mt-4 border border-border bg-card p-3.5">
@@ -1252,17 +1258,17 @@ function GenericOutlineFlowLab({
 
   return (
     <div className="my-7 border border-border-strong bg-card">
-      <div className="flex items-center justify-between gap-2 border-b border-border bg-bg-subtle px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground">
-        <span className="inline-flex items-center gap-2">
-          <Zap className="size-3.5 text-success" aria-hidden="true" />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground">
+        <span className="inline-flex min-w-0 items-center gap-2">
+          <Zap className="size-3.5 shrink-0 text-success" aria-hidden="true" />
           Concept Architecture Roadmap
         </span>
-        <span className="text-ink-faint">
+        <span className="shrink-0 whitespace-nowrap text-ink-faint">
           Step {String(activeStep + 1).padStart(2, "0")} /{" "}
           {String(steps.length).padStart(2, "0")}
         </span>
       </div>
-      <div className="grid gap-2 p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-2 p-4 sm:grid-cols-2 xl:grid-cols-4">
         {steps.map((step, idx) => {
           const isActive = idx === activeStep;
           return (

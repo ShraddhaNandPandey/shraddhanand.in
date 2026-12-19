@@ -156,7 +156,7 @@ export function LearningExplorer({
       ) : null}
 
       {/* Focused 2-Column Workspace: Left Editorial Feed + Right Sticky Streak & Membership Rail */}
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_316px]">
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_316px]">
         {/* Left Main Column: Plain-Language Concept Library */}
         <div className="min-w-0">
           {filtered.length > 0 ? (
@@ -169,22 +169,22 @@ export function LearningExplorer({
                     className="group flex flex-col border border-border bg-card transition-all duration-200 hover:border-foreground/50 hover:shadow-e2"
                   >
                     {/* Top Metadata Bar */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle/40 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em]">
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold tabular-nums text-foreground">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle/40 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] sm:px-5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="whitespace-nowrap font-semibold tabular-nums text-foreground">
                           DAY {String(entry.dayNumber).padStart(2, "0")}
                         </span>
                         <span className="text-border-strong" aria-hidden="true">
                           /
                         </span>
-                        <span className="text-ink-faint">{formatDisplayDate(entry.date)}</span>
+                        <span className="whitespace-nowrap text-ink-faint">{formatDisplayDate(entry.date)}</span>
                         <span className="text-border-strong" aria-hidden="true">
                           /
                         </span>
                         <span className="font-medium text-foreground">{entry.topic}</span>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         {entry.isRead ? (
                           <span className="inline-flex items-center gap-0.5 border border-success/40 bg-success-tint px-1.5 py-0.5 text-[9px] font-semibold text-success">
                             <Check className="size-2.5" aria-hidden="true" />
@@ -252,7 +252,7 @@ export function LearningExplorer({
                     </div>
 
                     {/* Footer Action Strip */}
-                    <div className="flex items-center justify-between border-t border-border bg-bg-subtle/40 px-5 py-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-bg-subtle/40 px-4 py-3 sm:px-5">
                       <Link
                         href={`/learning/${entry.slug}`}
                         className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:text-brand-600 dark:hover:text-brand-300"
@@ -261,13 +261,13 @@ export function LearningExplorer({
                           {entry.isLocked ? "Preview Subscriber Note" : "Read Full Breakdown"}
                         </span>
                         <ArrowUpRight
-                          className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          className="size-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                           aria-hidden="true"
                         />
                       </Link>
 
                       {entry.timeSpentMins ? (
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] tabular-nums text-ink-faint">
+                        <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-mono text-[10px] tabular-nums text-ink-faint">
                           <Clock className="size-3" aria-hidden="true" />
                           {entry.timeSpentMins} MIN
                         </span>
@@ -309,7 +309,7 @@ export function LearningExplorer({
         </div>
 
         {/* Right Sticky Rail: Live Streak + Compact Activity Matrix + Membership Card */}
-        <aside className="flex flex-col gap-5 lg:sticky lg:top-20">
+        <aside className="grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 lg:sticky lg:top-20 lg:flex lg:flex-col">
           {/* Streak & Consistency Tracker Card */}
           <div className="border border-border bg-card">
             <div className="flex items-center justify-between border-b border-border bg-bg-subtle px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">

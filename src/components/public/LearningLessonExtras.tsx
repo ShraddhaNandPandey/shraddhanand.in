@@ -243,7 +243,7 @@ export function LearningHinglishBox({ slug }: { slug: string }) {
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle px-4 py-2.5">
         <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground">
-          <Languages className="size-3.5 text-brand-600 dark:text-brand-300" aria-hidden="true" />
+          <Languages className="size-3.5 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
           <span id="hinglish-heading">Hinglish Explainer // Simple Classroom Version</span>
         </div>
         <span className="border border-border-strong bg-card px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
@@ -314,7 +314,7 @@ export function LearningInterviewPrep({ slug }: { slug: string }) {
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-subtle px-4 py-3">
         <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground">
-          <Briefcase className="size-3.5 text-warning" aria-hidden="true" />
+          <Briefcase className="size-3.5 shrink-0 text-warning" aria-hidden="true" />
           <span id="interview-heading">
             Interview Prep // Top {interviews.length} Questions Asked on This Topic
           </span>

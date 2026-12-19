@@ -140,7 +140,7 @@ export function MessageList({
           <div key={message.id} className="flex items-start justify-end gap-2.5">
             <div
               className={cn(
-                "max-w-[85%] rounded-none border border-foreground bg-foreground px-4 py-2.5 text-sm leading-relaxed text-background",
+                "min-w-0 max-w-[85%] rounded-none border border-foreground bg-foreground px-4 py-2.5 text-sm leading-relaxed break-words [overflow-wrap:anywhere] text-background",
                 compact && "px-3 py-2"
               )}
             >
@@ -157,7 +157,7 @@ export function MessageList({
               {message.content ? (
                 <div
                   className={cn(
-                    "whitespace-pre-wrap rounded-none px-4 py-2.5 text-sm leading-relaxed",
+                    "min-w-0 whitespace-pre-wrap rounded-none px-4 py-2.5 text-sm leading-relaxed break-words [overflow-wrap:anywhere]",
                     message.failed
                       ? "border border-error/40 bg-error-tint text-ink"
                       : message.id === "welcome"
@@ -177,13 +177,13 @@ export function MessageList({
                       key={`${message.id}-${citation.marker}`}
                       href={citation.url}
                       className={cn(
-                        "inline-flex items-center gap-1 rounded-[2px] border border-border-strong bg-bg-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-foreground outline-none transition-colors hover:border-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                        "inline-flex max-w-full min-w-0 items-center gap-1 rounded-[2px] border border-border-strong bg-bg-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-foreground outline-none transition-colors hover:border-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
                         compact && "px-2 py-0.5 text-[10px]"
                       )}
                     >
-                      <span aria-hidden="true">{citation.marker}</span>
-                      <span className="uppercase opacity-70">{sourceTypeLabel(citation.sourceType)}</span>
-                      <span className="max-w-40 truncate" title={citation.title}>
+                      <span className="shrink-0" aria-hidden="true">{citation.marker}</span>
+                      <span className="shrink-0 uppercase opacity-70">{sourceTypeLabel(citation.sourceType)}</span>
+                      <span className="min-w-0 truncate" title={citation.title}>
                         {citation.title}
                       </span>
                     </Link>

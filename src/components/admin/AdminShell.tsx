@@ -235,7 +235,7 @@ export function AdminShell({
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Topbar */}
         <header className="sticky top-0 z-40 border-b border-border bg-card/90 backdrop-blur-md">
-          <div className="flex h-16 items-center gap-3 px-4 lg:px-6">
+          <div className="flex h-16 items-center gap-2 px-4 sm:gap-3 lg:px-6">
             {/* Mobile menu */}
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
@@ -257,7 +257,7 @@ export function AdminShell({
               </SheetContent>
             </Sheet>
 
-            <div className="relative hidden max-w-md flex-1 sm:block">
+            <div className="relative hidden min-w-0 max-w-md flex-1 sm:block">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-faint" aria-hidden="true" />
               <Input
                 type="search"
@@ -269,12 +269,12 @@ export function AdminShell({
               />
             </div>
 
-            <div className="ml-auto flex items-center gap-4">
+            <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-4">
               {topbarActions}
-              <Button variant="outline" asChild className="h-11">
-                <Link href="/">
+              <Button variant="outline" asChild className="h-11 px-2.5 sm:px-4">
+                <Link href="/" aria-label="View public site">
                   <Eye className="size-4" aria-hidden="true" />
-                  View site
+                  <span className="hidden min-[380px]:inline">View site</span>
                 </Link>
               </Button>
             </div>

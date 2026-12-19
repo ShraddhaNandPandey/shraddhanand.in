@@ -294,7 +294,7 @@ export function ContactForm({
                 <FormDescription>Between 20 and 5000 characters.</FormDescription>
                 <span
                   className={cn(
-                    "font-mono text-xs tabular-nums",
+                    "shrink-0 whitespace-nowrap font-mono text-xs tabular-nums",
                     field.value.trim().length >= 20 ? "text-success" : "text-ink-faint"
                   )}
                 >
@@ -352,14 +352,14 @@ export function ContactForm({
               ) : (
                 <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
               )}
-              <span>
+              <span className="min-w-0 flex-1 break-words">
                 {submission.text}
                 {submission.kind === "error" ? (
                   <>
                     {" "}
                     <a
                       href="mailto:shraddhanand1155@gmail.com"
-                      className="font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                      className="break-all font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                       shraddhanand1155@gmail.com
                     </a>

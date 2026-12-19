@@ -28,15 +28,15 @@ export function AvailabilityBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-[2px] border px-2.5 py-1.5",
-        "font-mono text-[11px] font-medium uppercase leading-none tracking-[0.12em]",
+        "inline-flex max-w-full items-center gap-2 rounded-[2px] border px-2.5 py-1.5 text-left",
+        "font-mono text-[11px] font-medium uppercase leading-snug tracking-[0.12em]",
         TONE_CLASSES[tone],
         className
       )}
     >
       <span
         aria-hidden="true"
-        className="relative flex size-2 items-center justify-center"
+        className="relative flex size-2 shrink-0 items-center justify-center"
       >
         {isActive ? (
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-current opacity-60 motion-reduce:animate-none" />

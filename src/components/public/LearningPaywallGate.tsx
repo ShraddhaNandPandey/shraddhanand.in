@@ -224,7 +224,7 @@ export function LearningPaywallGate({
               setStatus("error");
               setFeedback(
                 verifyData.error ??
-                  "Payment captured, but verification failed. Use Member Sign In with OTP or contact support."
+                "Payment captured, but verification failed. Use Member Sign In with OTP or contact support."
               );
               return;
             }
@@ -263,7 +263,7 @@ export function LearningPaywallGate({
   const renderPlanSelector = (compact = false) => {
     if (!razorpayEnabled || plans.length === 0) return null;
     return (
-      <div className={cn("grid grid-cols-2 gap-2", compact ? "mt-3.5" : "mt-5 max-w-md")}>
+      <div className={cn("grid grid-cols-1 gap-2 min-[360px]:grid-cols-2", compact ? "mt-3.5" : "mt-5 max-w-md")}>
         {plans.map((plan) => {
           const selected = plan.code === activePlan.code;
           return (
@@ -273,18 +273,18 @@ export function LearningPaywallGate({
               onClick={() => setSelectedPlan(plan.code)}
               aria-pressed={selected}
               className={cn(
-                "flex flex-col items-start border px-3 py-2.5 text-left transition-colors",
+                "flex flex-col items-start border px-2.5 py-2.5 text-left transition-colors sm:px-3",
                 selected
                   ? "border-foreground bg-foreground text-background"
                   : "border-border bg-background text-foreground hover:border-foreground/50"
               )}
             >
-              <div className="flex w-full items-center justify-between gap-1 font-mono text-[9px] font-semibold uppercase tracking-[0.12em]">
+              <div className="flex w-full flex-wrap items-center justify-between gap-1 font-mono text-[9px] font-semibold uppercase tracking-[0.12em]">
                 <span>{plan.shortLabel}</span>
                 {plan.badge ? (
                   <span
                     className={cn(
-                      "px-1 py-0.5 text-[8px]",
+                      "whitespace-nowrap px-1 py-0.5 text-[8px]",
                       selected
                         ? "bg-background/20 text-background"
                         : "bg-success-tint text-success"
@@ -316,7 +316,7 @@ export function LearningPaywallGate({
   if (mode === "paywall") {
     return (
       <>
-        <div className="relative overflow-hidden border border-border-strong bg-card p-6 sm:p-8">
+        <div className="relative overflow-hidden border border-border-strong bg-card p-4 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-warning">
               <Lock className="size-3.5" aria-hidden="true" />
@@ -453,7 +453,7 @@ export function LearningPaywallGate({
 
             {!viewer.isAdmin && readerStats && readerStats.totalCount > 0 ? (
               <div className="mt-3.5 border-y border-border/70 py-3">
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em]">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.1em]">
                   <span className="text-ink-faint">Your Progress</span>
                   <span className="font-semibold tabular-nums text-foreground">
                     {readerStats.readCount} / {readerStats.totalCount} Read ·{" "}
@@ -622,7 +622,7 @@ export function LearningPaywallGate({
             <span>Subscribed to updates</span>
           </div>
         ) : (
-          <form onSubmit={handleWaitlistSubmit} className="flex w-full shrink-0 gap-2 sm:w-auto">
+          <form onSubmit={handleWaitlistSubmit} className="flex w-full shrink-0 flex-col gap-2 min-[380px]:flex-row sm:w-auto">
             <input
               type="email"
               required
@@ -630,7 +630,7 @@ export function LearningPaywallGate({
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter email for updates…"
               aria-label="Email address for daily learning updates"
-              className="h-9 w-full border border-border bg-card px-3 font-mono text-xs text-foreground outline-none placeholder:text-ink-faint focus-visible:border-foreground sm:w-56"
+              className="h-9 w-full min-w-0 flex-1 border border-border bg-card px-3 font-mono text-xs text-foreground outline-none placeholder:text-ink-faint focus-visible:border-foreground sm:w-56"
             />
             <button
               type="submit"

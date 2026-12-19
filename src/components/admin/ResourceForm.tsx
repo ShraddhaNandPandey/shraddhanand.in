@@ -180,7 +180,7 @@ export function ResourceForm({
         </div>
 
         {field.type === "markdown" && preview ? (
-          <div className="prose-brand min-h-[240px] rounded-lg border border-border bg-bg-subtle px-4 py-3 text-sm" aria-live="polite">
+          <div className="prose-brand min-h-[240px] overflow-x-auto break-words rounded-lg border border-border bg-bg-subtle px-4 py-3 text-sm" aria-live="polite">
             <ReactMarkdown>{String(value || "_Nothing to preview yet._")}</ReactMarkdown>
           </div>
         ) : field.type === "markdown" || field.type === "textarea" ? (
@@ -264,7 +264,7 @@ export function ResourceForm({
       ) : null}
 
       {groups.map(([group, groupFields]) => (
-        <fieldset key={group} className="rounded-xl border border-border bg-bg-subtle/60 p-5">
+        <fieldset key={group} className="min-w-0 rounded-xl border border-border bg-bg-subtle/60 p-5">
           <legend className="px-2 font-heading text-sm font-semibold uppercase tracking-wide text-ink-muted">{group}</legend>
           <div className="grid gap-5 sm:grid-cols-2">{groupFields.map(renderField)}</div>
         </fieldset>

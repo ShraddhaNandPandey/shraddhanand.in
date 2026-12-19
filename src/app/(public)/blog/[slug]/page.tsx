@@ -66,7 +66,7 @@ function ArticleBody({ post }: { post: BlogPost }) {
                 {block.items.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 leading-relaxed text-ink-muted">
                     <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-none bg-foreground/60" />
-                    {item}
+                    <span className="min-w-0 break-words">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -214,12 +214,12 @@ export default async function BlogArticlePage({
                   <h2 id="related" className="text-h4 font-semibold uppercase tracking-[0.04em] text-foreground">
                     Related articles
                   </h2>
-                  <div className="mt-4 grid gap-6 md:grid-cols-3">
+                  <div className="mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
                     {related.map((item) => (
                       <Link
                         key={item.slug}
                         href={`/blog/${item.slug}`}
-                        className="rounded-none border border-border bg-card p-5 outline-none transition-all duration-250 hover:-translate-y-0.5 hover:border-foreground/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        className="min-w-0 break-words rounded-none border border-border bg-card p-5 outline-none transition-all duration-250 hover:-translate-y-0.5 hover:border-foreground/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                       >
                         <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
                           {item.category}
@@ -236,7 +236,7 @@ export default async function BlogArticlePage({
 
             {/* TOC sidebar */}
             <div className="hidden lg:block">
-              <div className="sticky top-24">
+              <div className="branded-scrollbar sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto">
                 <TableOfContents entries={toc} />
               </div>
             </div>

@@ -76,7 +76,7 @@ export function ChatWidget({
         role="log"
         aria-live="polite"
         aria-label="Conversation"
-        className="branded-scrollbar flex min-h-56 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4"
+        className="branded-scrollbar flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4"
       >
         <MessageList messages={chat.messages} stage={chat.stage} onFeedback={chat.sendFeedback} compact />
       </div>

@@ -462,7 +462,7 @@ export function HeroWirelessChargingPad({
     <div
       ref={dockRef}
       data-drone-ui="true"
-      className="relative flex w-[164px] select-none flex-col items-center"
+      className="relative flex w-[132px] select-none flex-col items-center sm:w-[164px]"
     >
       <button
         type="button"
@@ -479,7 +479,7 @@ export function HeroWirelessChargingPad({
             : "Recon Drone wireless charging pad (idle)"
         }
         className={cn(
-          "group relative flex h-[98px] w-[164px] items-center justify-center bg-transparent outline-none",
+          "group relative flex h-[78px] w-[132px] items-center justify-center bg-transparent outline-none sm:h-[98px] sm:w-[164px]",
           canTakeOff ? "cursor-pointer" : "cursor-default"
         )}
       >

@@ -89,10 +89,10 @@ export async function Footer() {
       </div>
 
       {/* Main Navigation Grid — clean open layout without column divider lines */}
-      <div className="mx-auto max-w-[1200px] px-6 py-12 max-[380px]:px-4 md:py-16">
-        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.6fr_repeat(3,1fr)] lg:gap-12">
+      <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
+        <div className="grid gap-10 sm:grid-cols-3 lg:grid-cols-[1.6fr_repeat(3,1fr)] lg:gap-12">
           {/* Identity & Direct Channel */}
-          <div className="flex flex-col gap-5 sm:col-span-2 md:col-span-1">
+          <div className="flex min-w-0 flex-col gap-5 sm:col-span-3 lg:col-span-1">
             <BrandMark size={26} />
             <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
               {identity.bioTwoLine}
@@ -124,7 +124,7 @@ export async function Footer() {
 
           {/* CMS Navigation Columns */}
           {columns.map((column) => (
-            <nav key={column.heading} aria-label={column.heading}>
+            <nav key={column.heading} aria-label={column.heading} className="min-w-0">
               <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-foreground">
                 {column.heading}
               </h3>
@@ -136,7 +136,7 @@ export async function Footer() {
                       {...(link.isExternal
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
-                      className="group -mx-1.5 flex min-h-9 items-center justify-between gap-2 px-1.5 text-sm text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60"
+                      className="group -mx-1.5 flex min-h-11 items-center justify-between gap-2 px-1.5 text-sm text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-9"
                     >
                       <span>{link.label}</span>
                       <ArrowUpRight
@@ -161,7 +161,7 @@ export async function Footer() {
 
       {/* Bottom Legal & Controls Bar */}
       <div className="border-t border-border bg-bg-subtle/50">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-4 max-[380px]:px-4">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-4 pt-4 pb-16 sm:px-6 sm:pr-44 sm:pb-4 2xl:pr-6">
           <p className="font-mono text-[11px] tracking-[0.06em] text-ink-faint">
             {identity.copyright}
           </p>
@@ -175,13 +175,13 @@ export async function Footer() {
             </span>
             <Link
               href="/privacy-policy"
-              className="inline-flex min-h-9 items-center font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60"
+              className="inline-flex min-h-11 items-center font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-9"
             >
               Privacy
             </Link>
             <Link
               href="/terms"
-              className="inline-flex min-h-9 items-center font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60"
+              className="inline-flex min-h-11 items-center font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-9"
             >
               Terms
             </Link>

@@ -56,7 +56,7 @@ export default async function ServicesPage() {
             {SERVICES.map((service) => (
               <article
                 key={service.slug}
-                className="flex flex-col gap-4 rounded-none border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/50 lg:p-8 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="flex flex-col gap-4 rounded-none border border-border bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/50 sm:p-6 lg:p-8 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <h2 className="font-heading text-h3 font-semibold uppercase tracking-[0.04em] text-foreground">
                   {service.name}
@@ -89,7 +89,7 @@ export default async function ServicesPage() {
                 </div>
 
                 <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-                  <Button asChild className="h-11 rounded-none px-5 font-mono text-xs uppercase tracking-[0.12em]">
+                  <Button asChild className="h-auto min-h-11 max-w-full whitespace-normal rounded-none px-5 py-2.5 text-center font-mono text-xs uppercase tracking-[0.12em]">
                     <Link href={`/contact?type=freelance&topic=${service.slug}`}>Inquire about this service</Link>
                   </Button>
                 </div>

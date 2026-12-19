@@ -181,7 +181,7 @@ export function PublicNav({
     }
   };
 
-  const renderSearchSuggestions = () => {
+  const renderSearchSuggestions = (isDesktop = false) => {
     if (!searchFocused) return null;
     const canFilterSaved = Boolean(learningViewer?.subscriberId && !learningViewer?.isAdmin);
     const tierOptions: { id: LearningTierFilter; label: string }[] = [
@@ -195,16 +195,19 @@ export function PublicNav({
       <div
         role="listbox"
         aria-label="Topic and concept suggestions"
-        className="absolute left-0 right-0 top-full z-50 mt-1 border border-border-strong bg-card shadow-e2"
+        className={cn(
+          "branded-scrollbar absolute left-0 right-0 top-full z-50 mt-1 max-h-[min(70dvh,calc(100dvh-8.5rem))] overflow-y-auto border border-border-strong bg-card shadow-e2",
+          isDesktop && "md:min-w-[min(360px,calc(100vw-2rem))]"
+        )}
       >
         {/* Suggested Topics + Access Tier Strip */}
         {learningItems.length > 0 ? (
           <div className="border-b border-border bg-bg-subtle/60 p-3">
-            <div className="mb-2 flex items-center justify-between gap-2">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-ink-faint">
                 Filter by Topic
               </p>
-              <div className="inline-flex items-center gap-1">
+              <div className="inline-flex flex-wrap items-center gap-1">
                 {tierOptions.map((opt) => {
                   const active = learningTierFilter === opt.id;
                   return (
@@ -214,7 +217,7 @@ export function PublicNav({
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => selectTierFilter(opt.id)}
                       className={cn(
-                        "h-6 border px-2 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] transition-colors",
+                        "h-8 border px-2 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] transition-colors sm:h-6",
                         active
                           ? "border-foreground bg-foreground text-background"
                           : "border-border bg-card text-ink-muted hover:border-foreground/50 hover:text-foreground"
@@ -232,7 +235,7 @@ export function PublicNav({
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => selectLearningTopic(null)}
                 className={cn(
-                  "inline-flex h-7 items-center gap-1.5 border px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors",
+                  "inline-flex h-9 items-center gap-1.5 border px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors sm:h-7",
                   learningTopic === null
                     ? "border-foreground bg-foreground text-background"
                     : "border-border bg-card text-ink-muted hover:border-foreground/50 hover:text-foreground"
@@ -256,7 +259,7 @@ export function PublicNav({
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => selectLearningTopic(active ? null : t)}
                     className={cn(
-                      "inline-flex h-7 items-center gap-1.5 border px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors",
+                      "inline-flex h-9 items-center gap-1.5 border px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors sm:h-7",
                       active
                         ? "border-foreground bg-foreground text-background"
                         : "border-border bg-card text-ink-muted hover:border-foreground/50 hover:text-foreground"
@@ -344,14 +347,14 @@ export function PublicNav({
             scrolled ? "border-border-strong" : "border-border"
           )}
         >
-          <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-6 max-[380px]:px-4">
+          <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6">
             {/* Left: Subtle Back to Portfolio + Dedicated Learning Product Mark */}
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
               <Link
                 href="/"
                 title="Back to Portfolio"
                 aria-label="Back to Portfolio"
-                className="inline-flex size-9 items-center justify-center border border-border bg-bg-subtle/60 text-ink-muted transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="inline-flex size-10 shrink-0 items-center justify-center border border-border bg-bg-subtle/60 text-ink-muted transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 sm:size-9"
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
               </Link>
@@ -364,14 +367,14 @@ export function PublicNav({
                     setLearningTierFilter("all");
                   }
                 }}
-                className="inline-flex items-center gap-2.5 py-1 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="inline-flex min-w-0 items-center gap-2 py-1 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 sm:gap-2.5"
               >
                 <BrandMark size={24} variant="mark" />
-                <span className="flex flex-col leading-none">
-                  <span className="font-heading text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
+                <span className="flex min-w-0 flex-col leading-none">
+                  <span className="truncate font-heading text-xs font-semibold uppercase tracking-[0.1em] text-foreground sm:tracking-[0.14em]">
                     Daily Learning
                   </span>
-                  <span className="mt-0.5 max-w-[140px] truncate font-mono text-[9px] uppercase tracking-[0.12em] text-ink-faint sm:max-w-[180px]">
+                  <span className="mt-0.5 max-w-[120px] truncate font-mono text-[9px] uppercase tracking-[0.12em] text-ink-faint sm:max-w-[180px]">
                     {subUsername}
                   </span>
                 </span>
@@ -379,7 +382,7 @@ export function PublicNav({
             </div>
 
             {/* Center: Live Concept Search + Topic Suggestions Dropdown (Desktop md+) */}
-            <div ref={desktopSearchRef} className="relative hidden max-w-xl flex-1 md:block">
+            <div ref={desktopSearchRef} className="relative hidden min-w-0 max-w-xl flex-1 md:block">
               <form
                 onSubmit={handleLearningSearchSubmit}
                 className={cn(
@@ -400,8 +403,8 @@ export function PublicNav({
                     aria-label={`Remove ${learningTopic} topic filter`}
                     className="ml-2 inline-flex h-6 shrink-0 items-center gap-1 border border-foreground bg-foreground px-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-background transition-opacity hover:opacity-80"
                   >
-                    <span>{learningTopic}</span>
-                    <X className="size-2.5" aria-hidden="true" />
+                    <span className="max-w-[110px] truncate">{learningTopic}</span>
+                    <X className="size-2.5 shrink-0" aria-hidden="true" />
                   </button>
                 ) : null}
                 <input
@@ -425,24 +428,25 @@ export function PublicNav({
                     type="button"
                     aria-label="Clear search"
                     onClick={() => setLearningQuery("")}
-                    className="mr-1.5 flex size-6 shrink-0 items-center justify-center text-ink-muted hover:text-foreground"
+                    className="mr-1.5 flex size-8 shrink-0 items-center justify-center text-ink-muted hover:text-foreground sm:size-6"
                   >
                     <X className="size-3.5" aria-hidden="true" />
                   </button>
                 ) : null}
               </form>
-              {renderSearchSuggestions()}
+              {renderSearchSuggestions(true)}
             </div>
 
             {/* Right: Member Status / OTP Sign-In + Theme Toggle ONLY */}
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               {isActiveMember ? (
-                <div className="flex h-9 items-center gap-2 border border-success/40 bg-success-tint px-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em]">
+                <div className="flex h-10 items-center gap-1.5 border border-success/40 bg-success-tint px-2 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] sm:h-9 sm:gap-2 sm:px-2.5">
                   <span className="inline-flex items-center gap-1.5 text-success">
                     <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
-                    <span className="max-w-[110px] truncate sm:max-w-[175px]">
+                    <span className="hidden max-w-[72px] truncate sm:inline sm:max-w-[175px]">
                       {memberLabel}
                     </span>
+                    <span className="sm:hidden">Pro</span>
                   </span>
                   {!isAdminViewer ? (
                     <button
@@ -450,9 +454,9 @@ export function PublicNav({
                       onClick={handleLearningSignOut}
                       disabled={signingOut}
                       aria-label="Sign out of Pro membership"
-                      className="inline-flex items-center gap-1 border-l border-success/30 pl-2 text-ink-muted transition-colors hover:text-foreground disabled:opacity-50"
+                      className="inline-flex h-8 min-w-8 items-center justify-center gap-1 border-l border-success/30 pl-1.5 text-ink-muted transition-colors hover:text-foreground disabled:opacity-50 sm:h-auto sm:min-w-0 sm:pl-2"
                     >
-                      <LogOut className="size-3" aria-hidden="true" />
+                      <LogOut className="size-3.5 sm:size-3" aria-hidden="true" />
                       <span className="hidden sm:inline">Out</span>
                     </button>
                   ) : null}
@@ -461,26 +465,26 @@ export function PublicNav({
                 <button
                   type="button"
                   onClick={() => setLearningAuthOpen(true)}
-                  className="inline-flex h-9 items-center gap-1.5 border border-border-strong bg-card px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+                  className="inline-flex h-10 items-center gap-1.5 border border-border-strong bg-card px-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background sm:h-9 sm:px-3 sm:tracking-[0.12em]"
                 >
-                  <KeyRound className="size-3.5" aria-hidden="true" />
+                  <KeyRound className="size-3.5 shrink-0" aria-hidden="true" />
                   <span className="hidden sm:inline">Member Sign In</span>
                   <span className="sm:hidden">Sign In</span>
                 </button>
               )}
 
-              <div className="inline-flex h-9 items-center border border-border bg-bg-subtle/60 px-0.5">
+              <div className="inline-flex h-10 items-center border border-border bg-bg-subtle/60 px-0.5 sm:h-9">
                 <ThemeToggle />
               </div>
             </div>
           </div>
 
           {/* Mobile Search Bar (cleanly tucked into the same sticky learning header) */}
-          <div ref={mobileSearchRef} className="relative border-t border-border/70 px-6 py-2 max-[380px]:px-4 md:hidden">
+          <div ref={mobileSearchRef} className="relative border-t border-border/70 px-4 py-2 sm:px-6 md:hidden">
             <form
               onSubmit={handleLearningSearchSubmit}
               className={cn(
-                "flex h-9 w-full items-center border bg-card transition-colors",
+                "flex h-10 w-full items-center border bg-card transition-colors sm:h-9",
                 searchFocused ? "border-foreground" : "border-border"
               )}
             >
@@ -495,8 +499,8 @@ export function PublicNav({
                   aria-label={`Remove ${learningTopic} topic filter`}
                   className="ml-2 inline-flex h-6 shrink-0 items-center gap-1 border border-foreground bg-foreground px-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-background"
                 >
-                  <span>{learningTopic}</span>
-                  <X className="size-2.5" aria-hidden="true" />
+                  <span className="max-w-[110px] truncate">{learningTopic}</span>
+                  <X className="size-2.5 shrink-0" aria-hidden="true" />
                 </button>
               ) : null}
               <input
@@ -509,14 +513,14 @@ export function PublicNav({
                 }}
                 placeholder={learningTopic ? `Search ${learningTopic}…` : "Search concepts or topics…"}
                 aria-label="Search daily learning concepts"
-                className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-xs text-foreground outline-none placeholder:text-ink-faint"
+                className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-base text-foreground outline-none placeholder:text-ink-faint sm:text-xs"
               />
               {learningQuery ? (
                 <button
                   type="button"
                   aria-label="Clear search"
                   onClick={() => setLearningQuery("")}
-                  className="mr-1.5 flex size-6 shrink-0 items-center justify-center text-ink-muted hover:text-foreground"
+                  className="mr-1 flex size-8 shrink-0 items-center justify-center text-ink-muted hover:text-foreground"
                 >
                   <X className="size-3.5" aria-hidden="true" />
                 </button>
@@ -542,7 +546,7 @@ export function PublicNav({
         scrolled ? "border-border-strong" : "border-border"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-6 max-[380px]:px-4">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
         {/* Brand lockup */}
         <Link
           href="/"
@@ -648,11 +652,11 @@ export function PublicNav({
               side="right"
               className="w-[min(20rem,88vw)] gap-0 rounded-none border-l border-border bg-background p-0"
             >
-              <SheetHeader className="border-b border-border bg-bg-subtle px-5 py-4">
+              <SheetHeader className="shrink-0 border-b border-border bg-bg-subtle py-4 pr-12 pl-5">
                 <SheetTitle asChild>
-                  <div className="flex flex-col gap-1.5">
+                  <div className="flex min-w-0 flex-col gap-1.5">
                     <BrandMark size={22} />
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+                    <span className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
                       {pathname === "/" ? "/home" : pathname}
                     </span>
                     <span className="sr-only">Navigation menu</span>

@@ -67,7 +67,7 @@ export default async function AdminSecurityPage({
                       </p>
                       {item.userAgent ? <p className="mt-0.5 max-w-sm truncate text-xs text-ink-faint">{item.userAgent}</p> : null}
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <SessionStatus session={item} current={current} />
                       {!item.revokedAt ? <RevokeSessionButton sessionId={item.id} current={current} /> : null}
                     </div>
@@ -85,14 +85,14 @@ export default async function AdminSecurityPage({
             <h2 id="security-audit" className="font-heading text-base font-semibold text-foreground">Audit log</h2>
             <p className="mt-1 text-sm text-ink-muted">{audit.total} recorded mutation{audit.total === 1 ? "" : "s"} — actor, action, entity, safe change metadata and request context where trustworthy.</p>
           </div>
-          <form className="flex items-end gap-2" action="/admin/security">
+          <form className="flex w-full flex-wrap items-center gap-2 sm:w-auto" action="/admin/security">
             <label className="text-xs text-ink-muted" htmlFor="audit-action-filter">Action filter</label>
             <input
               id="audit-action-filter"
               name="action"
               defaultValue={actionFilter ?? ""}
               placeholder="e.g. project.create"
-              className="h-10 w-48 rounded-md border border-input bg-transparent px-3 text-sm"
+              className="h-10 w-full min-w-0 flex-1 rounded-md border border-input bg-transparent px-3 text-sm sm:w-48 sm:flex-none"
             />
             <Button type="submit" variant="outline" className="h-10">Filter</Button>
           </form>
@@ -135,7 +135,7 @@ export default async function AdminSecurityPage({
         )}
 
         {totalPages > 1 ? (
-          <nav aria-label="Audit log pagination" className="mt-4 flex items-center justify-between">
+          <nav aria-label="Audit log pagination" className="mt-4 flex flex-wrap items-center justify-between gap-2">
             <Button variant="outline" className="h-11" disabled={page <= 1} asChild={false}>
               <a href={`/admin/security?page=${page - 1}${actionFilter ? `&action=${encodeURIComponent(actionFilter)}` : ""}`}>Previous</a>
             </Button>
