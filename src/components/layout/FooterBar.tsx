@@ -14,7 +14,7 @@ export async function FooterBar() {
 
   return (
     <div className="mt-auto border-t border-border bg-bg-subtle/50 print:hidden">
-      <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-2.5 px-4 pt-3.5 pb-16 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:pr-44 sm:pb-4 2xl:pr-6">
+      <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-2.5 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-4">
         <p className="font-mono text-[11px] tracking-[0.06em] text-ink-faint">
           {identity.copyright}
         </p>

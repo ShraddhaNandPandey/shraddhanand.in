@@ -1945,63 +1945,7 @@ export function SiteDronePilot() {
         )
         : null}
 
-      {/* 2. COMPACT BOTTOM-RIGHT LAUNCH POD */}
-      <AnimatePresence>
-        {phase === "docked" ? (
-          <motion.button
-            key="pilot-launch-pod"
-            data-drone-ui="true"
-            type="button"
-            disabled={isBelowMinCharge}
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={launchDrone}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            whileHover={isBelowMinCharge ? undefined : { y: -2 }}
-            transition={{ duration: 0.2 }}
-            aria-label={
-              isBelowMinCharge
-                ? `Drone charging at ${roundedBattery}%. Minimum 10% required to fly.`
-                : "Ready to fly — launch Recon Drone"
-            }
-            className={cn(
-              "group fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-[85] inline-flex min-h-9 items-center gap-2 border bg-card/95 px-2.5 py-1.5 text-left shadow-[0_10px_28px_rgba(0,0,0,0.22)] backdrop-blur-md transition-colors dark:shadow-[0_10px_28px_rgba(0,0,0,0.48)] sm:bottom-5 sm:right-5 sm:min-h-0",
-              isBelowMinCharge
-                ? "cursor-not-allowed border-error/50 opacity-85"
-                : isFullyCharged
-                  ? "border-success/65 hover:border-foreground"
-                  : "border-border-strong hover:border-foreground"
-            )}
-          >
-            <span
-              aria-hidden="true"
-              className={cn(
-                "size-1.5 shrink-0 rounded-full",
-                isBelowMinCharge
-                  ? "animate-pulse bg-error"
-                  : isFullyCharged
-                    ? "bg-success"
-                    : "animate-pulse bg-warning"
-              )}
-            />
-            <span
-              className={cn(
-                "font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em]",
-                isBelowMinCharge
-                  ? "text-error"
-                  : isFullyCharged
-                    ? "text-success"
-                    : "text-foreground"
-              )}
-            >
-              {isBelowMinCharge ? `CHARGING ${roundedBattery}%` : "READY TO FLY"}
-            </span>
-          </motion.button>
-        ) : null}
-      </AnimatePresence>
-
-      {/* 3. ACTIVE FLIGHT ENVIRONMENT: WIND CANVAS + SHADOW + WAKE + RETICLE + DRONE */}
+      {/* 2. ACTIVE FLIGHT ENVIRONMENT: WIND CANVAS + SHADOW + WAKE + RETICLE + DRONE */}
       {isAirborne ? (
         <>
           <canvas

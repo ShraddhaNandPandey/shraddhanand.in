@@ -126,36 +126,36 @@ export async function Footer() {
           {columns.map((column, colIdx) => {
             const isLastOddMobile = colIdx === columns.length - 1 && columns.length % 2 === 1;
             return (
-            <nav
-              key={column.heading}
-              aria-label={column.heading}
-              className={`min-w-0 ${isLastOddMobile ? "col-span-2 border-t border-border/70 pt-6 sm:col-span-1 sm:border-t-0 sm:pt-0" : ""}`}
-            >
-              <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-foreground">
-                {column.heading}
-              </h3>
-              <ul
-                className={`mt-3 gap-0.5 sm:mt-4 sm:flex sm:flex-col ${isLastOddMobile ? "grid grid-cols-2 gap-x-4" : "flex flex-col"}`}
+              <nav
+                key={column.heading}
+                aria-label={column.heading}
+                className={`min-w-0 ${isLastOddMobile ? "col-span-2 border-t border-border/70 pt-6 sm:col-span-1 sm:border-t-0 sm:pt-0" : ""}`}
               >
-                {column.links.map((link) => (
-                  <li key={`${column.heading}-${link.href}`}>
-                    <Link
-                      href={link.href}
-                      {...(link.isExternal
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                      className="group -mx-1.5 flex min-h-10 items-center justify-between gap-2 px-1.5 text-sm text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-9"
-                    >
-                      <span>{link.label}</span>
-                      <ArrowUpRight
-                        className="size-3.5 shrink-0 opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 motion-reduce:transition-none"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+                <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-foreground">
+                  {column.heading}
+                </h3>
+                <ul
+                  className={`mt-3 gap-0.5 sm:mt-4 sm:flex sm:flex-col ${isLastOddMobile ? "grid grid-cols-2 gap-x-4" : "flex flex-col"}`}
+                >
+                  {column.links.map((link) => (
+                    <li key={`${column.heading}-${link.href}`}>
+                      <Link
+                        href={link.href}
+                        {...(link.isExternal
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                        className="group -mx-1.5 flex min-h-10 items-center justify-between gap-2 px-1.5 text-sm text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-9"
+                      >
+                        <span>{link.label}</span>
+                        <ArrowUpRight
+                          className="size-3.5 shrink-0 opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 motion-reduce:transition-none"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             );
           })}
         </div>
@@ -170,7 +170,7 @@ export async function Footer() {
 
       {/* Bottom Legal & Controls Bar */}
       <div className="border-t border-border bg-bg-subtle/50">
-        <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-2.5 px-4 pt-3.5 pb-16 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:pr-44 sm:pb-4 2xl:pr-6">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-2.5 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-4">
           <p className="font-mono text-[11px] tracking-[0.06em] text-ink-faint">
             {identity.copyright}
           </p>
