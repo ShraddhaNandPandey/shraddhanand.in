@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-11-21T03:51:26.910Z",
+  "sdkVersion": "0.0.18",
+  "nonStreaming": {
+    "ok": true,
+    "latencyMs": 394,
+    "model": "glm-4-plus",
+    "usage": {
+      "completion_tokens": 4,
+      "prompt_tokens": 28,
+      "total_tokens": 32
+    },
+    "replyPreview": "PROBE_OK"
+  },
+  "streaming": {
+    "attempted": true,
+    "returnedType": "[object ReadableStream]",
+    "isReadableStream": true,
+    "ok": true,
+    "sseEventCount": 17,
+    "tokenChunkCount": 16,
+    "firstTokenLatencyMs": 489,
+    "totalDurationMs": 489,
+    "interEventGapsMs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "verdict": "native-streaming",
+    "replyPreview": "One.\n\nTwo.\n\nThree.\n\nFour.\n\nFive.\n\nSix.\n\nSeven.\n\nEight.",
+    "usage": {
+      "prompt_tokens": 33,
+      "completion_tokens": 17,
+      "total_tokens": 50
+    }
+  }
+}

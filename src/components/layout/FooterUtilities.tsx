@@ -1,0 +1,117 @@
+"use client";
+
+import { ArrowUp, Check, Copy, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
+
+/**
+ * LiveClock — hydration-safe tabular IST / UTC telemetry readout.
+ */
+export function LiveClock() {
+  const [times, setTimes] = useState<{ ist: string; utc: string } | null>(null);
+
+  useEffect(() => {
+    const update = () => {
+      const now = new Date();
+      const ist = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }).format(now);
+      const utc = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "UTC",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }).format(now);
+      setTimes({ ist, utc });
+    };
+    update();
+    const id = window.setInterval(update, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <span
+      className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint tabular-nums"
+      aria-label="Current India Standard Time and UTC"
+    >
+      IST {times ? times.ist : "--:--:--"}
+      <span className="mx-2 text-border-strong" aria-hidden="true">
+        |
+      </span>
+      UTC {times ? times.utc : "--:--:--"}
+    </span>
+  );
+}
+
+/**
+ * CopyEmailBar — direct mailto link paired with a one-click clipboard copy button.
+ */
+export function CopyEmailBar({ email }: { email: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard unavailable */
+    }
+  };
+
+  return (
+    <div className="inline-flex w-full max-w-xs items-stretch border border-border bg-card">
+      <a
+        href={`mailto:${email}`}
+        className="flex min-h-10 min-w-0 flex-1 items-center gap-2 px-3 font-mono text-xs tracking-[0.02em] text-ink-muted transition-colors hover:bg-bg-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+      >
+        <Mail className="size-3.5 shrink-0 text-ink-faint" aria-hidden="true" />
+        <span className="truncate">{email}</span>
+      </a>
+      <button
+        type="button"
+        onClick={copy}
+        aria-label={copied ? "Email copied to clipboard" : "Copy email address"}
+        className="inline-flex min-h-10 shrink-0 items-center gap-1.5 border-l border-border bg-bg-subtle px-3 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted transition-colors hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+      >
+        {copied ? (
+          <>
+            <Check className="size-3 text-success" aria-hidden="true" />
+            <span>Copied</span>
+          </>
+        ) : (
+          <>
+            <Copy className="size-3" aria-hidden="true" />
+            <span>Copy</span>
+          </>
+        )}
+      </button>
+    </div>
+  );
+}
+
+/**
+ * BackToTopButton — precision return-to-top control respecting reduced motion.
+ */
+export function BackToTopButton() {
+  const scrollToTop = () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={scrollToTop}
+      aria-label="Scroll back to top"
+      className="inline-flex min-h-8 items-center gap-1.5 border border-border bg-card px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted transition-colors hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60"
+    >
+      <ArrowUp className="size-3" aria-hidden="true" />
+      Top
+    </button>
+  );
+}

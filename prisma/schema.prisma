@@ -1,0 +1,869 @@
+// SHRADDHANAND. — provider-neutral Prisma schema (AD-04 / AD-04a)
+//
+// Policy (enforced):
+// - No Prisma `Json` scalars  → serialized JSON in String (TEXT) columns,
+//   named with a `Json` suffix, written/read through typed helpers
+//   (src/lib/serialize.ts).
+// - No Prisma enums           → String (TEXT) + Zod string unions at the
+//   application boundary.
+// - UUID string primary keys  → `@default(uuid())`; no AUTOINCREMENT reliance.
+// - Datetimes                 → Prisma DateTime only (read/written via Prisma;
+//   ISO-8601 at API boundaries).
+// - Publication states        → `publicationStatus`/`status` TEXT
+//   (draft | published | archived; blog adds scheduled).
+// - Soft deletion             → `deletedAt` on content tables.
+// - Large binaries never in the database → MediaAsset rows point at storage
+//   keys (AD-06); uploads live on disk (Supabase Storage in production).
+//
+// Model count: 32 planned in Master Prompt v2 §10 + MessageLog (AD-07, owner
+// approved) + AdminSession (AD-05 — DB-backed session listing/revocation) = 34.
+// Deviations recorded in ARCHITECTURE-DECISIONS.md and the phase reports.
+//
+// Production swap (Supabase PostgreSQL): per AD-04a — archive SQLite lineage
+// first, never reuse SQLite migration SQL, generate a fresh PostgreSQL
+// baseline from this final schema. NOTE (recorded 2026-11-21): development
+// uses `prisma db push` only — no `prisma/migrations` folder exists to archive.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/* =============================== Identity & settings =============================== */
+
+model AdminUser {
+  id                 String         @id @default(uuid())
+  email              String         @unique
+  /// scrypt hash (node:crypto, per-password salt) — never exposed to clients
+  passwordHash       String
+  name               String
+  isActive           Boolean        @default(true)
+  lastLoginAt        DateTime?
+  passwordChangedAt  DateTime?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  sessions           AdminSession[]
+  auditLogs          AuditLog[]
+  resumeVersions     ResumeVersion[]
+  mediaAssets        MediaAsset[]
+  inquiryNotes       InquiryNote[]
+
+  @@index([email])
+}
+
+model AdminSession {
+  id            String    @id @default(uuid())
+  /// SHA-256 of the raw session token — the raw token never touches the DB
+  tokenHash     String    @unique
+  adminId       String
+  admin         AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  createdAt     DateTime  @default(now())
+  lastSeenAt    DateTime  @default(now())
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  revokedReason String?
+  /// Recorded only when request attribution is trustworthy (AD-05)
+  ipAddress     String?
+  userAgent     String?
+
+  @@index([adminId])
+  @@index([expiresAt])
+}
+
+/// Singleton row (id fixed "profile").
+model Profile {
+  id                   String     @id @default(uuid())
+  brandName            String
+  professionalName     String
+  identityLine         String
+  tagline              String
+  intro                String
+  bioTwoLine           String
+  /// Serialized JSON array of narrative paragraphs
+  bioParagraphsJson    String     @default("[]")
+  email                String
+  linkedinUrl          String?
+  githubUrl            String?
+  /// Serialized JSON array of { label, href } extra social links
+  socialLinksJson      String     @default("[]")
+  location             String?
+  profileImageAssetId  String? @unique
+  profileImageAsset    MediaAsset? @relation(fields: [profileImageAssetId], references: [id], onDelete: SetNull)
+  /// pending | supplied — PH-01 (never a generated face)
+  photoStatus          String     @default("pending")
+  employmentStatus     String     @default("actively_seeking")
+  employmentLabel      String
+  freelanceStatus      String     @default("available")
+  freelanceLabel       String
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @updatedAt
+}
+
+/// Singleton row (id fixed "site").
+model SiteSettings {
+  id                  String     @id @default(uuid())
+  siteName            String
+  siteDescription     String
+  contactEmail        String
+  copyright           String
+  ogImageAssetId      String? @unique
+  ogImageAsset        MediaAsset? @relation(fields: [ogImageAssetId], references: [id], onDelete: SetNull)
+  maintenanceMode     Boolean    @default(false)
+  contactFormEnabled  Boolean    @default(true)
+  sitemapEnabled      Boolean    @default(true)
+  analyticsEnabled    Boolean    @default(true)
+  /// Serialized JSON array of extra robots.txt directives
+  robotsExtraJson     String     @default("[]")
+  /// Serialized JSON map of per-route SEO overrides: { [route]: { title, description, canonicalSuffix?, sitemap: Bool } }
+  seoOverridesJson   String     @default("{}")
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+}
+
+model NavigationItem {
+  id         String   @id @default(uuid())
+  label      String
+  href       String
+  /// header | footer-explore | footer-services | footer-legal
+  location   String
+  sortOrder  Int      @default(0)
+  isVisible  Boolean  @default(true)
+  isExternal Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([location, sortOrder])
+}
+
+model HomeSection {
+  id          String   @id @default(uuid())
+  /// Stable key: hero | snapshot | projects | expertise | experience | research | ai | services | writing | cta
+  key         String   @unique
+  title       String
+  description String?
+  isEnabled   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  /// Serialized JSON config: { featuredProjectSlugs?, featuredResearchSlug?, featuredCount? ... }
+  configJson  String   @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+/* ==================================== Content ==================================== */
+
+model Project {
+  id                String        @id @default(uuid())
+  slug              String        @unique
+  title             String
+  category          String
+  /// Completed | In Progress | Research | Private — badge rendered only when present
+  status            String?
+  summary           String
+  /// Serialized JSON string array
+  technologiesJson  String        @default("[]")
+  confidential      Boolean       @default(false)
+  featured          Boolean       @default(false)
+  /// documents | gem | spectrum | article
+  coverKind         String        @default("documents")
+  /// Serialized JSON CaseStudy payload (typed src/lib/content/types.ts)
+  caseStudyJson     String        @default("{}")
+  /// Serialized JSON array of section keys rendered as pending states
+  pendingSectionsJson String     @default("[]")
+  seoTitle          String?
+  seoDescription    String?
+  /// draft | published | archived
+  publicationStatus String        @default("draft")
+  publishedAt       DateTime?
+  sortOrder         Int           @default(0)
+  deletedAt         DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  media             ProjectMedia[]
+
+  @@index([publicationStatus, sortOrder])
+  @@index([category])
+}
+
+model ProjectMedia {
+  id        String     @id @default(uuid())
+  projectId String
+  project   Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assetId   String
+  asset     MediaAsset @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  caption   String?
+  /// screenshot | diagram | other
+  kind      String     @default("screenshot")
+  sortOrder Int        @default(0)
+
+  @@index([projectId])
+}
+
+model Experience {
+  id                  String    @id @default(uuid())
+  title               String
+  organization        String
+  location            String?
+  period              String
+  startedOn           String?
+  endedOn             String?
+  isCurrent           Boolean   @default(false)
+  /// Serialized JSON string array
+  responsibilitiesJson String   @default("[]")
+  tagsJson            String    @default("[]")
+  sortOrder           Int       @default(0)
+  isVisible           Boolean   @default(true)
+  deletedAt           DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([sortOrder])
+}
+
+model Education {
+  id          String    @id @default(uuid())
+  degree      String
+  institution String
+  board       String?
+  period      String
+  score       String
+  scoreLabel  String
+  sortOrder   Int       @default(0)
+  isVisible   Boolean   @default(true)
+  deletedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([sortOrder])
+}
+
+model SkillCategory {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  sortOrder   Int      @default(0)
+  isVisible   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  skills      Skill[]
+
+  @@index([sortOrder])
+}
+
+model Skill {
+  id          String        @id @default(uuid())
+  categoryId  String
+  category    SkillCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  sortOrder   Int           @default(0)
+  isVisible   Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([categoryId, sortOrder])
+}
+
+model Research {
+  id                String    @id @default(uuid())
+  slug              String    @unique
+  title             String
+  /// Idea | In Progress | Completed | Published
+  status            String    @default("Idea")
+  /// True unless a formal Publication record exists (independent vs published)
+  isIndependent     Boolean   @default(true)
+  summary           String
+  areasJson         String    @default("[]")
+  categoriesJson    String    @default("[]")
+  coverKind         String    @default("spectrum")
+  overviewJson      String    @default("[]")
+  objectivesText    String?
+  objectivesPending Boolean   @default(true)
+  methodologyText   String?
+  methodologyPending Boolean  @default(true)
+  resultsText       String?
+  resultsPending    Boolean   @default(true)
+  limitationsText   String?
+  limitationsPending Boolean  @default(true)
+  seoTitle          String?
+  seoDescription    String?
+  publicationStatus String    @default("draft")
+  publishedAt       DateTime?
+  deletedAt         DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  media             ResearchMedia[]
+  publications      Publication[]
+
+  @@index([publicationStatus])
+  @@index([status])
+}
+
+model ResearchMedia {
+  id          String     @id @default(uuid())
+  researchId  String
+  research    Research   @relation(fields: [researchId], references: [id], onDelete: Cascade)
+  assetId     String
+  asset       MediaAsset @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  caption     String?
+  /// document | chart | diagram | image
+  kind        String     @default("document")
+  sortOrder   Int        @default(0)
+
+  @@index([researchId])
+}
+
+/// Formal publication record — distinguishes published work from independent research.
+model Publication {
+  id         String    @id @default(uuid())
+  researchId String?
+  research   Research? @relation(fields: [researchId], references: [id], onDelete: Cascade)
+  title      String
+  venue      String?
+  url        String?
+  publishedOn DateTime?
+  /// journal | conference | preprint | other
+  kind       String    @default("other")
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([researchId])
+}
+
+model Service {
+  id               String    @id @default(uuid())
+  slug             String    @unique
+  name             String
+  description      String
+  deliverablesJson String    @default("[]")
+  technologiesJson String    @default("[]")
+  /// Owner-supplied only — the seed and CMS never fabricate pricing
+  pricingNote      String?
+  sortOrder        Int       @default(0)
+  isVisible        Boolean   @default(true)
+  publicationStatus String   @default("published")
+  deletedAt        DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([sortOrder])
+}
+
+model Testimonial {
+  id                 String    @id @default(uuid())
+  authorName         String
+  authorRole         String?
+  authorOrg          String?
+  source             String?
+  quote              String
+  /// Only genuine, consented testimonials may display (v2 §9.2 #11)
+  consentGiven       Boolean   @default(false)
+  consentConfirmedAt DateTime?
+  sortOrder          Int       @default(0)
+  isVisible          Boolean   @default(true)
+  publicationStatus  String    @default("draft")
+  deletedAt          DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([publicationStatus])
+}
+
+model FAQ {
+  id                String    @id @default(uuid())
+  question          String
+  answer            String
+  category          String?
+  sortOrder         Int       @default(0)
+  isVisible         Boolean   @default(true)
+  publicationStatus String    @default("draft")
+  deletedAt         DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([publicationStatus, sortOrder])
+}
+
+model BlogCategory {
+  id          String     @id @default(uuid())
+  name        String     @unique
+  slug        String     @unique
+  description String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  posts       BlogPost[]
+}
+
+model BlogTag {
+  id        String        @id @default(uuid())
+  name      String        @unique
+  slug      String        @unique
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  posts     BlogPostTag[]
+}
+
+model BlogPost {
+  id             String        @id @default(uuid())
+  slug           String        @unique
+  title          String
+  excerpt        String
+  /// Markdown source of truth (admin editor)
+  contentMd      String
+  /// Serialized JSON BlogBlock[] — rendered structure generated from markdown at save time
+  blocksJson     String        @default("[]")
+  readingMinutes Int           @default(1)
+  categoryId     String?
+  category       BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  coverKind      String?
+  coverAssetId   String?
+  coverAsset     MediaAsset?   @relation(fields: [coverAssetId], references: [id], onDelete: SetNull)
+  /// draft | scheduled | published | archived
+  status         String        @default("draft")
+  scheduledAt    DateTime?
+  publishedAt    DateTime?
+  seoTitle       String?
+  seoDescription String?
+  viewCount      Int           @default(0)
+  deletedAt      DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  tags           BlogPostTag[]
+
+  @@index([status, publishedAt])
+  @@index([categoryId])
+}
+
+model BlogPostTag {
+  postId String
+  post   BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tagId  String
+  tag    BlogTag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@index([tagId])
+}
+
+model ResumeVersion {
+  id               String     @id @default(uuid())
+  fileName         String
+  originalName     String
+  storageKey       String     @unique
+  mimeType         String
+  sizeBytes        Int
+  fileHash         String?
+  isActive         Boolean    @default(false)
+  activatedAt      DateTime?
+  uploadedByAdminId String?
+  uploadedBy       AdminUser? @relation(fields: [uploadedByAdminId], references: [id], onDelete: SetNull)
+  notes            String?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  @@index([isActive])
+}
+
+model MediaAsset {
+  id                String          @id @default(uuid())
+  storageKey        String          @unique
+  folder            String
+  originalName      String
+  /// Declared MIME type
+  mimeType          String
+  /// Sniffed MIME type (magic bytes) — the authoritative one
+  detectedMime      String
+  sizeBytes         Int
+  widthPx           Int?
+  heightPx          Int?
+  altText           String?
+  checksum          String?
+  uploadedByAdminId String?
+  uploadedBy        AdminUser?      @relation(fields: [uploadedByAdminId], references: [id], onDelete: SetNull)
+  createdAt         DateTime        @default(now())
+  deletedAt         DateTime?
+  projectMedia      ProjectMedia[]
+  researchMedia     ResearchMedia[]
+  blogCovers        BlogPost[]
+  profileImage      Profile?
+  siteOgImage       SiteSettings?
+
+  @@index([folder])
+  @@index([createdAt])
+}
+
+/* ================================== Engagement ================================== */
+
+model Inquiry {
+  id            String        @id @default(uuid())
+  name          String
+  email         String
+  organization  String?
+  /// career | freelance | research
+  pathway       String
+  topic         String?
+  subject       String
+  message       String
+  referenceUrl  String?
+  /// new | reviewed | contacted | in_discussion | proposal_sent | converted | closed
+  status        String        @default("new")
+  archivedAt    DateTime?
+  sourceIp      String?
+  userAgent     String?
+  referrer      String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  notes         InquiryNote[]
+  messageLogs   MessageLog[]
+
+  @@index([status, createdAt])
+  @@index([pathway])
+  @@index([email])
+}
+
+model InquiryNote {
+  id              String     @id @default(uuid())
+  inquiryId       String
+  inquiry         Inquiry    @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  /// note | follow_up — internal only, never public, never AI knowledge
+  kind            String     @default("note")
+  body            String
+  createdByAdminId String?
+  createdBy       AdminUser? @relation(fields: [createdByAdminId], references: [id], onDelete: SetNull)
+  createdAt       DateTime   @default(now())
+
+  @@index([inquiryId, createdAt])
+}
+
+/// Real, privacy-conscious events only — the dashboard never fabricates numbers.
+model AnalyticsEvent {
+  id          String   @id @default(uuid())
+  /// page_view | contact_view | contact_submit | resume_print | resume_click | ai_message | ai_conversation | feedback
+  eventType   String
+  path        String?
+  contentType String?
+  contentSlug String?
+  metaJson    String?
+  /// Random per-browser key (localStorage) — no cookies, no fingerprinting
+  sessionKey  String?
+  createdAt   DateTime @default(now())
+
+  @@index([eventType, createdAt])
+  @@index([path])
+}
+
+/* ======================================= AI ======================================= */
+
+model AIConfiguration {
+  id                      String   @id @default(uuid())
+  enabled                 Boolean  @default(false)
+  /// zai | mock | openai-compatible
+  provider                String   @default("mock")
+  model                   String?
+  embeddingModel          String?
+  /// Validated, versioned system prompt (never exposed to clients)
+  systemPrompt            String?
+  systemPromptVersion     Int      @default(1)
+  /// Serialized JSON map { profile: true, projects: true, ... } — knowledge-source toggles
+  knowledgeSourcesJson    String   @default("{}")
+  retrievalTopK           Int      @default(6)
+  retrievalThreshold      Float    @default(0.2)
+  hybridWeight            Float    @default(0.5)
+  welcomeMessage          String?
+  suggestedQuestionsJson  String   @default("[]")
+  rateLimitPer10Min       Int      @default(10)
+  dailyCap                Int      @default(200)
+  maxInputChars           Int      @default(2000)
+  maxOutputTokens         Int?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}
+
+model AIKnowledgeDocument {
+  id          String    @id @default(uuid())
+  /// profile | project | research | experience | education | skills | blog | service | faq | availability | resume
+  sourceType  String
+  sourceSlug  String?
+  title       String
+  isVisible   Boolean   @default(true)
+  /// sha256(normalized source text) prefix — change detection for re-indexing
+  contentVersion String?
+  chunkCount  Int       @default(0)
+  indexedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  chunks AIKnowledgeChunk[]
+
+  @@unique([sourceType, sourceSlug])
+  @@index([sourceType])
+}
+
+/// Phase 5 addition (35th model — recorded deviation, mirroring the sanctioned
+/// MessageLog addition of Phase 3): per-chunk storage for the RAG knowledge
+/// index. Vectors are serialized JSON in a TEXT column per the provider-neutral
+/// schema policy (AD-04a — no Prisma Json scalars); production swaps to
+/// Supabase pgvector via the same adapter interface (AD-09).
+model AIKnowledgeChunk {
+  id             String              @id @default(uuid())
+  documentId     String
+  document       AIKnowledgeDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  sourceType     String
+  sourceSlug     String?
+  /// Stable source identity: CMS row id (UUID) or synthetic key (profile:main,
+  /// experience:timeline, availability:main, …) — chunk identity is (sourceId, chunkIndex).
+  sourceId       String
+  sourceTitle    String
+  /// Public path of the source page for citation links (e.g. /projects/vrundora).
+  sourceUrl      String?
+  chunkIndex     Int
+  contentVersion String
+  /// "public" | "hidden" — mirrored from the document visibility at ingest time
+  /// and enforced AGAIN at query time (defense in depth).
+  visibility     String              @default("public")
+  text           String
+  vectorJson     String
+  tokenCount     Int
+  createdAt      DateTime            @default(now())
+
+  @@unique([sourceId, chunkIndex])
+  @@index([sourceType])
+  @@index([documentId])
+}
+
+model AIConversation {
+  id               String    @id @default(uuid())
+  sessionKey       String?
+  title            String?
+  messageCount     Int       @default(0)
+  promptTokens     Int       @default(0)
+  completionTokens Int       @default(0)
+  createdAt        DateTime  @default(now())
+  lastMessageAt    DateTime?
+  messages         AIMessage[]
+
+  @@index([createdAt])
+}
+
+model AIMessage {
+  id               String         @id @default(uuid())
+  conversationId   String
+  conversation     AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  /// user | assistant | system
+  role             String
+  content          String
+  promptTokens     Int?
+  completionTokens Int?
+  model            String?
+  latencyMs        Int?
+  createdAt        DateTime       @default(now())
+  feedback         AIFeedback?
+
+  @@index([conversationId, createdAt])
+}
+
+model AIFeedback {
+  id        String   @id @default(uuid())
+  messageId String   @unique
+  message   AIMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  /// up | down
+  rating    String
+  comment   String?
+  createdAt DateTime @default(now())
+}
+
+/* =================================== Integrity =================================== */
+
+model AuditLog {
+  id                String     @id @default(uuid())
+  actorAdminId      String?
+  actor             AdminUser? @relation(fields: [actorAdminId], references: [id], onDelete: SetNull)
+  actorLabel        String?
+  /// e.g. admin.setup, auth.login, auth.logout, auth.password_change, auth.session_revoked,
+  /// project.create, project.update, project.publish, project.delete, inquiry.status_update ...
+  action            String
+  entityType        String
+  entityId          String?
+  entityLabel       String?
+  /// Safe change metadata (field names / summary) — never secrets or confidential content
+  metadataJson      String?
+  /// ip / userAgent — only when request attribution is trustworthy (AD-05)
+  requestContextJson String?
+  createdAt         DateTime   @default(now())
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
+  @@index([action])
+}
+
+/// Durable delivery log for transactional email (AD-07): console rows in the
+/// sandbox, Resend outcomes in production — one log for both modes.
+model MessageLog {
+  id                String    @id @default(uuid())
+  /// inquiry-received | inquiry-notification | inquiry-reply
+  template          String
+  recipient         String
+  subject           String?
+  inquiryId         String?
+  inquiry           Inquiry?  @relation(fields: [inquiryId], references: [id], onDelete: SetNull)
+  /// console | resend
+  provider          String
+  /// queued | sent | failed | logged-only
+  status            String
+  providerMessageId String?
+  error             String?
+  sentAt            DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([inquiryId])
+  @@index([template, createdAt])
+}
+
+/* ============================ Daily Learning & Subscriptions ============================ */
+
+/// Daily learning concept log — supports plain-language notes, streak tracking,
+/// and future paid subscriber gating via `accessTier` (free | subscriber).
+model LearningEntry {
+  id                String    @id @default(uuid())
+  slug              String    @unique
+  /// ISO calendar date YYYY-MM-DD (drives daily streak & activity heatmap)
+  date              String
+  title             String
+  topic             String
+  /// Always-public 1-sentence plain-language explanation (SEO + card teaser)
+  summary           String
+  /// Full explanation in simple Markdown (server-gated when accessTier == "subscriber")
+  explanationMd     String
+  /// Optional 1-line highlighted takeaway (server-gated when subscriber-only)
+  keyTakeaway       String?
+  /// Serialized JSON string[] of concepts/tools
+  tagsJson          String    @default("[]")
+  /// Serialized JSON { label: string; url: string }[]
+  resourcesJson     String             @default("[]")
+  /// Serialized JSON { question: string; options: string[]; answerIndex: number; explanation: string }[]
+  quizJson          String             @default("[]")
+  timeSpentMins     Int?
+  /// exploring | understood | applied
+  confidence        String    @default("understood")
+  /// free | subscriber — server-side paywall tier
+  accessTier        String    @default("free")
+  /// draft | published | archived
+  publicationStatus String             @default("published")
+  deletedAt         DateTime?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  progress          LearningProgress[]
+
+  @@index([date])
+  @@index([publicationStatus, date])
+  @@index([topic])
+  @@index([accessTier])
+}
+
+/// Provider-neutral subscriber / waitlist ledger for Daily Learning monetization.
+/// Captures waitlist emails (status = "waitlist") and upgrades cleanly to
+/// paid subscriptions (status = "active") via Razorpay checkout or admin grant.
+model LearningSubscriber {
+  id                 String                      @id @default(uuid())
+  email              String                      @unique
+  name               String?
+  /// waitlist | active | past_due | canceled | expired
+  status             String                      @default("waitlist")
+  /// free | pro_monthly | pro_yearly
+  planCode           String?
+  /// razorpay | stripe | manual
+  provider           String?
+  providerCustomerId String?
+  providerSubId      String?
+  currentPeriodEnd   DateTime?
+  lastLoginAt        DateTime?
+  createdAt          DateTime                    @default(now())
+  updatedAt          DateTime                    @updatedAt
+  sessions           LearningSubscriberSession[]
+  payments           LearningPayment[]
+  progress           LearningProgress[]
+
+  @@index([status])
+  @@index([email])
+}
+
+/// Short-lived 6-digit Email OTP tokens for passwordless paid subscriber login.
+/// Stores only a keyed SHA-256 hash — raw OTP codes never touch the database.
+model LearningOtp {
+  id        String    @id @default(uuid())
+  email     String
+  codeHash  String
+  attempts  Int       @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([email, createdAt])
+  @@index([expiresAt])
+}
+
+/// Paid subscriber browser sessions — strictly isolated from AdminSession.
+/// Capped to max 3 concurrent devices per subscriber to curb account sharing.
+model LearningSubscriberSession {
+  id            String             @id @default(uuid())
+  tokenHash     String             @unique
+  subscriberId  String
+  subscriber    LearningSubscriber @relation(fields: [subscriberId], references: [id], onDelete: Cascade)
+  createdAt     DateTime           @default(now())
+  lastSeenAt    DateTime           @default(now())
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  revokedReason String?
+  ipAddress     String?
+  userAgent     String?
+
+  @@index([subscriberId])
+  @@index([expiresAt])
+}
+
+/// Durable Razorpay order & payment ledger for idempotent subscription activation.
+model LearningPayment {
+  id                String             @id @default(uuid())
+  subscriberId      String
+  subscriber        LearningSubscriber @relation(fields: [subscriberId], references: [id], onDelete: Cascade)
+  /// razorpay | manual
+  provider          String             @default("razorpay")
+  /// pro_monthly | pro_yearly
+  planCode          String
+  amountPaise       Int
+  currency          String             @default("INR")
+  providerOrderId   String             @unique
+  providerPaymentId String?            @unique
+  /// created | paid | failed | refunded
+  status            String             @default("created")
+  periodDays        Int                @default(30)
+  paidAt            DateTime?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([subscriberId])
+  @@index([status])
+}
+
+/// Per-subscriber reading progress and bookmarks for Daily Learning notes.
+model LearningProgress {
+  id           String             @id @default(uuid())
+  subscriberId String
+  subscriber   LearningSubscriber @relation(fields: [subscriberId], references: [id], onDelete: Cascade)
+  entryId      String
+  entry        LearningEntry      @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  isRead       Boolean            @default(false)
+  isBookmarked Boolean            @default(false)
+  readAt       DateTime?
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  @@unique([subscriberId, entryId])
+  @@index([subscriberId, isBookmarked])
+  @@index([entryId])
+}

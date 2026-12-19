@@ -1,0 +1,1698 @@
+# MASTER DEVELOPMENT PROMPT
+# SHRADDHANAND. — PERSONAL AI ENGINEERING BRAND & PORTFOLIO
+
+You are a senior full-stack software architect, UI/UX designer, AI engineer and security-focused application developer.
+
+Your task is to design and develop a complete, production-oriented personal portfolio platform for SHRADDHANAND.
+
+This must be a professional personal brand website, not a generic developer portfolio template.
+
+The website must combine:
+
+1. A professional AI engineering portfolio.
+2. A career-focused personal website for recruiters and hiring managers.
+3. A project showcase for software and AI development.
+4. A research and technical knowledge platform.
+5. A freelance project inquiry platform.
+6. An AI-powered personal portfolio assistant.
+7. A complete private Admin Panel to control the entire website.
+
+The final application must be polished, responsive, maintainable, secure and suitable for real-world production deployment.
+
+==================================================
+1. PERSONAL BRAND AND PROFESSIONAL POSITIONING
+==================================================
+
+Brand name:
+
+SHRADDHANAND.
+
+Professional identity:
+
+AI Engineer | Researcher | Software Developer
+
+Legal/professional resume name:
+
+Shraddha Nand Pandey
+
+Use SHRADDHANAND. as the visual brand name and Shraddha Nand Pandey as the name on the resume and professional documents.
+
+Primary objective:
+
+Help the owner establish a strong professional identity and obtain opportunities in:
+
+- AI Engineering.
+- AI/ML Engineering.
+- Generative AI.
+- LLM Application Development.
+- RAG Engineering.
+- Python Backend Development.
+- Full-Stack Development.
+- Software Engineering.
+- AI Research and Development.
+
+Secondary objective:
+
+Attract freelance clients who need:
+
+- AI applications.
+- RAG systems.
+- AI chatbots.
+- Document intelligence.
+- AI automation.
+- Custom web applications.
+- E-commerce applications.
+- Backend systems.
+- Technical prototypes.
+
+The career-oriented positioning must take priority over freelance marketing.
+
+Do not make the website look like an agency website or an exclusively freelance website.
+
+The website should communicate:
+
+"I am an AI Engineer and Software Developer who builds practical intelligent systems, explores emerging technologies and develops software solutions for real-world problems."
+
+Suggested brand tagline:
+
+"Building Intelligent Systems for Real-World Impact."
+
+Alternative brand statement:
+
+"I explore. I engineer. I build."
+
+==================================================
+2. VISUAL DESIGN AND UI/UX DIRECTION
+==================================================
+
+Use the provided 10-page UI/UX design concept as the main visual reference.
+
+Create a clean, premium, modern and professional interface.
+
+The design should be visually distinctive without excessive futuristic effects.
+
+Design characteristics:
+
+- Premium light theme.
+- White and soft lavender backgrounds.
+- Purple and indigo accents.
+- Clean typography.
+- Subtle shadows.
+- Rounded cards.
+- Fine borders.
+- Spacious layouts.
+- Consistent visual hierarchy.
+- Minimal but meaningful animations.
+- Professional profile photography.
+- Technical diagrams and project screenshots.
+
+Color palette:
+
+Primary background: #FFFFFF
+Secondary background: #F8F7FC
+Soft lavender: #F0ECFF
+Primary purple: #6425D8
+Secondary purple: #8257E8
+Primary text: #17152A
+Secondary text: #69677A
+Border: #E8E5F0
+Success: #16A34A
+Error: #DC2626
+
+Typography:
+
+- Geist or Satoshi for headings.
+- Inter for body content.
+- Geist Mono for technical code.
+
+Brand identity:
+
+Create a minimalist S monogram and SHRADDHANAND. wordmark.
+
+The same identity should appear across:
+
+- Website navigation.
+- Footer.
+- Resume.
+- Blog author information.
+- Project case studies.
+- Admin dashboard.
+- Social media sharing images.
+
+Use a real profile photograph supplied by the owner.
+
+Do not generate a fictional face or alter the owner's identity.
+
+If no photograph is supplied, create a professional image placeholder.
+
+Do not use generic stock photography as a replacement for genuine project screenshots.
+
+### Important design rule
+
+The homepage may use subtle AI-inspired visual elements.
+
+The remaining pages should prioritize readability, professional credibility and clean layouts.
+
+Do not use:
+- Excessive 3D animations.
+- Distracting glowing backgrounds.
+- Overloaded dashboards.
+- Unnecessary gradients.
+- Fake terminal interfaces.
+- Fake AI metrics.
+- Fabricated achievements.
+- Generic template sections without purpose.
+
+==================================================
+3. TECHNOLOGY STACK
+==================================================
+
+Use the same technology ecosystem selected for the Vrundora application.
+
+Frontend:
+- Next.js with App Router.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide React.
+
+Backend:
+- Next.js Route Handlers.
+- Server Actions where appropriate.
+- TypeScript.
+- Zod validation.
+
+Database:
+- Supabase PostgreSQL.
+- Prisma ORM.
+
+State management:
+- Zustand.
+- Use localStorage only for suitable client-side preferences and temporary UI state.
+- Do not use localStorage as the authoritative source for portfolio content.
+
+Authentication:
+- Supabase Auth.
+- Secure server-side session validation.
+- Admin-only authorization.
+
+File storage:
+- Supabase Storage.
+
+Email:
+- Resend.
+
+AI:
+- Modular LLM provider integration.
+- Retrieval-Augmented Generation for portfolio knowledge.
+- Configurable AI model and provider.
+
+Deployment:
+- Vercel.
+
+Analytics:
+- Vercel Analytics or an equivalent privacy-conscious solution.
+
+Use compatible stable versions of packages.
+
+Do not introduce Firebase, MongoDB or unrelated infrastructure.
+
+Keep the application independent from Vrundora.
+
+Create:
+- Separate Git repository.
+- Separate Supabase project.
+- Separate database.
+- Separate storage buckets.
+- Separate environment variables.
+- Separate Vercel deployment.
+
+Reuse architectural knowledge, not production credentials or database resources from Vrundora.
+
+==================================================
+4. PUBLIC WEBSITE ROUTES
+==================================================
+
+Create the following routes:
+
+/                       Homepage
+/about                  About
+/projects               Projects gallery
+/projects/[slug]        Project case study
+/research               Research listing
+/research/[slug]        Research details
+/experience             Professional experience
+/blog                   Blog listing
+/blog/[slug]            Blog article
+/resume                 Online resume
+/contact                Contact
+/ai-assistant           Dedicated AI assistant
+/services               Freelance services
+/privacy-policy         Privacy policy
+/terms                  Terms and conditions
+
+Private routes:
+
+/admin
+/admin/login
+/admin/dashboard
+/admin/profile
+/admin/homepage
+/admin/projects
+/admin/experience
+/admin/education
+/admin/skills
+/admin/research
+/admin/blog
+/admin/services
+/admin/resume
+/admin/inquiries
+/admin/media
+/admin/navigation
+/admin/seo
+/admin/settings
+/admin/security
+/admin/analytics
+
+All public pages should use a shared public layout.
+
+All admin pages should use a separate administrative layout.
+
+==================================================
+5. GLOBAL NAVIGATION
+==================================================
+
+Create a consistent navigation bar.
+
+Brand:
+SHRADDHANAND.
+
+Navigation:
+
+- Home.
+- About.
+- Projects.
+- Research.
+- Experience.
+- Blog.
+- Contact.
+
+Right-side actions:
+
+- Ask AI.
+- Resume.
+
+The Resume button should be visually prominent.
+
+The Ask AI button should open the AI assistant.
+
+Requirements:
+
+- Sticky navigation where appropriate.
+- Active navigation state.
+- Mobile navigation menu.
+- Accessible keyboard navigation.
+- Smooth transitions.
+- Navigation items controlled through admin settings.
+
+==================================================
+6. HOMEPAGE
+==================================================
+
+The homepage is the most important page.
+
+Its purpose is to establish professional credibility immediately.
+
+Create the following sections.
+
+### A. Hero section
+
+Left side:
+
+Professional title:
+
+AI Engineer | Researcher | Software Developer
+
+Main headline:
+
+"Building Intelligent Systems for Real-World Impact."
+
+Introduction:
+
+"I'm Shraddha Nand Pandey, an AI Engineer focused on LLMs, RAG, Document Intelligence and practical software solutions for enterprise and real-world problems."
+
+Primary CTA:
+
+Explore My Projects.
+
+Secondary CTA:
+
+Ask About Me (AI).
+
+Additional CTA:
+
+Download Resume.
+
+Right side:
+
+- Professional profile photograph.
+- Subtle purple abstract background.
+- Minimal technology-inspired visual elements.
+- Optional Next.js or AI engineering visual element.
+
+Availability indicators:
+
+- Actively Seeking Job Opportunities.
+- Available for Freelance Projects.
+
+These two settings must be controlled independently from the Admin Panel.
+
+### B. Professional snapshot
+
+Display:
+
+- Education.
+- Professional experience.
+- Current position.
+- Primary focus areas.
+- Technology stack.
+
+Use accurate information from the resume.
+
+### C. Featured projects
+
+Show selected projects with:
+
+- Project screenshot.
+- Title.
+- Category.
+- Description.
+- Technologies.
+- Case study link.
+
+### D. Technical expertise
+
+Show:
+
+- AI and Generative AI.
+- LLMs.
+- RAG.
+- Document Intelligence.
+- OCR.
+- Embeddings.
+- Semantic Search.
+- Hybrid Search.
+- Python Backend Development.
+- Full-Stack Development.
+
+### E. Professional experience highlights
+
+Show selected experience entries.
+
+### F. Research highlights
+
+Display selected research projects and experiments.
+
+### G. Ask Shraddhanand AI section
+
+Introduce the personal AI assistant.
+
+Example:
+
+"Have questions about my experience, projects or technical expertise? Ask my AI assistant."
+
+Include suggested questions.
+
+### H. Freelance services
+
+Show selected AI and software development services.
+
+### I. Latest blog posts
+
+Display recent published technical articles.
+
+### J. Final CTA
+
+"Let's connect and build something meaningful."
+
+Provide separate actions for:
+
+- Career opportunities.
+- Freelance projects.
+- Research collaboration.
+
+### K. Footer
+
+Include:
+- Brand identity.
+- Short biography.
+- Navigation.
+- Social links.
+- Email.
+- Copyright with dynamic year.
+- Privacy and terms links.
+
+All homepage content must be manageable from the Admin Panel.
+
+==================================================
+7. ABOUT PAGE
+==================================================
+
+Create a professional About page.
+
+Sections:
+
+1. Profile introduction.
+2. Professional biography.
+3. Career journey.
+4. Education.
+5. Technical interests.
+6. Professional experience.
+7. Volunteering and contributions.
+8. Current focus.
+9. Future professional goals.
+
+Use the owner's real information.
+
+Avoid generic motivational filler.
+
+Make the page personal but professionally written.
+
+==================================================
+8. PROJECTS PAGE
+==================================================
+
+Create a dynamic project gallery.
+
+Project categories:
+
+- AI & Machine Learning.
+- LLM & RAG.
+- Document Intelligence.
+- Full-Stack Development.
+- Web Applications.
+- Research & Experiments.
+- Freelance Projects.
+- Professional Projects.
+
+Add category filtering and search.
+
+Each project card should show:
+
+- Cover image.
+- Title.
+- Description.
+- Category.
+- Technology stack.
+- Project status.
+- View details.
+
+### Project case study
+
+Each project must have a detailed page containing:
+
+1. Project introduction.
+2. Problem statement.
+3. Objectives.
+4. Proposed solution.
+5. Architecture diagram.
+6. Technologies.
+7. Implementation workflow.
+8. Technical challenges.
+9. Engineering decisions.
+10. Screenshots and videos.
+11. Results and limitations.
+12. GitHub repository.
+13. Live demo.
+14. Related projects.
+
+Support optional sections.
+
+Allow the owner to create project-specific technical case studies.
+
+### Initial featured project
+
+Enterprise Document QA / RAG System.
+
+Use the actual project details supplied by the owner.
+
+Describe its capabilities where implemented:
+
+- Document ingestion.
+- Docling.
+- OCR.
+- Chunking.
+- Nomic Embeddings.
+- ChromaDB.
+- BM25.
+- Hybrid Search.
+- Semantic Search.
+- Local LLM inference.
+- FastAPI.
+- Docker.
+- Ollama or vLLM.
+
+Highlight that the system is intended for secure offline enterprise document question answering.
+
+Do not publish confidential MDL information, internal documents, private screenshots, source code or sensitive architecture details.
+
+The owner must approve all publicly visible professional project details.
+
+### Other initial projects
+
+Vrundora — Jewellery E-commerce Platform.
+
+Pattern Recognition-Based Approach for Spectral Matching.
+
+Other projects must be added through the Admin Panel.
+
+Do not invent additional completed projects.
+
+==================================================
+9. RESEARCH PAGE
+==================================================
+
+Create a clean technical research portal.
+
+Research categories:
+
+- Large Language Models.
+- RAG.
+- OCR.
+- Document AI.
+- Computer Vision.
+- Pattern Recognition.
+- Model Evaluation.
+- AI Infrastructure.
+
+Research entries should contain:
+
+- Title.
+- Abstract.
+- Research objectives.
+- Methodology.
+- Models.
+- Datasets.
+- Experimental setup.
+- Results.
+- Charts.
+- Limitations.
+- References.
+- Conclusion.
+- Documentation.
+- PDF attachment.
+- GitHub link.
+- Publication status.
+
+Research status:
+
+- Idea.
+- In Progress.
+- Completed.
+- Published.
+
+Clearly distinguish independent experiments from formally published research.
+
+### Initial research project
+
+Pattern Recognition-Based Approach for Spectral Matching.
+
+Include the actual work:
+
+- Artificial DNA computing.
+- Symbolic sequence encoding.
+- Hyperspectral data.
+- AVD.
+- PVD.
+- SAM.
+- STR-based pattern matching.
+- Material sample comparisons.
+
+Do not invent experimental results or claim peer-reviewed publication.
+
+==================================================
+10. EXPERIENCE PAGE
+==================================================
+
+Build a professional experience timeline.
+
+Use the following resume information.
+
+### Computer Engineer Apprentice
+
+Mazagon Dock Shipbuilders Ltd. — Mumbai.
+
+March 2026 – Present.
+
+Responsibilities:
+
+- Developing a secure offline RAG-based AI system for enterprise document question answering.
+- Designing end-to-end RAG architecture.
+- Implementing document ingestion, chunking, embeddings, retrieval and local LLM generation.
+- Using Docling, OCR, Nomic Embeddings, ChromaDB, BM25 and hybrid search.
+- Working with Python, FastAPI, vLLM/Ollama and Docker.
+- Improving ingestion performance through parallel processing, batching and concurrent embedding generation.
+
+### Support Associate
+
+Tech Mahindra Ltd. — Kolkata.
+
+July 2025 – November 2025.
+
+Responsibilities:
+
+- Resolving client queries.
+- Maintaining SLA compliance.
+- Coordinating with internal teams.
+- Troubleshooting incidents.
+- Escalating issues when required.
+
+### Project Management Intern
+
+Wyreflow Technology — Remote.
+
+January 2025 – February 2025.
+
+Responsibilities:
+
+- Contributed to BNest website and HireMe360 application.
+- UI/UX design.
+- Wireframing.
+- Requirements translation.
+- Waterfall project methodology.
+- Coordination with UI/UX team.
+
+### Web Developer Intern
+
+Infosys Springboard / Skill Hive Learning Nexus — Remote.
+
+December 2024 – February 2025.
+
+Responsibilities:
+
+- Worked as Scrum Master.
+- Facilitated Agile ceremonies.
+- Collaborated with cross-functional teams.
+- Developed Instructor Management System.
+- Implemented CRUD operations.
+
+Present this information professionally.
+
+Do not change employment dates without owner confirmation.
+
+==================================================
+11. EDUCATION PAGE OR SECTION
+==================================================
+
+Use the following verified information.
+
+### B.Tech in Information Technology
+
+Maulana Abul Kalam Azad University of Technology.
+
+2022–2025.
+
+CGPA: 8.36.
+
+### Diploma in Computer Science & Engineering
+
+Government Polytechnic Ranchi, JUT.
+
+2019–2022.
+
+Percentage: 85.19%.
+
+### High School
+
+Cambrian Public School, CBSE.
+
+2019.
+
+Percentage: 84.33%.
+
+All information must be editable through the Admin Panel.
+
+==================================================
+12. SKILLS PAGE OR SECTION
+==================================================
+
+Display skills in professional categories.
+
+Programming:
+
+- Java.
+- Python.
+- JavaScript.
+- HTML.
+- CSS.
+
+AI / Generative AI:
+
+- Core AI and GenAI concepts.
+- Machine Learning fundamentals.
+- LLMs.
+- RAG.
+- Embeddings.
+- Semantic Search.
+- Hybrid Search.
+- BM25.
+- Prompt Engineering.
+- Document AI.
+- OCR.
+
+AI Tools:
+
+- Ollama.
+- Hugging Face.
+- ChromaDB.
+- Docling.
+- Nomic Embeddings.
+
+Backend and Deployment:
+
+- FastAPI.
+- Docker.
+- Docker Compose.
+- Git.
+- GitHub.
+- Linux.
+- Windows.
+- VS Code.
+
+Frontend:
+
+- React.
+- Tailwind CSS.
+
+Database:
+
+- MySQL.
+
+Design:
+
+- Figma.
+
+Core Computer Science:
+
+- Operating Systems.
+- Computer Networks.
+- Data Structures and Algorithms.
+- DBMS.
+
+Soft Skills:
+
+- Communication.
+- Agile Methodology.
+- Requirements Gathering.
+- Project Coordination.
+- Leadership.
+
+Do not add proficiency percentages.
+
+Allow adding and editing skills through admin.
+
+==================================================
+13. BLOG
+==================================================
+
+Create a technical blog platform.
+
+Categories:
+
+- AI Engineering.
+- Generative AI.
+- RAG.
+- LLMs.
+- Python.
+- Software Development.
+- Research.
+- Tutorials.
+- Engineering Experiences.
+
+Blog features:
+
+- Rich text or Markdown editor.
+- Cover images.
+- Code blocks.
+- Syntax highlighting.
+- Table of contents.
+- Categories.
+- Tags.
+- Reading time.
+- Publication date.
+- SEO metadata.
+- Social sharing.
+- Related articles.
+
+Admin must be able to:
+
+- Create.
+- Edit.
+- Preview.
+- Save draft.
+- Publish.
+- Unpublish.
+- Archive.
+- Delete.
+
+Only published articles should be publicly accessible.
+
+==================================================
+14. RESUME PAGE
+==================================================
+
+Create a professional online resume page.
+
+Display:
+
+- Professional summary.
+- Education.
+- Experience.
+- Skills.
+- Projects.
+- Achievements.
+- Extracurricular activities.
+- Contact information.
+
+Include:
+
+- Download PDF button.
+- View PDF button.
+- Last updated date.
+
+The admin must be able to upload and replace the active resume PDF.
+
+Use a print-friendly layout.
+
+The resume should use the professional name:
+
+Shraddha Nand Pandey.
+
+==================================================
+15. ASK SHRADDHANAND — AI PORTFOLIO ASSISTANT
+==================================================
+
+This is a signature feature of the website.
+
+Create a dedicated AI assistant that talks about Shraddhanand.
+
+The assistant must function as a professional portfolio representative.
+
+It is not a general-purpose chatbot.
+
+Its purpose is to answer visitor questions about:
+
+- Who is Shraddhanand?
+- Professional background.
+- Education.
+- Current role.
+- Professional experience.
+- AI engineering skills.
+- RAG experience.
+- LLM knowledge.
+- Software development experience.
+- Projects.
+- Research.
+- Technical tools.
+- Resume.
+- Career interests.
+- Freelance services.
+- Contact information.
+
+### Chat interface
+
+Design a clean chat interface matching the portfolio theme.
+
+Display:
+
+"Ask Shraddhanand"
+
+Subtitle:
+
+"A personal AI assistant trained on my professional profile, projects and technical experience."
+
+Suggested questions:
+
+- Tell me about Shraddhanand.
+- What are his key AI projects?
+- Explain his RAG application.
+- What is his professional experience?
+- What technologies does he work with?
+- What research has he conducted?
+- Is he open to job opportunities?
+- Can I hire him for an AI project?
+
+### AI knowledge architecture
+
+Implement a modular RAG architecture.
+
+Knowledge sources:
+
+- Resume.
+- Professional profile.
+- Experience.
+- Education.
+- Projects.
+- Research.
+- Skills.
+- Published blogs.
+- Services.
+- Availability settings.
+
+Pipeline:
+
+1. Fetch approved published portfolio information.
+2. Normalize and structure content.
+3. Split long documents into meaningful chunks.
+4. Generate embeddings.
+5. Store embeddings in a vector database.
+6. Retrieve relevant information based on user questions.
+7. Generate grounded responses using an LLM.
+8. Provide relevant portfolio links.
+
+Use a vector storage approach compatible with the selected infrastructure.
+
+Evaluate Supabase pgvector or another compatible solution.
+
+Do not introduce ChromaDB into the production portfolio architecture unless there is a clear reason. ChromaDB is part of the professional project experience and can be demonstrated separately.
+
+### AI response rules
+
+- Only answer using verified portfolio information.
+- Never invent work experience.
+- Never invent projects.
+- Never fabricate publications.
+- Never invent achievements.
+- Do not claim skills that are not listed or verified.
+- Clearly communicate when information is unavailable.
+- Distinguish completed work from experiments and ongoing work.
+- Do not expose confidential employer information.
+- Do not reveal private admin data.
+- Do not expose private client information.
+
+When a question cannot be answered, respond politely and suggest contacting Shraddhanand.
+
+### Career-oriented responses
+
+If a recruiter asks whether Shraddhanand is available, use the current employment availability setting from the database.
+
+If a visitor asks about a specific project, provide a link to the corresponding case study.
+
+If a visitor asks for the resume, provide the active resume download link.
+
+If a visitor wants to hire Shraddhanand, provide the project inquiry link.
+
+### AI provider architecture
+
+Build a provider-independent AI service layer.
+
+Support configuration for:
+
+- Provider.
+- API key.
+- Model.
+- Embedding model.
+- Temperature.
+- Maximum output tokens.
+- Retrieval settings.
+
+Keep secrets server-side.
+
+The website must continue functioning if the AI provider is unavailable.
+
+Show a clear fallback message.
+
+Add rate limiting, input validation, token usage controls and abuse protection.
+
+Do not expose API keys to browser clients.
+
+==================================================
+16. FREELANCE SERVICES
+==================================================
+
+Create a secondary services page.
+
+Position it as:
+
+"AI & Software Solutions"
+
+Service categories:
+
+- AI Application Development.
+- RAG Development.
+- LLM Integration.
+- Document Intelligence.
+- AI Chatbots.
+- AI Automation.
+- Custom Web Applications.
+- E-commerce Development.
+- Backend Development.
+- Research Prototyping.
+
+Each service should have:
+
+- Name.
+- Description.
+- Deliverables.
+- Technologies.
+- Optional pricing.
+- Inquiry button.
+
+Do not display fabricated client testimonials or pricing.
+
+Freelance availability must be configurable independently from job availability.
+
+==================================================
+17. CONTACT AND CAREER OPPORTUNITIES
+==================================================
+
+Create separate contact pathways.
+
+### Career opportunities
+
+For:
+
+- AI Engineer positions.
+- AI/ML Engineer positions.
+- Software Developer positions.
+- Full-Stack Developer positions.
+- Research opportunities.
+- Internship opportunities.
+
+### Freelance projects
+
+For:
+
+- AI solutions.
+- Software development.
+- Web applications.
+- Consulting.
+
+### Research collaboration
+
+For:
+
+- Academic collaboration.
+- AI experimentation.
+- Research projects.
+
+Contact form fields:
+
+- Name.
+- Email.
+- Organization.
+- Inquiry type.
+- Subject.
+- Message.
+- Optional portfolio or reference link.
+
+Store submissions securely.
+
+Send email notifications using Resend when configured.
+
+Add rate limiting and spam protection.
+
+==================================================
+18. COMPLETE ADMIN PANEL
+==================================================
+
+Build a comprehensive Admin Panel.
+
+The owner must be able to manage the entire website without modifying source code.
+
+Admin URL:
+
+/admin
+
+### Admin sidebar
+
+1. Dashboard.
+2. Profile.
+3. Homepage.
+4. Projects.
+5. Experience.
+6. Education.
+7. Skills.
+8. Research.
+9. Blog.
+10. Services.
+11. Resume.
+12. Inquiries.
+13. Media Library.
+14. Navigation.
+15. SEO.
+16. AI Assistant.
+17. Availability.
+18. Analytics.
+19. General Settings.
+20. Security.
+
+### Dashboard
+
+Show:
+
+- Published projects.
+- Draft projects.
+- Published blogs.
+- Research entries.
+- New inquiries.
+- Recent inquiries.
+- Employment availability.
+- Freelance availability.
+- Recent administrative activity.
+
+Only show real database statistics.
+
+Never fabricate analytics.
+
+### Profile management
+
+Allow editing:
+
+- Brand name.
+- Professional name.
+- Headline.
+- Biography.
+- Profile image.
+- Email.
+- LinkedIn.
+- GitHub.
+- Other social links.
+
+### Homepage management
+
+Allow:
+
+- Editing hero headline.
+- Editing hero description.
+- Replacing profile image.
+- Updating CTA labels.
+- Selecting featured projects.
+- Selecting featured research.
+- Selecting featured articles.
+- Reordering sections.
+- Enabling/disabling sections.
+- Editing professional snapshot.
+- Editing footer content.
+
+### Project CMS
+
+Full CRUD.
+
+Support:
+
+- Draft.
+- Publish.
+- Unpublish.
+- Archive.
+- Delete.
+- Duplicate.
+- Feature/unfeature.
+- Reorder.
+- Multiple media uploads.
+- Live preview.
+
+### Experience CMS
+
+Full CRUD.
+
+### Education CMS
+
+Full CRUD.
+
+### Skills CMS
+
+Full CRUD.
+
+### Research CMS
+
+Full CRUD.
+
+Support PDFs, images, charts and diagrams.
+
+### Blog CMS
+
+Full article management.
+
+### Services CMS
+
+Full CRUD.
+
+### Resume management
+
+Upload, replace and activate resume versions.
+
+### Inquiry management
+
+Build a lightweight CRM.
+
+Inquiry statuses:
+
+- New.
+- Reviewed.
+- Contacted.
+- In Discussion.
+- Proposal Sent.
+- Converted.
+- Closed.
+
+Allow:
+
+- Viewing complete inquiry.
+- Updating status.
+- Adding private internal notes.
+- Searching.
+- Filtering.
+- Sorting.
+- Exporting CSV.
+- Archiving.
+
+Internal notes must never be public.
+
+### Media Library
+
+Manage:
+
+- Images.
+- PDFs.
+- Project screenshots.
+- Research documents.
+- Blog images.
+- Profile photographs.
+
+Support preview, search, file metadata, alt text and safe deletion.
+
+### Availability settings
+
+Employment:
+
+- Actively seeking opportunities.
+- Open to opportunities.
+- Not currently looking.
+
+Freelance:
+
+- Available.
+- Limited availability.
+- Unavailable.
+
+These settings must be independent.
+
+### AI Assistant settings
+
+Admin should control:
+
+- Enable/disable AI assistant.
+- AI provider.
+- Model selection.
+- System prompt.
+- Knowledge source selection.
+- Retrieval settings.
+- Welcome message.
+- Suggested questions.
+- Rate limits.
+- Usage information.
+
+Do not allow unsafe public modification of system prompts.
+
+### SEO settings
+
+Manage:
+
+- Global title.
+- Description.
+- Open Graph image.
+- Page-specific metadata.
+- Canonical URL.
+- Sitemap visibility.
+- Robots settings.
+
+### General settings
+
+Manage:
+
+- Website name.
+- Logo.
+- Favicon.
+- Contact information.
+- Social links.
+- Footer.
+- Copyright.
+- Maintenance mode.
+- Contact form status.
+
+==================================================
+19. DATABASE DESIGN
+==================================================
+
+Use Prisma and PostgreSQL.
+
+Create normalized models for:
+
+- AdminUser.
+- Profile.
+- SiteSettings.
+- NavigationItem.
+- HomeSection.
+- Project.
+- ProjectMedia.
+- Experience.
+- Education.
+- SkillCategory.
+- Skill.
+- Research.
+- ResearchMedia.
+- Publication.
+- Service.
+- BlogPost.
+- BlogCategory.
+- BlogTag.
+- BlogPostTag.
+- ResumeVersion.
+- Inquiry.
+- InquiryNote.
+- MediaAsset.
+- Testimonial.
+- AIConfiguration.
+- AIKnowledgeDocument.
+- AIConversation.
+- AIMessage.
+- AuditLog.
+
+Add appropriate:
+
+- UUID primary keys.
+- Foreign keys.
+- Unique constraints.
+- Indexes.
+- Timestamps.
+- Publication states.
+- Soft deletion where appropriate.
+
+Use database transactions for related operations.
+
+Do not store large binary files directly in PostgreSQL.
+
+Use Supabase Storage for media.
+
+Implement migrations and a controlled seed script.
+
+==================================================
+20. SECURITY
+==================================================
+
+Security is mandatory.
+
+Implement:
+
+- Secure authentication.
+- Server-side authorization.
+- Protected admin APIs.
+- Role-based permissions where needed.
+- No public admin registration.
+- Secure session management.
+- Rate limiting.
+- Zod validation.
+- XSS protection.
+- CSRF protection where applicable.
+- Secure file uploads.
+- Safe error handling.
+- Environment-based secrets.
+- Database access control.
+- Audit logs.
+- Appropriate security headers.
+
+Never rely only on hiding frontend admin routes.
+
+Every administrative server operation must verify authorization.
+
+Never hardcode passwords, API keys or secrets.
+
+Do not expose private environment variables to the browser.
+
+Use appropriate Supabase Row Level Security policies if client-side Supabase access is used.
+
+==================================================
+21. PERFORMANCE AND SEO
+==================================================
+
+Requirements:
+
+- Next.js Server Components by default.
+- Client Components only where necessary.
+- Optimized images.
+- Lazy loading.
+- Font optimization.
+- Efficient queries.
+- Pagination.
+- Controlled caching.
+- Revalidation after content changes.
+- Dynamic metadata.
+- Open Graph images.
+- Sitemap.
+- robots.txt.
+- Structured data.
+- Canonical URLs.
+- Accessible semantic HTML.
+- Good Core Web Vitals.
+
+The public website must remain fast even with the AI assistant enabled.
+
+==================================================
+22. RESPONSIVE DESIGN
+==================================================
+
+Support:
+
+- Mobile: 320–767px.
+- Tablet: 768–1023px.
+- Desktop: 1024–1439px.
+- Large desktop: 1440px and above.
+
+Ensure:
+
+- Responsive navigation.
+- Proper image scaling.
+- Readable typography.
+- Responsive project grids.
+- Responsive admin dashboard.
+- Accessible forms.
+- Touch-friendly controls.
+- No horizontal overflow.
+
+==================================================
+23. TESTING
+==================================================
+
+Create automated tests for:
+
+Public website:
+- Page rendering.
+- Navigation.
+- Project filtering.
+- Blog publishing visibility.
+- Resume access.
+- Contact submission.
+
+Admin:
+- Authentication.
+- Authorization.
+- CRUD operations.
+- Media uploads.
+- Resume replacement.
+- Inquiry management.
+- Homepage settings.
+
+AI assistant:
+- Retrieval correctness.
+- Grounded answers.
+- Unknown questions.
+- Provider failure.
+- Rate limiting.
+- Confidential information protection.
+
+Security:
+- Unauthenticated access.
+- Unauthorized API requests.
+- Invalid inputs.
+- Malicious uploads.
+- Session expiry.
+
+Performance:
+- Build validation.
+- Image optimization.
+- Database query efficiency.
+- Responsive layout.
+- Core Web Vitals.
+
+Do not claim that a feature is tested unless it has actually been tested.
+
+==================================================
+24. RECOMMENDED IMPLEMENTATION PHASES
+==================================================
+
+Implement the project in controlled phases.
+
+PHASE 1 — Repository inspection and foundation
+
+- Inspect the repository.
+- Initialize Next.js if needed.
+- Configure TypeScript.
+- Configure Tailwind.
+- Configure shadcn/ui.
+- Establish design tokens.
+- Create shared layouts.
+- Create navigation and footer.
+
+PHASE 2 — Public website
+
+- Homepage.
+- About.
+- Projects.
+- Research.
+- Experience.
+- Blog.
+- Resume.
+- Contact.
+- Services.
+
+Use realistic content from the provided resume.
+
+PHASE 3 — Database and backend
+
+- Configure Supabase.
+- Configure Prisma.
+- Design schema.
+- Create migrations.
+- Implement APIs.
+- Configure file storage.
+- Implement email integration.
+
+PHASE 4 — Admin authentication and CMS
+
+- Secure admin login.
+- Dashboard.
+- Profile management.
+- Homepage control.
+- Project CMS.
+- Experience and education CMS.
+- Research CMS.
+- Blog CMS.
+- Resume management.
+- Inquiry CRM.
+- Media Library.
+- Global settings.
+
+PHASE 5 — Ask Shraddhanand AI
+
+- AI provider abstraction.
+- Knowledge ingestion.
+- Embedding generation.
+- Vector storage.
+- Retrieval.
+- Grounded response generation.
+- Chat UI.
+- Admin AI controls.
+- Security and usage limits.
+
+PHASE 6 — Quality and production readiness
+
+- Responsive testing.
+- Accessibility.
+- SEO.
+- Security audit.
+- Performance optimization.
+- Automated tests.
+- Production deployment.
+
+Do not try to implement the entire system in one uncontrolled operation.
+
+Complete and validate each phase before moving to the next.
+
+==================================================
+25. FINAL ACCEPTANCE CRITERIA
+==================================================
+
+The application is complete only when:
+
+1. All specified public pages work.
+2. The website matches the approved visual design.
+3. The actual resume information is represented accurately.
+4. Projects are dynamically managed.
+5. Research is dynamically managed.
+6. Blog content can be published.
+7. Resume can be replaced through admin.
+8. Contact inquiries are stored.
+9. The Admin Panel is secure.
+10. All public website sections are manageable through admin.
+11. Employment and freelance availability work independently.
+12. Ask Shraddhanand AI answers from verified knowledge.
+13. AI responses do not invent professional information.
+14. AI failures do not break the website.
+15. Media uploads work.
+16. SEO metadata is implemented.
+17. Responsive design works.
+18. Database migrations succeed.
+19. Automated tests pass.
+20. No critical security issues remain.
+
+==================================================
+26. FINAL DELIVERABLES
+==================================================
+
+Provide:
+
+- Complete source code.
+- Prisma schema.
+- Database migrations.
+- Seed scripts.
+- .env.example.
+- README.
+- Installation guide.
+- Local development guide.
+- Admin bootstrap guide.
+- AI configuration guide.
+- Storage configuration guide.
+- Vercel deployment guide.
+- Test report.
+- Security audit summary.
+- Known limitations.
+- Production readiness checklist.
+
+==================================================
+27. IMPORTANT FINAL INSTRUCTIONS
+==================================================
+
+Before writing code:
+
+1. Inspect the existing repository.
+2. Understand the existing environment.
+3. Identify existing compatible dependencies.
+4. Present the proposed implementation plan.
+5. Identify missing credentials and configuration requirements.
+6. Do not make assumptions about existing code.
+
+During development:
+
+- Preserve working functionality.
+- Use reusable components.
+- Follow clean architecture.
+- Maintain strict TypeScript.
+- Keep business logic separate from UI.
+- Avoid unnecessary packages.
+- Avoid duplicate code.
+- Use meaningful loading and error states.
+- Keep content database-driven.
+- Never fabricate portfolio information.
+- Do not expose confidential professional information.
+- Do not use production credentials in development.
+- Do not modify external production databases without approval.
+
+The website must be a professional personal brand for an AI Engineer who is actively pursuing employment opportunities while retaining the ability to accept freelance development projects.
+
+The most important feature is a polished public portfolio supported by a genuinely useful AI assistant and a fully manageable, secure Admin Panel.
+
+Build for long-term maintainability, not just a visually impressive demonstration.
+
+Start with repository inspection and the implementation plan. Do not skip architectural planning or security considerations.

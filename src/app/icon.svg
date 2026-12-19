@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="shr-arc" x1="15" y1="55" x2="56" y2="9" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="2" fill="#000000"/>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="1.5" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1"/>
+  <path d="M37 19 H19 L15 23 V29 L19 32.5 H35 L39 36 V43 L35 46.5 H16" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M15 55 C39 54 53 38 56 9.5" stroke="url(#shr-arc)" stroke-width="2.4" stroke-linecap="butt"/>
+  <rect x="54.2" y="7.5" width="3.2" height="3.2" fill="#FFFFFF"/>
+</svg>

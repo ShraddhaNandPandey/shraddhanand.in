@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHRADDHANAND. — Daily Learning Instagram Reels Ad Studio (1080×1920 + Indian Male VO)</title>
+  <style>
+    :root {
+      --bg: #07080a;
+      --panel: #111318;
+      --border: #232732;
+      --text: #f3f5f8;
+      --muted: #8b95a7;
+      --accent: #ffffff;
+      --amber: #f59e0b;
+      --green: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: grid;
+      grid-template-columns: minmax(340px, 430px) 1fr;
+    }
+
+    @media (max-width: 960px) {
+      body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--border);
+      background: var(--panel);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      overflow-y: auto;
+    }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    h1 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .vo-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      background: rgba(16, 185, 129, 0.09);
+      padding: 8px 11px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      height: 38px;
+      padding: 0 11px;
+      background: #090b0f;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 11.5px;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      background: #090b0f;
+      padding: 9px 11px;
+      font-size: 12px;
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: normal;
+      font-family: inherit;
+    }
+
+    .btn {
+      height: 44px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #000000;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .progress-wrap {
+      border: 1px solid var(--border);
+      background: #090b0f;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #1c202a;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.08s linear;
+    }
+
+    .status-text {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .scenes {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .scene-item {
+      display: flex;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10px;
+      color: var(--muted);
+      padding: 4px 6px;
+      border-left: 2px solid transparent;
+    }
+
+    .scene-item.active {
+      color: var(--text);
+      border-left-color: var(--amber);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      gap: 14px;
+      position: relative;
+    }
+
+    .phone-frame {
+      position: relative;
+      height: min(86vh, 820px);
+      aspect-ratio: 9 / 16;
+      border: 1px solid #2b3140;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+      background: #000;
+      overflow: hidden;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .safe-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    .safe-overlay.visible {
+      display: block;
+    }
+
+    .safe-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 13%;
+      background: rgba(239, 68, 68, 0.16);
+      border-bottom: 1px dashed rgba(239, 68, 68, 0.65);
+    }
+
+    .safe-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 19%;
+      background: rgba(239, 68, 68, 0.16);
+      border-top: 1px dashed rgba(239, 68, 68, 0.65);
+    }
+
+    .safe-right {
+      position: absolute;
+      top: 13%;
+      bottom: 19%;
+      right: 0;
+      width: 13%;
+      background: rgba(239, 68, 68, 0.12);
+      border-left: 1px dashed rgba(239, 68, 68, 0.55);
+    }
+
+    .scrubber-wrap {
+      width: min(460px, 90%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .scrubber-wrap input[type="range"] {
+      flex: 1;
+      accent-color: #ffffff;
+    }
+  </style>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div>
+      <p class="eyebrow">Instagram Reels Ad Studio // 9:16</p>
+      <h1>Daily Learning Pro Ad</h1>
+      <p class="sub">
+        1080×1920 @ 60fps ad with baked-in Indian accent male voiceover (en-IN) + broadcast vocal EQ &amp; ducked synth
+        score.
+      </p>
+    </div>
+
+    <div class="vo-pill" id="voPill">
+      <span id="voLabel">🎙 NEURAL INDIAN MALE (24KHZ)</span>
+      <span id="voState">READY</span>
+    </div>
+
+    <div class="group">
+      <label for="audioSelect">Audio Mix (Baked Into Export)</label>
+      <select id="audioSelect">
+        <option value="vo_music" selected>Neural Indian Male + Studio Music</option>
+        <option value="vo_only">Neural Indian Male Only (For IG Music)</option>
+        <option value="music_only">Studio Music Only (No Voice)</option>
+        <option value="silent">Silent</option>
+      </select>
+    </div>
+
+    <div class="group">
+      <label for="customVoInput">Optional: Use Your Own Voice Recording (.mp3 / .wav)</label>
+      <input id="customVoInput" type="file" accept="audio/*" style="height:auto;padding:8px;background:#090b0f;border:1px solid var(--border);color:var(--muted);font-family:Consolas,monospace;font-size:11px;" />
+    </div>
+
+    <div class="group">
+      <label for="priceInput">Offer / Price Badge</label>
+      <input id="priceInput" type="text" value="₹199 / MONTH" maxlength="28" />
+    </div>
+
+    <div class="group">
+      <label for="ctaInput">Final CTA Line</label>
+      <input id="ctaInput" type="text" value="LINK IN BIO  ↗" maxlength="32" />
+    </div>
+
+    <div class="group">
+      <label for="commentInput">Comment Trigger (Reels Reach Hack)</label>
+      <input id="commentInput" type="text" value='COMMENT "LEARN" FOR DIRECT LINK' maxlength="42" />
+    </div>
+
+    <div class="group">
+      <label for="themeSelect">Visual Theme</label>
+      <select id="themeSelect">
+        <option value="dark" selected>SpaceX Obsidian (Best for IG)</option>
+        <option value="light">Aerospace Blueprint (Light)</option>
+      </select>
+    </div>
+
+    <label class="toggle-row">
+      <span>Preview Instagram UI Safe Zones</span>
+      <input id="safeToggle" type="checkbox" />
+    </label>
+
+    <div class="row">
+      <button id="playBtn" class="btn btn-outline" type="button">▶ Play Preview</button>
+      <button id="exportBtn" class="btn" type="button">⬇ Export MP4</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <p id="statusText" class="status-text">Ready — 1080×1920 · 60fps · Indian Male VO synced</p>
+    </div>
+
+    <div class="scenes" id="sceneList"></div>
+  </aside>
+
+  <main class="stage">
+    <div class="phone-frame">
+      <canvas id="adCanvas" width="1080" height="1920"></canvas>
+      <div id="safeOverlay" class="safe-overlay">
+        <div class="safe-top"></div>
+        <div class="safe-right"></div>
+        <div class="safe-bottom"></div>
+      </div>
+    </div>
+    <div class="scrubber-wrap">
+      <span id="timeNow">00.0s</span>
+      <input id="scrubber" type="range" min="0" max="28.78" step="0.05" value="0" />
+      <span id="timeTotal">28.8s</span>
+    </div>
+  </main>
+
+  <!-- Bundled offline Indian English Male Voiceover (Microsoft Ravi en-IN, trimmed & loudness-normalized) -->
+  <script src="./voiceover-clips.js"></script>
+
+  <script>
+    (() => {
+      const W = 1080;
+      const H = 1920;
+      const VO_BUNDLE = window.DAILY_LEARNING_VO || null;
+
+      // Fallback scene timeline if voiceover-clips.js is missing
+      const SCENES = VO_BUNDLE
+        ? VO_BUNDLE.scenes
+        : [
+          { id: "scene1", sceneStart: 0.0, voStart: 0.12, voDuration: 2.69, sceneEnd: 3.03 },
+          { id: "scene2", sceneStart: 3.03, voStart: 3.15, voDuration: 3.29, sceneEnd: 6.69 },
+          { id: "scene3", sceneStart: 6.69, voStart: 6.81, voDuration: 6.66, sceneEnd: 13.82 },
+          { id: "scene4", sceneStart: 13.82, voStart: 13.94, voDuration: 3.38, sceneEnd: 17.6 },
+          { id: "scene5", sceneStart: 17.6, voStart: 17.72, voDuration: 5.52, sceneEnd: 23.5 },
+          { id: "scene6", sceneStart: 23.5, voStart: 23.62, voDuration: 4.32, sceneEnd: 28.78 },
+        ];
+
+      const SCENE_LABELS = [
+        "01 · Thumb-Stop Hook",
+        "02 · 1 Concept / Day",
+        "03 · Live Card + Unlock",
+        "04 · Streak & Heatmap",
+        "05 · Offer & UPI/OTP",
+        "06 · CTA + Comment Hook",
+      ];
+
+      const DURATION = VO_BUNDLE ? VO_BUNDLE.totalDuration : SCENES[SCENES.length - 1].sceneEnd;
+
+      const canvas = document.getElementById("adCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const priceInput = document.getElementById("priceInput");
+      const ctaInput = document.getElementById("ctaInput");
+      const commentInput = document.getElementById("commentInput");
+      const themeSelect = document.getElementById("themeSelect");
+      const audioSelect = document.getElementById("audioSelect");
+      const safeToggle = document.getElementById("safeToggle");
+      const safeOverlay = document.getElementById("safeOverlay");
+      const playBtn = document.getElementById("playBtn");
+      const exportBtn = document.getElementById("exportBtn");
+      const progressFill = document.getElementById("progressFill");
+      const statusText = document.getElementById("statusText");
+      const scrubber = document.getElementById("scrubber");
+      const timeNow = document.getElementById("timeNow");
+      const timeTotal = document.getElementById("timeTotal");
+      const sceneList = document.getElementById("sceneList");
+      const voState = document.getElementById("voState");
+      const voLabel = document.getElementById("voLabel");
+      const customVoInput = document.getElementById("customVoInput");
+
+      let customVoArrayBuffer = null;
+
+      scrubber.max = String(DURATION);
+      timeTotal.textContent = `${DURATION.toFixed(1)}s`;
+      voState.textContent = VO_BUNDLE ? "NEURAL READY" : "MISSING FILE";
+      if (VO_BUNDLE && VO_BUNDLE.voiceName) {
+        voLabel.textContent = `🎙 ${VO_BUNDLE.voiceName.split(" ")[0]}`;
+      }
+
+      customVoInput.addEventListener("change", async () => {
+        const file = customVoInput.files && customVoInput.files[0];
+        if (!file) {
+          customVoArrayBuffer = null;
+          voState.textContent = VO_BUNDLE ? "NEURAL READY" : "MISSING FILE";
+          return;
+        }
+        customVoArrayBuffer = await file.arrayBuffer();
+        voLabel.textContent = `🎙 CUSTOM: ${file.name.slice(0, 18)}`;
+        voState.textContent = "LOADED";
+      });
+
+      const sceneItems = SCENES.map((s, idx) => {
+        const div = document.createElement("div");
+        div.className = "scene-item";
+        div.innerHTML = `<span>${SCENE_LABELS[idx]}</span><span>${s.sceneStart.toFixed(1)} – ${s.sceneEnd.toFixed(1)}s</span>`;
+        sceneList.appendChild(div);
+        return div;
+      });
+
+      const FONT_DISPLAY = '"Inter", "Segoe UI", system-ui, -apple-system, sans-serif';
+      const FONT_MONO = '"JetBrains Mono", "Cascadia Code", Consolas, monospace';
+
+      let isPlaying = false;
+      let isExporting = false;
+      let playStartPerf = 0;
+      let currentT = 0;
+      let rafId = null;
+
+      /* ---------------- Easing & Math Helpers ---------------- */
+      const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+      const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t)));
+      const seg = (t, start, dur) => clamp((t - start) / Math.max(0.001, dur));
+
+      function getPalette() {
+        const light = themeSelect.value === "light";
+        return light
+          ? {
+            bg: "#f8f9fb",
+            card: "#ffffff",
+            subtle: "#eef2f7",
+            border: "#d0d8e5",
+            borderStrong: "#0b1220",
+            fg: "#0b1220",
+            muted: "#475569",
+            faint: "#64748b",
+            amber: "#d97706",
+            amberTint: "rgba(217, 119, 6, 0.12)",
+            green: "#059669",
+            greenTint: "rgba(5, 150, 105, 0.12)",
+            grid: "rgba(11, 18, 32, 0.055)",
+            invBg: "#0b1220",
+            invFg: "#ffffff",
+          }
+          : {
+            bg: "#000000",
+            card: "#0a0c10",
+            subtle: "#12151d",
+            border: "#222733",
+            borderStrong: "#ffffff",
+            fg: "#ffffff",
+            muted: "#9ca3af",
+            faint: "#6b7280",
+            amber: "#f59e0b",
+            amberTint: "rgba(245, 158, 11, 0.14)",
+            green: "#10b981",
+            greenTint: "rgba(16, 185, 129, 0.14)",
+            grid: "rgba(255, 255, 255, 0.055)",
+            invBg: "#ffffff",
+            invFg: "#000000",
+          };
+      }
+
+      /* ---------------- Base64 WAV Decoding + Broadcast Audio Mixer ---------------- */
+      function base64ToArrayBuffer(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes.buffer;
+      }
+
+      async function scheduleAudioMix(audioCtx, destNode, startTime, mode) {
+        if (mode === "silent") return;
+
+        const wantVoice = (mode === "vo_music" || mode === "vo_only") && Boolean(VO_BUNDLE);
+        const wantMusic = mode === "vo_music" || mode === "music_only";
+
+        const master = audioCtx.createGain();
+        master.gain.setValueAtTime(0.95, startTime);
+        master.connect(destNode);
+
+        // 1. Clean Podcast-Grade Vocal Chain (natural & transparent for 24kHz Neural Voice)
+        if (wantVoice) {
+          const hp = audioCtx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.setValueAtTime(70, startTime);
+
+          const warmth = audioCtx.createBiquadFilter();
+          warmth.type = "peaking";
+          warmth.frequency.setValueAtTime(185, startTime);
+          warmth.Q.setValueAtTime(0.9, startTime);
+          warmth.gain.setValueAtTime(1.2, startTime);
+
+          const presence = audioCtx.createBiquadFilter();
+          presence.type = "peaking";
+          presence.frequency.setValueAtTime(3500, startTime);
+          presence.Q.setValueAtTime(1.1, startTime);
+          presence.gain.setValueAtTime(1.4, startTime);
+
+          const comp = audioCtx.createDynamicsCompressor();
+          comp.threshold.setValueAtTime(-14, startTime);
+          comp.knee.setValueAtTime(16, startTime);
+          comp.ratio.setValueAtTime(2.0, startTime);
+          comp.attack.setValueAtTime(0.01, startTime);
+          comp.release.setValueAtTime(0.18, startTime);
+
+          const voiceGain = audioCtx.createGain();
+          voiceGain.gain.setValueAtTime(1.08, startTime);
+
+          hp.connect(warmth);
+          warmth.connect(presence);
+          presence.connect(comp);
+          comp.connect(voiceGain);
+          voiceGain.connect(master);
+
+          if (customVoArrayBuffer) {
+            const buffer = await audioCtx.decodeAudioData(customVoArrayBuffer.slice(0));
+            const src = audioCtx.createBufferSource();
+            src.buffer = buffer;
+            src.connect(hp);
+            src.start(startTime + 0.08);
+          } else {
+            const decoded = await Promise.all(
+              SCENES.map(async (sc) => {
+                if (!sc.wavBase64) return null;
+                const ab = base64ToArrayBuffer(sc.wavBase64);
+                const buffer = await audioCtx.decodeAudioData(ab);
+                return { sc, buffer };
+              })
+            );
+
+            for (const item of decoded) {
+              if (!item) continue;
+              const src = audioCtx.createBufferSource();
+              src.buffer = item.buffer;
+              src.connect(hp);
+              src.start(startTime + item.sc.voStart);
+            }
+          }
+        }
+
+        // 2. Studio Synth Bed & SFX (automatically ducked underneath voice when vo_music is active)
+        if (wantMusic) {
+          const musicBus = audioCtx.createGain();
+          musicBus.gain.setValueAtTime(wantVoice ? 0.42 : 0.85, startTime);
+          musicBus.connect(master);
+
+          function subHit(offset, freqStart = 115, freqEnd = 36, dur = 0.52, vol = 0.48) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freqStart, startTime + offset);
+            osc.frequency.exponentialRampToValueAtTime(freqEnd, startTime + offset + dur);
+            gain.gain.setValueAtTime(0.001, startTime + offset);
+            gain.gain.linearRampToValueAtTime(vol, startTime + offset + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0008, startTime + offset + dur);
+            osc.connect(gain);
+            gain.connect(musicBus);
+            osc.start(startTime + offset);
+            osc.stop(startTime + offset + dur + 0.02);
+          }
+
+          function padChord(offset, freqs, dur, vol = 0.048) {
+            for (const f of freqs) {
+              const osc = audioCtx.createOscillator();
+              const filter = audioCtx.createBiquadFilter();
+              const gain = audioCtx.createGain();
+              osc.type = "sawtooth";
+              osc.frequency.setValueAtTime(f, startTime + offset);
+              filter.type = "lowpass";
+              filter.frequency.setValueAtTime(340, startTime + offset);
+              filter.frequency.linearRampToValueAtTime(980, startTime + offset + dur * 0.55);
+              filter.frequency.linearRampToValueAtTime(420, startTime + offset + dur);
+              gain.gain.setValueAtTime(0.0008, startTime + offset);
+              gain.gain.linearRampToValueAtTime(vol, startTime + offset + 0.4);
+              gain.gain.setValueAtTime(vol, startTime + offset + Math.max(0.5, dur - 0.45));
+              gain.gain.exponentialRampToValueAtTime(0.0008, startTime + offset + dur);
+              osc.connect(filter);
+              filter.connect(gain);
+              gain.connect(musicBus);
+              osc.start(startTime + offset);
+              osc.stop(startTime + offset + dur + 0.05);
+            }
+          }
+
+          function chime(offset, freq, vol = 0.14, dur = 0.42) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, startTime + offset);
+            gain.gain.setValueAtTime(0.001, startTime + offset);
+            gain.gain.linearRampToValueAtTime(vol, startTime + offset + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0008, startTime + offset + dur);
+            osc.connect(gain);
+            gain.connect(musicBus);
+            osc.start(startTime + offset);
+            osc.stop(startTime + offset + dur + 0.02);
+          }
+
+          const [s1, s2, s3, s4, s5, s6] = SCENES;
+
+          // Subtle evolving harmonic bed aligned to scene boundaries
+          padChord(s1.sceneStart, [110, 164.81, 220], s2.sceneEnd - s1.sceneStart, 0.04);
+          padChord(s3.sceneStart, [130.81, 196.0, 261.63], s3.sceneEnd - s3.sceneStart, 0.044);
+          padChord(s4.sceneStart, [146.83, 220.0, 293.66], s4.sceneEnd - s4.sceneStart, 0.048);
+          padChord(s5.sceneStart, [164.81, 246.94, 329.63, 440], s6.sceneEnd - s5.sceneStart, 0.052);
+
+          // Crisp transition hits on every scene entry
+          subHit(s1.sceneStart + 0.02, 130, 38, 0.5, 0.48);
+          subHit(s2.sceneStart + 0.02, 120, 42, 0.42, 0.36);
+          subHit(s3.sceneStart + 0.02, 120, 40, 0.42, 0.36);
+          subHit(s4.sceneStart + 0.02, 128, 44, 0.42, 0.36);
+          subHit(s5.sceneStart + 0.02, 122, 38, 0.46, 0.4);
+          subHit(s6.sceneStart + 0.02, 135, 36, 0.72, 0.5);
+
+          // Unlock chime inside Scene 3
+          chime(s3.sceneStart + 1.45, 587.33, 0.14, 0.32);
+          chime(s3.sceneStart + 1.58, 880.0, 0.18, 0.45);
+
+          // Heatmap gentle ascending telemetry in Scene 4
+          const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+          for (let i = 0; i < 8; i++) {
+            chime(s4.sceneStart + 0.35 + i * 0.25, scale[i % scale.length], 0.07, 0.2);
+          }
+
+          // 3 offer checkmarks in Scene 5
+          chime(s5.sceneStart + 0.9, 659.25, 0.11, 0.25);
+          chime(s5.sceneStart + 1.8, 783.99, 0.11, 0.25);
+          chime(s5.sceneStart + 2.7, 1046.5, 0.13, 0.3);
+
+          // Final CTA shimmer
+          chime(s6.sceneStart + 0.25, 880.0, 0.15, 0.65);
+          chime(s6.sceneStart + 0.42, 1318.51, 0.13, 0.85);
+        }
+      }
+
+      /* ---------------- Drawing Primitives ---------------- */
+      function drawGridBackground(p, t) {
+        ctx.fillStyle = p.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const step = 72;
+        const driftY = (t * 18) % step;
+        ctx.strokeStyle = p.grid;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += step) {
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, H);
+        }
+        for (let y = -step + driftY; y <= H; y += step) {
+          ctx.moveTo(0, y);
+          ctx.lineTo(W, y);
+        }
+        ctx.stroke();
+
+        const grad = ctx.createRadialGradient(W * 0.5, H * 0.44, 120, W * 0.5, H * 0.44, 980);
+        grad.addColorStop(0, themeSelect.value === "light" ? "rgba(11,18,32,0.02)" : "rgba(255,255,255,0.045)");
+        grad.addColorStop(1, themeSelect.value === "light" ? "rgba(11,18,32,0.08)" : "rgba(0,0,0,0.68)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Top Aerospace Telemetry Bar (inside safe zone y = 260)
+        ctx.save();
+        ctx.strokeStyle = p.border;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(76, 260);
+        ctx.lineTo(W - 150, 260);
+        ctx.stroke();
+
+        const pulse = 0.5 + 0.5 * Math.sin(t * 6);
+        ctx.fillStyle = p.green;
+        ctx.globalAlpha = 0.5 + pulse * 0.5;
+        ctx.beginPath();
+        ctx.arc(88, 232, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        ctx.font = `600 22px ${FONT_MONO}`;
+        ctx.fillStyle = p.fg;
+        ctx.textAlign = "left";
+        ctx.fillText("SHRADDHANAND.  //  DAILY LEARNING", 108, 240);
+
+        ctx.font = `500 20px ${FONT_MONO}`;
+        ctx.fillStyle = p.faint;
+        ctx.textAlign = "right";
+        ctx.fillText(`T+${t.toFixed(1)}S`, W - 154, 240);
+        ctx.restore();
+
+        // Bottom hairline progress bar (above IG caption safe zone: y = 1530)
+        ctx.save();
+        const barX = 76;
+        const barW = W - 226;
+        const barY = 1530;
+        ctx.fillStyle = p.border;
+        ctx.fillRect(barX, barY, barW, 4);
+        ctx.fillStyle = p.fg;
+        ctx.fillRect(barX, barY, barW * clamp(t / DURATION), 4);
+        ctx.restore();
+      }
+
+      function drawCornerBrackets(x, y, w, h, len, color, lw = 2.5) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(x, y + len); ctx.lineTo(x, y); ctx.lineTo(x + len, y);
+        ctx.moveTo(x + w - len, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + len);
+        ctx.moveTo(x, y + h - len); ctx.lineTo(x, y + h); ctx.lineTo(x + len, y + h);
+        ctx.moveTo(x + w - len, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - len);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function wrapLines(text, maxW, font) {
+        ctx.font = font;
+        const words = text.split(" ");
+        const lines = [];
+        let cur = "";
+        for (const w of words) {
+          const test = cur ? `${cur} ${w}` : w;
+          if (ctx.measureText(test).width > maxW && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      function drawBadge(x, y, text, fg, bg, border) {
+        ctx.save();
+        ctx.font = `700 22px ${FONT_MONO}`;
+        const tw = ctx.measureText(text).width;
+        const padX = 20;
+        const h = 44;
+        ctx.fillStyle = bg;
+        ctx.fillRect(x, y, tw + padX * 2, h);
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(x, y, tw + padX * 2, h);
+        ctx.fillStyle = fg;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, x + padX, y + h / 2 + 1);
+        ctx.restore();
+        return tw + padX * 2;
+      }
+
+      function drawLogoMark(cx, cy, size, p) {
+        ctx.save();
+        ctx.fillStyle = p.invBg;
+        ctx.fillRect(cx - size / 2, cy - size / 2, size, size);
+        ctx.font = `800 ${Math.round(size * 0.56)}px ${FONT_MONO}`;
+        ctx.fillStyle = p.invFg;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("S", cx - size * 0.05, cy + 2);
+        ctx.strokeStyle = p.invFg;
+        ctx.lineWidth = Math.max(3, size * 0.055);
+        ctx.beginPath();
+        ctx.arc(cx - size * 0.06, cy + size * 0.04, size * 0.36, -0.35, 0.72);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      /* ---------------- Scenes (Driven by Exact VO Timestamps) ---------------- */
+      function drawScene1(p, lt, dur) {
+        const fadeOut = 1 - seg(lt, dur - 0.32, 0.32);
+        ctx.save();
+        ctx.globalAlpha = fadeOut;
+
+        const leftX = 76;
+        const p1 = easeOutExpo(seg(lt, 0.04, 0.42));
+        const p2 = easeOutExpo(seg(lt, 0.38, 0.46));
+        const p3 = easeOutExpo(seg(lt, 1.05, 0.48));
+        const p4 = easeOutExpo(seg(lt, 1.65, 0.45));
+
+        ctx.globalAlpha = fadeOut * p1;
+        drawBadge(leftX, 460 + (1 - p1) * 30, "REAL TALK // AI LEARNERS", p.amber, p.amberTint, p.amber);
+
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+
+        ctx.globalAlpha = fadeOut * p1;
+        ctx.font = `700 66px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.muted;
+        ctx.fillText("STOP SAVING", leftX, 620 + (1 - p1) * 45);
+
+        ctx.globalAlpha = fadeOut * p2;
+        ctx.font = `800 104px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.fg;
+        ctx.fillText("40-PAGE", leftX, 748 + (1 - p2) * 55);
+        ctx.fillText("AI DOCS", leftX, 858 + (1 - p2) * 55);
+
+        const strike = easeOutCubic(seg(lt, 1.35, 0.42));
+        if (strike > 0) {
+          ctx.strokeStyle = p.amber;
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.moveTo(leftX - 8, 795);
+          ctx.lineTo(leftX + 540 * strike, 795);
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha = fadeOut * p3;
+        ctx.font = `700 68px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.amber;
+        ctx.fillText("YOU NEVER", leftX, 985 + (1 - p3) * 45);
+        ctx.fillText("ACTUALLY READ.", leftX, 1068 + (1 - p3) * 45);
+
+        ctx.globalAlpha = fadeOut * p4;
+        ctx.fillStyle = p.card;
+        ctx.fillRect(leftX, 1180 + (1 - p4) * 35, W - 226, 128);
+        ctx.strokeStyle = p.border;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(leftX, 1180 + (1 - p4) * 35, W - 226, 128);
+        ctx.font = `500 28px ${FONT_MONO}`;
+        ctx.fillStyle = p.muted;
+        ctx.fillText("47 OPEN TABS. 0% CLARITY.", leftX + 34, 1236 + (1 - p4) * 35);
+        ctx.fillStyle = p.fg;
+        ctx.fillText("THERE IS A BETTER WAY →", leftX + 34, 1278 + (1 - p4) * 35);
+
+        ctx.restore();
+      }
+
+      function drawScene2(p, lt, dur) {
+        const fadeIn = seg(lt, 0, 0.25);
+        const fadeOut = 1 - seg(lt, dur - 0.32, 0.32);
+        const alpha = fadeIn * fadeOut;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        const leftX = 76;
+        const p1 = easeOutExpo(seg(lt, 0.05, 0.42));
+        const p2 = easeOutExpo(seg(lt, 0.38, 0.48));
+        const p3 = easeOutExpo(seg(lt, 1.1, 0.48));
+        const p4 = easeOutExpo(seg(lt, 1.8, 0.48));
+
+        ctx.textAlign = "left";
+        ctx.font = `600 26px ${FONT_MONO}`;
+        ctx.fillStyle = p.green;
+        ctx.globalAlpha = alpha * p1;
+        ctx.fillText("THE DAILY ENGINEERING HABIT", leftX, 465 + (1 - p1) * 30);
+
+        ctx.globalAlpha = alpha * p2;
+        ctx.font = `800 108px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.fg;
+        ctx.fillText("1 REAL", leftX, 610 + (1 - p2) * 45);
+        ctx.fillText("CONCEPT.", leftX, 728 + (1 - p2) * 45);
+
+        ctx.globalAlpha = alpha * p3;
+        ctx.font = `800 84px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.muted;
+        ctx.fillText("EVERY DAY.", leftX, 845 + (1 - p3) * 45);
+
+        ctx.globalAlpha = alpha * p4;
+        const boxY = 930 + (1 - p4) * 35;
+        ctx.fillStyle = p.invBg;
+        ctx.fillRect(leftX, boxY, W - 226, 104);
+        ctx.font = `800 38px ${FONT_MONO}`;
+        ctx.fillStyle = p.invFg;
+        ctx.textBaseline = "middle";
+        ctx.fillText("3 MIN READ  ·  PLAIN ENGLISH", leftX + 34, boxY + 54);
+        ctx.textBaseline = "alphabetic";
+
+        const topics = ["AI & LLMS", "RAG PIPELINES", "AUTOMATION", "SYSTEM DESIGN", "PYTHON", "NEXT.JS", "AGENTS"];
+        const ribbonY = 1150;
+        ctx.strokeStyle = p.border;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(leftX, ribbonY, W - 226, 86);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(leftX + 2, ribbonY + 2, W - 230, 82);
+        ctx.clip();
+        const scrollX = (lt * 190) % 1300;
+        let rx = leftX + 24 - scrollX;
+        ctx.font = `600 26px ${FONT_MONO}`;
+        ctx.textBaseline = "middle";
+        for (let rep = 0; rep < 3; rep++) {
+          for (const topic of topics) {
+            ctx.fillStyle = p.fg;
+            ctx.fillText(topic, rx, ribbonY + 44);
+            rx += ctx.measureText(topic).width + 26;
+            ctx.fillStyle = p.amber;
+            ctx.fillText("//", rx, ribbonY + 44);
+            rx += 44;
+          }
+        }
+        ctx.restore();
+        ctx.textBaseline = "alphabetic";
+
+        ctx.globalAlpha = alpha * p4;
+        ctx.font = `500 28px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.muted;
+        ctx.fillText("Built by an AI Engineer shipping real RAG systems.", leftX, 1315);
+
+        ctx.restore();
+      }
+
+      function drawScene3(p, lt, dur) {
+        const fadeIn = easeOutCubic(seg(lt, 0, 0.35));
+        const fadeOut = 1 - seg(lt, dur - 0.38, 0.38);
+        const alpha = fadeIn * fadeOut;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        const x = 76;
+        const cardW = W - 226;
+        const slideY = (1 - easeOutExpo(seg(lt, 0, 0.55))) * 80;
+        const y = 345 + slideY;
+        const cardH = 1040;
+
+        ctx.font = `600 22px ${FONT_MONO}`;
+        ctx.fillStyle = p.muted;
+        ctx.textAlign = "left";
+        ctx.fillText("INSIDE DAILY LEARNING PRO", x, y - 24);
+
+        ctx.fillStyle = p.card;
+        ctx.fillRect(x, y, cardW, cardH);
+        ctx.strokeStyle = p.borderStrong;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, cardW, cardH);
+        drawCornerBrackets(x - 10, y - 10, cardW + 20, cardH + 20, 22, p.fg, 2.5);
+
+        ctx.fillStyle = p.subtle;
+        ctx.fillRect(x + 2, y + 2, cardW - 4, 74);
+        ctx.strokeStyle = p.border;
+        ctx.beginPath();
+        ctx.moveTo(x, y + 76);
+        ctx.lineTo(x + cardW, y + 76);
+        ctx.stroke();
+
+        ctx.font = `700 22px ${FONT_MONO}`;
+        ctx.fillStyle = p.fg;
+        ctx.textBaseline = "middle";
+        ctx.fillText("DAY 01  /  AUTOMATION", x + 32, y + 40);
+
+        const unlocked = lt >= 1.45;
+        const flash = unlocked ? Math.max(0, 1 - (lt - 1.45) * 2.4) : 0;
+        const badgeText = unlocked ? "✓ PRO UNLOCKED" : "🔒 PRO ONLY";
+        const badgeFg = unlocked ? p.green : p.amber;
+        const badgeBg = unlocked ? p.greenTint : p.amberTint;
+        ctx.font = `700 20px ${FONT_MONO}`;
+        const bw = ctx.measureText(badgeText).width + 36;
+        drawBadge(x + cardW - bw - 24, y + 16, badgeText, badgeFg, badgeBg, badgeFg);
+
+        ctx.textBaseline = "alphabetic";
+        ctx.font = `800 46px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.fg;
+        ctx.fillText("WEBHOOKS VS. POLLING", x + 34, y + 156);
+        ctx.font = `600 30px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.muted;
+        ctx.fillText("How Apps Talk Automatically", x + 34, y + 204);
+
+        const swY = y + 245;
+        const swH = 260;
+        ctx.fillStyle = p.subtle;
+        ctx.fillRect(x + 34, swY, cardW - 68, swH);
+        ctx.fillStyle = p.fg;
+        ctx.fillRect(x + 34, swY, 6, swH);
+
+        ctx.font = `700 20px ${FONT_MONO}`;
+        ctx.fillStyle = p.amber;
+        ctx.fillText("IN SIMPLE WORDS", x + 62, swY + 42);
+
+        const analogy =
+          "Polling checks your mailbox nonstop, while a Webhook rings your doorbell the second a letter arrives.";
+        const revealChars = Math.floor(analogy.length * easeOutCubic(seg(lt, dur * 0.16, dur * 0.52)));
+        const shownText = analogy.slice(0, revealChars);
+        const lines = wrapLines(shownText, cardW - 126, `500 31px ${FONT_DISPLAY}`);
+        ctx.font = `500 31px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.fg;
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, x + 62, swY + 98 + idx * 48);
+        });
+
+        const pollP = easeOutExpo(seg(lt, dur * 0.22, 0.7));
+        const hookP = easeOutExpo(seg(lt, dur * 0.48, 0.7));
+        const dY = swY + swH + 42;
+        const halfW = (cardW - 88) / 2;
+
+        // Left: Polling box (appears right as narrator says "Polling checks your mailbox...")
+        ctx.save();
+        ctx.globalAlpha = alpha * pollP;
+        ctx.fillStyle = p.subtle;
+        ctx.fillRect(x + 34, dY, halfW, 250);
+        ctx.strokeStyle = p.border;
+        ctx.strokeRect(x + 34, dY, halfW, 250);
+        ctx.font = `700 21px ${FONT_MONO}`;
+        ctx.fillStyle = p.muted;
+        ctx.fillText("POLLING (SLOW)", x + 56, dY + 44);
+        ctx.font = `500 22px ${FONT_MONO}`;
+        ctx.fillStyle = p.faint;
+        ctx.fillText('"Any update?"  → No', x + 56, dY + 98);
+        ctx.fillText('"Any update?"  → No', x + 56, dY + 138);
+        ctx.fillText('"Any update?"  → No', x + 56, dY + 178);
+        ctx.fillStyle = p.amber;
+        ctx.fillText("Wastes API calls", x + 56, dY + 224);
+        ctx.restore();
+
+        // Right: Webhook box (appears right as narrator says "A webhook rings your doorbell...")
+        ctx.save();
+        ctx.globalAlpha = alpha * hookP;
+        const rx = x + 34 + halfW + 20;
+        ctx.fillStyle = p.greenTint;
+        ctx.fillRect(rx, dY, halfW, 250);
+        ctx.strokeStyle = p.green;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(rx, dY, halfW, 250);
+        ctx.font = `700 21px ${FONT_MONO}`;
+        ctx.fillStyle = p.green;
+        ctx.fillText("WEBHOOK (INSTANT)", rx + 22, dY + 44);
+        ctx.font = `600 24px ${FONT_MONO}`;
+        ctx.fillStyle = p.fg;
+        ctx.fillText("Event fires ⚡", rx + 22, dY + 114);
+        ctx.fillText("→ POST /webhook", rx + 22, dY + 156);
+        ctx.font = `600 22px ${FONT_MONO}`;
+        ctx.fillStyle = p.green;
+        ctx.fillText("Zero wasted requests", rx + 22, dY + 224);
+        ctx.restore();
+
+        // Key Takeaway strip
+        const ktP = easeOutExpo(seg(lt, 4.4, 0.75));
+        ctx.save();
+        ctx.globalAlpha = alpha * ktP;
+        const ktY = dY + 286;
+        ctx.fillStyle = p.subtle;
+        ctx.fillRect(x + 34, ktY, cardW - 68, 134);
+        ctx.strokeStyle = p.border;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(x + 34, ktY, cardW - 68, 134);
+        ctx.font = `700 20px ${FONT_MONO}`;
+        ctx.fillStyle = p.green;
+        ctx.fillText("★ KEY TAKEAWAY + CODE PATTERN", x + 58, ktY + 42);
+        ctx.font = `500 26px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.fg;
+        ctx.fillText("Always verify HMAC signatures on", x + 58, ktY + 84);
+        ctx.fillText("incoming webhooks before acting.", x + 58, ktY + 116);
+        ctx.restore();
+
+        if (flash > 0) {
+          ctx.fillStyle = p.green;
+          ctx.globalAlpha = flash * 0.16;
+          ctx.fillRect(x, y, cardW, cardH);
+        }
+
+        ctx.restore();
+      }
+
+      function drawScene4(p, lt, dur) {
+        const fadeIn = easeOutCubic(seg(lt, 0, 0.3));
+        const fadeOut = 1 - seg(lt, dur - 0.35, 0.35);
+        const alpha = fadeIn * fadeOut;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        const x = 76;
+        const cardW = W - 226;
+
+        ctx.font = `600 24px ${FONT_MONO}`;
+        ctx.fillStyle = p.amber;
+        ctx.textAlign = "left";
+        ctx.fillText("BUILT FOR CONSISTENCY", x, 370);
+
+        ctx.font = `800 72px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.fg;
+        ctx.fillText("TRACK YOUR", x, 458);
+        ctx.fillText("DAILY STREAK.", x, 536);
+
+        const y = 600;
+        const cardH = 690;
+        ctx.fillStyle = p.card;
+        ctx.fillRect(x, y, cardW, cardH);
+        ctx.strokeStyle = p.borderStrong;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, cardW, cardH);
+
+        ctx.fillStyle = p.subtle;
+        ctx.fillRect(x + 2, y + 2, cardW - 4, 68);
+        ctx.font = `700 22px ${FONT_MONO}`;
+        ctx.fillStyle = p.fg;
+        ctx.textBaseline = "middle";
+        ctx.fillText("🔥 LEARNING STREAK", x + 32, y + 36);
+        ctx.fillStyle = p.green;
+        ctx.textAlign = "right";
+        ctx.fillText("● LIVE", x + cardW - 32, y + 36);
+
+        const streakVal = Math.round(lerp(1, 30, easeOutExpo(seg(lt, 0.15, 1.8))));
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        ctx.font = `800 138px ${FONT_MONO}`;
+        ctx.fillStyle = p.fg;
+        const numStr = String(streakVal).padStart(2, "0");
+        ctx.fillText(numStr, x + 36, y + 225);
+        const numW = ctx.measureText(numStr).width;
+        ctx.font = `700 38px ${FONT_MONO}`;
+        ctx.fillStyle = p.amber;
+        ctx.fillText("DAYS", x + 52 + numW, y + 225);
+
+        ctx.font = `500 22px ${FONT_MONO}`;
+        ctx.fillStyle = p.muted;
+        ctx.fillText("CURRENT CONSECUTIVE STREAK", x + 38, y + 266);
+
+        ctx.strokeStyle = p.border;
+        ctx.beginPath();
+        ctx.moveTo(x, y + 305);
+        ctx.lineTo(x + cardW, y + 305);
+        ctx.stroke();
+
+        const cols = 16;
+        const rows = 7;
+        const gap = 10;
+        const pad = 36;
+        const cellSize = Math.floor((cardW - pad * 2 - gap * (cols - 1)) / cols);
+        const gridStartX = x + pad;
+        const gridStartY = y + 355;
+
+        const waveProgress = seg(lt, 0.25, Math.max(1.8, dur - 1.1));
+        for (let c = 0; c < cols; c++) {
+          for (let r = 0; r < rows; r++) {
+            const idx = c * rows + r;
+            const norm = idx / (cols * rows);
+            const lit = waveProgress >= norm;
+            const isRecentStreak = idx >= cols * rows - 30;
+            const pseudo = Math.sin(idx * 12.9898) * 43758.5453;
+            const frac = pseudo - Math.floor(pseudo);
+            const activeCell = isRecentStreak || frac > 0.34;
+
+            const cx = gridStartX + c * (cellSize + gap);
+            const cy = gridStartY + r * (cellSize + gap);
+
+            if (lit && activeCell) {
+              ctx.fillStyle = isRecentStreak ? p.green : frac > 0.72 ? p.fg : p.muted;
+            } else {
+              ctx.fillStyle = p.subtle;
+            }
+            ctx.fillRect(cx, cy, cellSize, cellSize);
+            ctx.strokeStyle = p.border;
+            ctx.lineWidth = 1;
+            ctx.strokeRect(cx, cy, cellSize, cellSize);
+          }
+        }
+
+        ctx.font = `600 22px ${FONT_MONO}`;
+        ctx.fillStyle = p.muted;
+        ctx.fillText("16-WEEK CONSISTENCY MATRIX", x + 36, y + cardH - 36);
+        ctx.textAlign = "right";
+        ctx.fillStyle = p.green;
+        ctx.fillText("100% SIGNAL · 0% FLUFF", x + cardW - 36, y + cardH - 36);
+
+        ctx.textAlign = "left";
+        ctx.font = `700 34px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.fg;
+        ctx.fillText("Compound your engineering brain — daily.", x, 1378);
+
+        ctx.restore();
+      }
+
+      function drawScene5(p, lt, dur) {
+        const fadeIn = easeOutCubic(seg(lt, 0, 0.28));
+        const fadeOut = 1 - seg(lt, dur - 0.35, 0.35);
+        const alpha = fadeIn * fadeOut;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        const x = 76;
+        const cardW = W - 226;
+        const priceText = (priceInput.value.trim() || "₹199 / MONTH").toUpperCase();
+
+        const p1 = easeOutExpo(seg(lt, 0.05, 0.45));
+        drawBadge(x, 385 + (1 - p1) * 24, "DAILY LEARNING PRO", p.green, p.greenTint, p.green);
+
+        ctx.textAlign = "left";
+        ctx.font = `800 94px ${FONT_MONO}`;
+        ctx.fillStyle = p.fg;
+        ctx.fillText(priceText, x, 540 + (1 - p1) * 34);
+
+        ctx.font = `500 30px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.muted;
+        ctx.fillText("Less than one coffee. A full month of clarity.", x, 602 + (1 - p1) * 34);
+
+        const items = [
+          { title: "PLAIN-ENGLISH BREAKDOWNS", sub: "AI, LLMs, RAG & Automation without jargon" },
+          { title: "FULL SEARCHABLE ARCHIVE", sub: "Filter by topic, date, or concept anytime" },
+          { title: "INSTANT UPI + EMAIL OTP", sub: "No passwords. Unlock on any device in 10s" },
+        ];
+
+        let curY = 690;
+        items.forEach((item, idx) => {
+          const ip = easeOutExpo(seg(lt, 0.75 + idx * 0.9, 0.55));
+          ctx.save();
+          ctx.globalAlpha = alpha * ip;
+          const iy = curY + (1 - ip) * 36;
+          ctx.fillStyle = p.card;
+          ctx.fillRect(x, iy, cardW, 174);
+          ctx.strokeStyle = p.border;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x, iy, cardW, 174);
+
+          ctx.fillStyle = p.greenTint;
+          ctx.fillRect(x + 28, iy + 55, 58, 58);
+          ctx.strokeStyle = p.green;
+          ctx.strokeRect(x + 28, iy + 55, 58, 58);
+          ctx.font = `800 34px ${FONT_MONO}`;
+          ctx.fillStyle = p.green;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("✓", x + 57, iy + 86);
+
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          ctx.font = `800 30px ${FONT_DISPLAY}`;
+          ctx.fillStyle = p.fg;
+          ctx.fillText(item.title, x + 114, iy + 80);
+
+          ctx.font = `500 26px ${FONT_DISPLAY}`;
+          ctx.fillStyle = p.muted;
+          ctx.fillText(item.sub, x + 114, iy + 124);
+
+          ctx.restore();
+          curY += 200;
+        });
+
+        ctx.font = `600 22px ${FONT_MONO}`;
+        ctx.fillStyle = p.faint;
+        ctx.fillText("SECURED BY RAZORPAY  ·  UPI / CARDS / NETBANKING", x, 1365);
+
+        ctx.restore();
+      }
+
+      function drawScene6(p, lt) {
+        const fadeIn = easeOutExpo(seg(lt, 0, 0.45));
+        ctx.save();
+        ctx.globalAlpha = fadeIn;
+
+        const x = 76;
+        const cardW = W - 226;
+        const cx = x + cardW / 2;
+
+        drawLogoMark(cx, 505 - (1 - fadeIn) * 20, 126, p);
+
+        ctx.textAlign = "center";
+        ctx.font = `700 26px ${FONT_MONO}`;
+        ctx.fillStyle = p.muted;
+        ctx.fillText("SHRADDHANAND. // DAILY LEARNING", cx, 622);
+
+        ctx.font = `800 84px ${FONT_DISPLAY}`;
+        ctx.fillStyle = p.fg;
+        ctx.fillText("START YOUR", cx, 755);
+        ctx.fillText("STREAK TODAY.", cx, 850);
+
+        const pulse = 1 + 0.018 * Math.sin(lt * 7.5);
+        const btnW = cardW - 60;
+        const btnH = 122;
+        ctx.save();
+        ctx.translate(cx, 1020);
+        ctx.scale(pulse, pulse);
+        ctx.fillStyle = p.invBg;
+        ctx.fillRect(-btnW / 2, -btnH / 2, btnW, btnH);
+        drawCornerBrackets(-btnW / 2 - 12, -btnH / 2 - 12, btnW + 24, btnH + 24, 20, p.amber, 3);
+        ctx.font = `800 40px ${FONT_MONO}`;
+        ctx.fillStyle = p.invFg;
+        ctx.textBaseline = "middle";
+        ctx.fillText((ctaInput.value.trim() || "LINK IN BIO  ↗").toUpperCase(), 0, 2);
+        ctx.restore();
+
+        const cText = (commentInput.value.trim() || 'COMMENT "LEARN" FOR DIRECT LINK').toUpperCase();
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = p.card;
+        ctx.fillRect(x, 1170, cardW, 96);
+        ctx.strokeStyle = p.amber;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, 1170, cardW, 96);
+        ctx.font = `700 26px ${FONT_MONO}`;
+        ctx.fillStyle = p.amber;
+        ctx.textBaseline = "middle";
+        ctx.fillText(cText, cx, 1220);
+
+        ctx.textBaseline = "alphabetic";
+        ctx.font = `600 24px ${FONT_MONO}`;
+        ctx.fillStyle = p.muted;
+        ctx.fillText(
+          `${(priceInput.value.trim() || "₹199 / MONTH").toUpperCase()}  ·  CANCEL ANYTIME  ·  INSTANT OTP ACCESS`,
+          cx,
+          1350
+        );
+
+        ctx.restore();
+      }
+
+      /* ---------------- Main Render Function ---------------- */
+      const DRAWERS = [drawScene1, drawScene2, drawScene3, drawScene4, drawScene5, drawScene6];
+
+      function renderFrame(t) {
+        const p = getPalette();
+        drawGridBackground(p, t);
+
+        let activeIdx = SCENES.length - 1;
+        for (let i = 0; i < SCENES.length; i++) {
+          if (t < SCENES[i].sceneEnd) {
+            activeIdx = i;
+            break;
+          }
+        }
+
+        const sc = SCENES[activeIdx];
+        const lt = Math.max(0, t - sc.sceneStart);
+        const dur = Math.max(0.5, sc.sceneEnd - sc.sceneStart);
+        DRAWERS[activeIdx](p, lt, dur);
+
+        sceneItems.forEach((el, idx) => {
+          el.classList.toggle("active", idx === activeIdx);
+        });
+        timeNow.textContent = `${t.toFixed(1).padStart(4, "0")}s`;
+        scrubber.value = String(t);
+      }
+
+      /* ---------------- Playback & Export ---------------- */
+      let previewAudioCtx = null;
+
+      function stopPlayback() {
+        isPlaying = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+        if (previewAudioCtx) {
+          previewAudioCtx.close().catch(() => { });
+          previewAudioCtx = null;
+        }
+        playBtn.textContent = "▶ Play Preview";
+      }
+
+      async function startPreview() {
+        if (isExporting) return;
+        if (isPlaying) {
+          stopPlayback();
+          return;
+        }
+        isPlaying = true;
+        playBtn.textContent = "■ Stop";
+        currentT = 0;
+
+        if (audioSelect.value !== "silent") {
+          try {
+            previewAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (previewAudioCtx.state === "suspended") {
+              await previewAudioCtx.resume();
+            }
+            await scheduleAudioMix(
+              previewAudioCtx,
+              previewAudioCtx.destination,
+              previewAudioCtx.currentTime + 0.06,
+              audioSelect.value
+            );
+          } catch (err) {
+            console.warn("Preview audio failed:", err);
+          }
+        }
+
+        playStartPerf = performance.now();
+
+        const step = (now) => {
+          if (!isPlaying) return;
+          currentT = (now - playStartPerf) / 1000;
+          if (currentT >= DURATION) {
+            renderFrame(DURATION);
+            stopPlayback();
+            return;
+          }
+          renderFrame(currentT);
+          progressFill.style.width = `${(currentT / DURATION) * 100}%`;
+          rafId = requestAnimationFrame(step);
+        };
+        rafId = requestAnimationFrame(step);
+      }
+
+      function pickMimeType() {
+        const candidates = [
+          "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+          "video/mp4;codecs=avc1,mp4a.40.2",
+          "video/mp4",
+          "video/webm;codecs=vp9,opus",
+          "video/webm;codecs=vp8,opus",
+          "video/webm",
+        ];
+        for (const mime of candidates) {
+          if (window.MediaRecorder && MediaRecorder.isTypeSupported(mime)) {
+            return mime;
+          }
+        }
+        return "";
+      }
+
+      async function exportVideo() {
+        if (isExporting) return;
+        stopPlayback();
+        isExporting = true;
+        exportBtn.disabled = true;
+        playBtn.disabled = true;
+
+        const mimeType = pickMimeType();
+        const isMp4 = mimeType.startsWith("video/mp4");
+        const ext = isMp4 ? "mp4" : "webm";
+
+        statusText.textContent = `Recording 1080×1920 @ 60fps (${ext.toUpperCase()}) with Indian Male VO… Keep tab open for ${DURATION.toFixed(1)}s.`;
+        progressFill.style.width = "0%";
+
+        const videoStream = canvas.captureStream(60);
+        let exportAudioCtx = null;
+        const tracks = [...videoStream.getVideoTracks()];
+
+        if (audioSelect.value !== "silent") {
+          try {
+            exportAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (exportAudioCtx.state === "suspended") {
+              await exportAudioCtx.resume();
+            }
+            const dest = exportAudioCtx.createMediaStreamDestination();
+            await scheduleAudioMix(
+              exportAudioCtx,
+              dest,
+              exportAudioCtx.currentTime + 0.08,
+              audioSelect.value
+            );
+            tracks.push(...dest.stream.getAudioTracks());
+          } catch (err) {
+            console.warn("Export audio mix failed:", err);
+          }
+        }
+
+        const combinedStream = new MediaStream(tracks);
+        const chunks = [];
+        const recorder = new MediaRecorder(
+          combinedStream,
+          mimeType
+            ? { mimeType, videoBitsPerSecond: 12_000_000, audioBitsPerSecond: 192_000 }
+            : { videoBitsPerSecond: 12_000_000 }
+        );
+
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+        };
+
+        const donePromise = new Promise((resolve) => {
+          recorder.onstop = resolve;
+        });
+
+        recorder.start(250);
+        const t0 = performance.now();
+
+        await new Promise((resolve) => {
+          const tickFrame = (now) => {
+            const elapsed = (now - t0) / 1000;
+            const clamped = Math.min(elapsed, DURATION);
+            renderFrame(clamped);
+            progressFill.style.width = `${(clamped / DURATION) * 100}%`;
+            if (elapsed >= DURATION + 0.18) {
+              resolve();
+              return;
+            }
+            requestAnimationFrame(tickFrame);
+          };
+          requestAnimationFrame(tickFrame);
+        });
+
+        recorder.stop();
+        await donePromise;
+
+        if (exportAudioCtx) {
+          await exportAudioCtx.close().catch(() => { });
+        }
+
+        const blob = new Blob(chunks, { type: mimeType || "video/webm" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `shraddhanand-daily-learning-reel-en-in-1080x1920.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10_000);
+
+        const sizeMb = (blob.size / (1024 * 1024)).toFixed(2);
+        statusText.textContent = `Exported! (${sizeMb} MB · ${ext.toUpperCase()} · Indian Male VO baked in) Ready for Instagram Reels.`;
+        isExporting = false;
+        exportBtn.disabled = false;
+        playBtn.disabled = false;
+      }
+
+      /* ---------------- Event Wiring ---------------- */
+      playBtn.addEventListener("click", startPreview);
+      exportBtn.addEventListener("click", exportVideo);
+      safeToggle.addEventListener("change", () => {
+        safeOverlay.classList.toggle("visible", safeToggle.checked);
+      });
+      scrubber.addEventListener("input", () => {
+        if (isPlaying) stopPlayback();
+        currentT = Number(scrubber.value);
+        renderFrame(currentT);
+        progressFill.style.width = `${(currentT / DURATION) * 100}%`;
+      });
+      [priceInput, ctaInput, commentInput, themeSelect].forEach((el) => {
+        el.addEventListener("input", () => renderFrame(currentT));
+        el.addEventListener("change", () => renderFrame(currentT));
+      });
+
+      renderFrame(0.8);
+    })();
+  </script>
+</body>
+
+</html>

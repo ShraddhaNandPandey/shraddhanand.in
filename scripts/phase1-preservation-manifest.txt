@@ -1,0 +1,30 @@
+# Phase 1 pre-init preservation manifest — 2026-11-21T00:55:18Z
+HEAD: 8a6ac9c685198322e3f64a1698b4f4e295446857
+
+== top-level inventory ==
+.env
+.git
+.gitignore
+download
+scripts
+skills
+upload
+
+== protected file inventory (sha16 + size + path) ==
+be8e1a92feff8f6c  50  .env
+a43d030ea79902a1  22  .gitignore
+45e7c81f197e5d94  26679  download/ARCHITECTURE-DECISIONS.md
+5dde095f719d3aef  19058  download/ENVIRONMENT-REPORT.md
+0e18a0b1d330102d  21831  download/IMPLEMENTATION-PLAN.md
+34d681bfde89674e  12210  download/PROJECT-PLACEHOLDERS.md
+0a345f2f749266ca  34  download/README.md
+15e1b340b5484cd0  52936  download/SHRADDHANAND-Master-Prompt-v2.md
+775d633f53fe59b3  53512  download/shraddhanand-ai-assistant-mockup.png
+4657b8df1a324b3e  47339  download/shraddhanand-brand-monogram.png
+76c7c6b9d89a12a4  76629  download/shraddhanand-homepage-hero-mockup.png
+b4e5e0d390054ff8  11069  scripts/init-fullstack-inspect.sh
+8a71161aa8a7aee2  913  scripts/phase1-preservation-manifest.txt
+1ca405f8f340947e  19484  scripts/prompt_part_1.md
+f0e7f59edeb021a4  18256  scripts/prompt_part_2.md
+ed29ea9b65d4e2f6  15196  scripts/prompt_part_3.md
+3093031b3cdba1d5  35414  upload/Pasted Content_1795193300560.txt
