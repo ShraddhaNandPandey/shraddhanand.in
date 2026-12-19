@@ -83,7 +83,7 @@ function WebhooksVsPollingBlueprint() {
           backgroundSize: "24px 24px",
         }}
       >
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           {/* LEFT PANEL: POLLING */}
           <div className="min-w-0 border border-warning/40 bg-card/95 p-3 backdrop-blur-xs sm:p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2 font-mono text-[10px] uppercase tracking-[0.12em]">
@@ -94,184 +94,184 @@ function WebhooksVsPollingBlueprint() {
             </div>
 
             <div className="overflow-x-auto pb-1">
-            <svg
-              viewBox="0 0 380 185"
-              className="h-auto w-full min-w-[300px] overflow-visible"
-              role="img"
-              aria-label="Coded vector architecture diagram of Polling repeated request loop"
-            >
-              {/* Client Node */}
-              <g
-                onClick={() => setSelectedId("cron")}
-                className="cursor-pointer"
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") setSelectedId("cron");
-                }}
+              <svg
+                viewBox="0 0 380 185"
+                className="h-auto w-full min-w-[300px] overflow-visible"
+                role="img"
+                aria-label="Coded vector architecture diagram of Polling repeated request loop"
               >
+                {/* Client Node */}
+                <g
+                  onClick={() => setSelectedId("cron")}
+                  className="cursor-pointer"
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") setSelectedId("cron");
+                  }}
+                >
+                  <rect
+                    x="8"
+                    y="32"
+                    width="118"
+                    height="84"
+                    className={cn(
+                      "transition-colors",
+                      selectedId === "cron"
+                        ? "fill-warning-tint stroke-warning"
+                        : "fill-background stroke-border-strong hover:stroke-warning"
+                    )}
+                    strokeWidth={selectedId === "cron" ? 2 : 1.4}
+                  />
+                  <text
+                    x="67"
+                    y="56"
+                    textAnchor="middle"
+                    className="fill-warning font-mono text-[8.5px] font-semibold uppercase"
+                  >
+                    CLIENT APP
+                  </text>
+                  <text
+                    x="67"
+                    y="76"
+                    textAnchor="middle"
+                    className="fill-foreground font-mono text-[11px] font-semibold"
+                  >
+                    CRON LOOP
+                  </text>
+                  <text
+                    x="67"
+                    y="96"
+                    textAnchor="middle"
+                    className="fill-ink-faint font-mono text-[9px]"
+                  >
+                    Every 5s ↻
+                  </text>
+                </g>
+
+                {/* Repeated Top Arrows */}
+                <line
+                  x1="126"
+                  y1="56"
+                  x2="246"
+                  y2="56"
+                  className="stroke-warning/70"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 5"
+                />
+                <polygon points="246,51 255,56 246,61" className="fill-warning" />
+                <text
+                  x="190"
+                  y="46"
+                  textAnchor="middle"
+                  className="fill-warning font-mono text-[8.5px]"
+                >
+                  GET /status?
+                </text>
+
+                {/* Animated continuous polling pulses */}
+                <motion.circle
+                  r="4"
+                  cy="56"
+                  className="fill-warning"
+                  animate={{ cx: [130, 248], opacity: [0, 1, 1, 0] }}
+                  transition={{ duration: 1.4, repeat: Infinity, ease: "linear" }}
+                />
+                <motion.circle
+                  r="3.5"
+                  cy="92"
+                  className="fill-ink-muted"
+                  animate={{ cx: [250, 130], opacity: [0, 1, 1, 0] }}
+                  transition={{ duration: 1.4, delay: 0.7, repeat: Infinity, ease: "linear" }}
+                />
+
+                {/* Return Empty Arrow */}
+                <line
+                  x1="255"
+                  y1="92"
+                  x2="135"
+                  y2="92"
+                  className="stroke-border-strong"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 4"
+                />
+                <polygon points="135,87 126,92 135,97" className="fill-ink-faint" />
+                <text
+                  x="190"
+                  y="109"
+                  textAnchor="middle"
+                  className="fill-ink-faint font-mono text-[8.5px]"
+                >
+                  204 Empty (×99)
+                </text>
+
+                {/* Server Node */}
+                <g
+                  onClick={() => setSelectedId("pollServer")}
+                  className="cursor-pointer"
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") setSelectedId("pollServer");
+                  }}
+                >
+                  <rect
+                    x="256"
+                    y="32"
+                    width="116"
+                    height="84"
+                    className={cn(
+                      "transition-colors",
+                      selectedId === "pollServer"
+                        ? "fill-warning-tint stroke-warning"
+                        : "fill-background stroke-border-strong hover:stroke-warning"
+                    )}
+                    strokeWidth={selectedId === "pollServer" ? 2 : 1.4}
+                  />
+                  <text
+                    x="314"
+                    y="56"
+                    textAnchor="middle"
+                    className="fill-ink-faint font-mono text-[8.5px] uppercase"
+                  >
+                    PROVIDER
+                  </text>
+                  <text
+                    x="314"
+                    y="76"
+                    textAnchor="middle"
+                    className="fill-foreground font-mono text-[11px] font-semibold"
+                  >
+                    API SERVER
+                  </text>
+                  <text
+                    x="314"
+                    y="96"
+                    textAnchor="middle"
+                    className="fill-ink-faint font-mono text-[9px]"
+                  >
+                    Mostly Idle
+                  </text>
+                </g>
+
+                {/* Bottom Metric Bar inside SVG */}
                 <rect
                   x="8"
-                  y="32"
-                  width="118"
-                  height="84"
-                  className={cn(
-                    "transition-colors",
-                    selectedId === "cron"
-                      ? "fill-warning-tint stroke-warning"
-                      : "fill-background stroke-border-strong hover:stroke-warning"
-                  )}
-                  strokeWidth={selectedId === "cron" ? 2 : 1.4}
+                  y="138"
+                  width="364"
+                  height="36"
+                  className="fill-bg-subtle stroke-border"
+                  strokeWidth="1"
                 />
                 <text
-                  x="67"
-                  y="56"
+                  x="190"
+                  y="160"
                   textAnchor="middle"
-                  className="fill-warning font-mono text-[8.5px] font-semibold uppercase"
+                  className="fill-warning font-mono text-[9.5px] font-semibold"
                 >
-                  CLIENT APP
+                  BURNS CPU &amp; RATE LIMITS · DELAYED BY TIMER
                 </text>
-                <text
-                  x="67"
-                  y="76"
-                  textAnchor="middle"
-                  className="fill-foreground font-mono text-[11px] font-semibold"
-                >
-                  CRON LOOP
-                </text>
-                <text
-                  x="67"
-                  y="96"
-                  textAnchor="middle"
-                  className="fill-ink-faint font-mono text-[9px]"
-                >
-                  Every 5s ↻
-                </text>
-              </g>
-
-              {/* Repeated Top Arrows */}
-              <line
-                x1="126"
-                y1="56"
-                x2="246"
-                y2="56"
-                className="stroke-warning/70"
-                strokeWidth="1.5"
-                strokeDasharray="5 5"
-              />
-              <polygon points="246,51 255,56 246,61" className="fill-warning" />
-              <text
-                x="190"
-                y="46"
-                textAnchor="middle"
-                className="fill-warning font-mono text-[8.5px]"
-              >
-                GET /status?
-              </text>
-
-              {/* Animated continuous polling pulses */}
-              <motion.circle
-                r="4"
-                cy="56"
-                className="fill-warning"
-                animate={{ cx: [130, 248], opacity: [0, 1, 1, 0] }}
-                transition={{ duration: 1.4, repeat: Infinity, ease: "linear" }}
-              />
-              <motion.circle
-                r="3.5"
-                cy="92"
-                className="fill-ink-muted"
-                animate={{ cx: [250, 130], opacity: [0, 1, 1, 0] }}
-                transition={{ duration: 1.4, delay: 0.7, repeat: Infinity, ease: "linear" }}
-              />
-
-              {/* Return Empty Arrow */}
-              <line
-                x1="255"
-                y1="92"
-                x2="135"
-                y2="92"
-                className="stroke-border-strong"
-                strokeWidth="1.5"
-                strokeDasharray="4 4"
-              />
-              <polygon points="135,87 126,92 135,97" className="fill-ink-faint" />
-              <text
-                x="190"
-                y="109"
-                textAnchor="middle"
-                className="fill-ink-faint font-mono text-[8.5px]"
-              >
-                204 Empty (×99)
-              </text>
-
-              {/* Server Node */}
-              <g
-                onClick={() => setSelectedId("pollServer")}
-                className="cursor-pointer"
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") setSelectedId("pollServer");
-                }}
-              >
-                <rect
-                  x="256"
-                  y="32"
-                  width="116"
-                  height="84"
-                  className={cn(
-                    "transition-colors",
-                    selectedId === "pollServer"
-                      ? "fill-warning-tint stroke-warning"
-                      : "fill-background stroke-border-strong hover:stroke-warning"
-                  )}
-                  strokeWidth={selectedId === "pollServer" ? 2 : 1.4}
-                />
-                <text
-                  x="314"
-                  y="56"
-                  textAnchor="middle"
-                  className="fill-ink-faint font-mono text-[8.5px] uppercase"
-                >
-                  PROVIDER
-                </text>
-                <text
-                  x="314"
-                  y="76"
-                  textAnchor="middle"
-                  className="fill-foreground font-mono text-[11px] font-semibold"
-                >
-                  API SERVER
-                </text>
-                <text
-                  x="314"
-                  y="96"
-                  textAnchor="middle"
-                  className="fill-ink-faint font-mono text-[9px]"
-                >
-                  Mostly Idle
-                </text>
-              </g>
-
-              {/* Bottom Metric Bar inside SVG */}
-              <rect
-                x="8"
-                y="138"
-                width="364"
-                height="36"
-                className="fill-bg-subtle stroke-border"
-                strokeWidth="1"
-              />
-              <text
-                x="190"
-                y="160"
-                textAnchor="middle"
-                className="fill-warning font-mono text-[9.5px] font-semibold"
-              >
-                BURNS CPU &amp; RATE LIMITS · DELAYED BY TIMER
-              </text>
-            </svg>
+              </svg>
             </div>
           </div>
 
@@ -285,194 +285,194 @@ function WebhooksVsPollingBlueprint() {
             </div>
 
             <div className="overflow-x-auto pb-1">
-            <svg
-              viewBox="0 0 380 185"
-              className="h-auto w-full min-w-[300px] overflow-visible"
-              role="img"
-              aria-label="Coded vector architecture diagram of event-driven Webhook instant push"
-            >
-              {/* Step 1: Event Source */}
-              <g
-                onClick={() => setSelectedId("eventSource")}
-                className="cursor-pointer"
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") setSelectedId("eventSource");
-                }}
+              <svg
+                viewBox="0 0 380 185"
+                className="h-auto w-full min-w-[300px] overflow-visible"
+                role="img"
+                aria-label="Coded vector architecture diagram of event-driven Webhook instant push"
               >
+                {/* Step 1: Event Source */}
+                <g
+                  onClick={() => setSelectedId("eventSource")}
+                  className="cursor-pointer"
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") setSelectedId("eventSource");
+                  }}
+                >
+                  <rect
+                    x="6"
+                    y="32"
+                    width="102"
+                    height="84"
+                    className={cn(
+                      "transition-colors",
+                      selectedId === "eventSource"
+                        ? "fill-success-tint stroke-success"
+                        : "fill-background stroke-border-strong hover:stroke-success"
+                    )}
+                    strokeWidth={selectedId === "eventSource" ? 2 : 1.4}
+                  />
+                  <text
+                    x="57"
+                    y="56"
+                    textAnchor="middle"
+                    className="fill-success font-mono text-[8px] font-semibold"
+                  >
+                    01 · EVENT
+                  </text>
+                  <text
+                    x="57"
+                    y="75"
+                    textAnchor="middle"
+                    className="fill-foreground font-mono text-[10.5px] font-semibold"
+                  >
+                    RAZORPAY
+                  </text>
+                  <text
+                    x="57"
+                    y="95"
+                    textAnchor="middle"
+                    className="fill-ink-faint font-mono text-[8.5px]"
+                  >
+                    UPI Paid ⚡
+                  </text>
+                </g>
+
+                {/* Arrow 1 -> 2 */}
+                <line x1="108" y1="74" x2="132" y2="74" className="stroke-success" strokeWidth="1.8" />
+                <polygon points="132,69 140,74 132,79" className="fill-success" />
+
+                {/* Step 2: HMAC Webhook Endpoint */}
+                <g
+                  onClick={() => setSelectedId("hmacGate")}
+                  className="cursor-pointer"
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") setSelectedId("hmacGate");
+                  }}
+                >
+                  <rect
+                    x="140"
+                    y="32"
+                    width="104"
+                    height="84"
+                    className={cn(
+                      "transition-colors",
+                      selectedId === "hmacGate"
+                        ? "fill-success-tint stroke-success"
+                        : "fill-background stroke-border-strong hover:stroke-success"
+                    )}
+                    strokeWidth={selectedId === "hmacGate" ? 2 : 1.4}
+                  />
+                  <text
+                    x="192"
+                    y="56"
+                    textAnchor="middle"
+                    className="fill-success font-mono text-[8px] font-semibold"
+                  >
+                    02 · VERIFY
+                  </text>
+                  <text
+                    x="192"
+                    y="75"
+                    textAnchor="middle"
+                    className="fill-foreground font-mono text-[10px] font-semibold"
+                  >
+                    HMAC GUARD
+                  </text>
+                  <text
+                    x="192"
+                    y="95"
+                    textAnchor="middle"
+                    className="fill-ink-faint font-mono text-[8.5px]"
+                  >
+                    POST /webhook
+                  </text>
+                </g>
+
+                {/* Arrow 2 -> 3 */}
+                <line x1="244" y1="74" x2="266" y2="74" className="stroke-success" strokeWidth="1.8" />
+                <polygon points="266,69 274,74 266,79" className="fill-success" />
+
+                {/* Step 3: DB Commit */}
+                <g
+                  onClick={() => setSelectedId("dbCommit")}
+                  className="cursor-pointer"
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") setSelectedId("dbCommit");
+                  }}
+                >
+                  <rect
+                    x="274"
+                    y="32"
+                    width="100"
+                    height="84"
+                    className={cn(
+                      "transition-colors",
+                      selectedId === "dbCommit"
+                        ? "fill-success-tint stroke-success"
+                        : "fill-background stroke-border-strong hover:stroke-success"
+                    )}
+                    strokeWidth={selectedId === "dbCommit" ? 2 : 1.4}
+                  />
+                  <text
+                    x="324"
+                    y="56"
+                    textAnchor="middle"
+                    className="fill-success font-mono text-[8px] font-semibold"
+                  >
+                    03 · ACTION
+                  </text>
+                  <text
+                    x="324"
+                    y="75"
+                    textAnchor="middle"
+                    className="fill-foreground font-mono text-[10.5px] font-semibold"
+                  >
+                    UNLOCK PRO
+                  </text>
+                  <text
+                    x="324"
+                    y="95"
+                    textAnchor="middle"
+                    className="fill-ink-faint font-mono text-[8.5px]"
+                  >
+                    200 OK · 42ms
+                  </text>
+                </g>
+
+                {/* Smooth single glowing packet gliding across the webhook pipeline */}
+                <motion.circle
+                  r="4.5"
+                  cy="74"
+                  className="fill-success"
+                  animate={{ cx: [108, 192, 274], opacity: [0, 1, 1, 0] }}
+                  transition={{ duration: 2.1, repeat: Infinity, repeatDelay: 0.7, ease: "easeInOut" }}
+                />
+
+                {/* Bottom Metric Bar inside SVG */}
                 <rect
                   x="6"
-                  y="32"
-                  width="102"
-                  height="84"
-                  className={cn(
-                    "transition-colors",
-                    selectedId === "eventSource"
-                      ? "fill-success-tint stroke-success"
-                      : "fill-background stroke-border-strong hover:stroke-success"
-                  )}
-                  strokeWidth={selectedId === "eventSource" ? 2 : 1.4}
+                  y="138"
+                  width="368"
+                  height="36"
+                  className="fill-success-tint/60 stroke-success/40"
+                  strokeWidth="1"
                 />
                 <text
-                  x="57"
-                  y="56"
+                  x="190"
+                  y="160"
                   textAnchor="middle"
-                  className="fill-success font-mono text-[8px] font-semibold"
+                  className="fill-success font-mono text-[9.5px] font-semibold"
                 >
-                  01 · EVENT
+                  0 WASTED CALLS · INSTANT PUSH · PRODUCTION STANDARD
                 </text>
-                <text
-                  x="57"
-                  y="75"
-                  textAnchor="middle"
-                  className="fill-foreground font-mono text-[10.5px] font-semibold"
-                >
-                  RAZORPAY
-                </text>
-                <text
-                  x="57"
-                  y="95"
-                  textAnchor="middle"
-                  className="fill-ink-faint font-mono text-[8.5px]"
-                >
-                  UPI Paid ⚡
-                </text>
-              </g>
-
-              {/* Arrow 1 -> 2 */}
-              <line x1="108" y1="74" x2="132" y2="74" className="stroke-success" strokeWidth="1.8" />
-              <polygon points="132,69 140,74 132,79" className="fill-success" />
-
-              {/* Step 2: HMAC Webhook Endpoint */}
-              <g
-                onClick={() => setSelectedId("hmacGate")}
-                className="cursor-pointer"
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") setSelectedId("hmacGate");
-                }}
-              >
-                <rect
-                  x="140"
-                  y="32"
-                  width="104"
-                  height="84"
-                  className={cn(
-                    "transition-colors",
-                    selectedId === "hmacGate"
-                      ? "fill-success-tint stroke-success"
-                      : "fill-background stroke-border-strong hover:stroke-success"
-                  )}
-                  strokeWidth={selectedId === "hmacGate" ? 2 : 1.4}
-                />
-                <text
-                  x="192"
-                  y="56"
-                  textAnchor="middle"
-                  className="fill-success font-mono text-[8px] font-semibold"
-                >
-                  02 · VERIFY
-                </text>
-                <text
-                  x="192"
-                  y="75"
-                  textAnchor="middle"
-                  className="fill-foreground font-mono text-[10px] font-semibold"
-                >
-                  HMAC GUARD
-                </text>
-                <text
-                  x="192"
-                  y="95"
-                  textAnchor="middle"
-                  className="fill-ink-faint font-mono text-[8.5px]"
-                >
-                  POST /webhook
-                </text>
-              </g>
-
-              {/* Arrow 2 -> 3 */}
-              <line x1="244" y1="74" x2="266" y2="74" className="stroke-success" strokeWidth="1.8" />
-              <polygon points="266,69 274,74 266,79" className="fill-success" />
-
-              {/* Step 3: DB Commit */}
-              <g
-                onClick={() => setSelectedId("dbCommit")}
-                className="cursor-pointer"
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") setSelectedId("dbCommit");
-                }}
-              >
-                <rect
-                  x="274"
-                  y="32"
-                  width="100"
-                  height="84"
-                  className={cn(
-                    "transition-colors",
-                    selectedId === "dbCommit"
-                      ? "fill-success-tint stroke-success"
-                      : "fill-background stroke-border-strong hover:stroke-success"
-                  )}
-                  strokeWidth={selectedId === "dbCommit" ? 2 : 1.4}
-                />
-                <text
-                  x="324"
-                  y="56"
-                  textAnchor="middle"
-                  className="fill-success font-mono text-[8px] font-semibold"
-                >
-                  03 · ACTION
-                </text>
-                <text
-                  x="324"
-                  y="75"
-                  textAnchor="middle"
-                  className="fill-foreground font-mono text-[10.5px] font-semibold"
-                >
-                  UNLOCK PRO
-                </text>
-                <text
-                  x="324"
-                  y="95"
-                  textAnchor="middle"
-                  className="fill-ink-faint font-mono text-[8.5px]"
-                >
-                  200 OK · 42ms
-                </text>
-              </g>
-
-              {/* Smooth single glowing packet gliding across the webhook pipeline */}
-              <motion.circle
-                r="4.5"
-                cy="74"
-                className="fill-success"
-                animate={{ cx: [108, 192, 274], opacity: [0, 1, 1, 0] }}
-                transition={{ duration: 2.1, repeat: Infinity, repeatDelay: 0.7, ease: "easeInOut" }}
-              />
-
-              {/* Bottom Metric Bar inside SVG */}
-              <rect
-                x="6"
-                y="138"
-                width="368"
-                height="36"
-                className="fill-success-tint/60 stroke-success/40"
-                strokeWidth="1"
-              />
-              <text
-                x="190"
-                y="160"
-                textAnchor="middle"
-                className="fill-success font-mono text-[9.5px] font-semibold"
-              >
-                0 WASTED CALLS · INSTANT PUSH · PRODUCTION STANDARD
-              </text>
-            </svg>
+              </svg>
             </div>
           </div>
         </div>
@@ -1283,14 +1283,14 @@ function GenericConceptBlueprint({
           backgroundSize: "24px 24px",
         }}
       >
-        <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
           {stages.map((stage, idx) => (
             <button
               key={stage}
               type="button"
               onClick={() => setActiveIdx(idx)}
               className={cn(
-                "flex flex-col border p-3.5 text-left transition-colors",
+                "flex min-w-0 flex-col border p-3.5 text-left transition-colors",
                 activeIdx === idx
                   ? "border-foreground bg-card"
                   : "border-border bg-card/80 hover:border-border-strong"
@@ -1299,7 +1299,7 @@ function GenericConceptBlueprint({
               <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-ink-faint">
                 STAGE {String(idx + 1).padStart(2, "0")}
               </span>
-              <span className="mt-1.5 text-xs font-semibold leading-snug text-foreground">
+              <span className="mt-1.5 break-words text-xs font-semibold leading-snug text-foreground">
                 {stage}
               </span>
             </button>

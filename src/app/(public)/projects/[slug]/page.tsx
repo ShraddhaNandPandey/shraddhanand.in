@@ -229,11 +229,11 @@ export default async function ProjectCaseStudyPage({
               <h2 id="cs-gallery" className="text-h3 font-semibold uppercase tracking-[0.04em] text-foreground">
                 Screenshots
               </h2>
-              <div className="mt-4 grid gap-6 md:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
                 {project.gallery.map((item) => (
                   <figure
                     key={item.src}
-                    className="overflow-hidden rounded-none border border-border bg-card"
+                    className="min-w-0 overflow-hidden rounded-none border border-border bg-card"
                   >
                     <div className="relative aspect-video w-full bg-bg-subtle">
                       <Image
@@ -306,17 +306,17 @@ export default async function ProjectCaseStudyPage({
               <h2 id="cs-related" className="text-h3 font-semibold uppercase tracking-[0.04em] text-foreground">
                 Related projects
               </h2>
-              <div className="mt-4 grid gap-6 md:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
                 {relatedProjects.filter((item) => item.slug !== project.slug).map((item) => (
                   <Link
                     key={item.slug}
                     href={`/projects/${item.slug}`}
-                    className="group flex flex-col gap-2 rounded-none border border-border bg-card p-6 outline-none transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-foreground/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                    className="group flex min-w-0 flex-col gap-2 rounded-none border border-border bg-card p-5 outline-none transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-foreground/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6"
                   >
                     <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
                       {item.category}
                     </p>
-                    <h3 className="font-heading text-h4 font-semibold uppercase tracking-[0.03em] text-foreground">
+                    <h3 className="break-words font-heading text-h4 font-semibold uppercase tracking-[0.03em] text-foreground">
                       {item.title}
                     </h3>
                     <p className="line-clamp-2 text-sm leading-relaxed text-ink-muted">{item.summary}</p>

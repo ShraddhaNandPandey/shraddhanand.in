@@ -82,9 +82,9 @@ export function Timeline({ roles }: { roles: Role[] }) {
     : 0;
 
   return (
-    <div className="flex flex-col border border-border bg-card">
+    <div className="flex w-full min-w-0 flex-col overflow-hidden border border-border bg-card">
       {/* Top Engineering Telemetry Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-subtle px-4 py-2.5 print:hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-border bg-bg-subtle px-3.5 py-2.5 sm:gap-3 sm:px-4 print:hidden">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-foreground">
             <Terminal className="size-3.5 text-ink-faint" aria-hidden="true" />
@@ -151,19 +151,19 @@ export function Timeline({ roles }: { roles: Role[] }) {
       {/* Mode 1: Split-Pane Engineering Workbench (Left Graph Track + Right Live Inspector) */}
       {viewMode === "workbench" ? (
         <div
-          className="grid outline-none lg:grid-cols-[340px_minmax(0,1fr)] lg:divide-x lg:divide-border print:hidden"
+          className="grid grid-cols-1 outline-none lg:grid-cols-[340px_minmax(0,1fr)] lg:divide-x lg:divide-border print:hidden"
           tabIndex={0}
           onKeyDown={handleKeyDown}
           aria-label="Interactive career commit graph"
         >
           {/* Left Pane: Vertical Chronological Commit Graph */}
-          <div className="flex flex-col border-b border-border bg-bg-subtle/35 lg:border-b-0">
-            <div className="flex items-center justify-between border-b border-border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+          <div className="flex min-w-0 flex-col border-b border-border bg-bg-subtle/35 lg:border-b-0">
+            <div className="flex items-center justify-between gap-2 border-b border-border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint sm:px-4">
               <span>Sequence</span>
               <span>Period</span>
             </div>
 
-            <div className="flex flex-col divide-y divide-border/70">
+            <div className="flex min-w-0 flex-col divide-y divide-border/70">
               {roles.map((role, index) => {
                 const isActive = index === safeIndex;
                 const isFirst = index === 0;
@@ -187,7 +187,7 @@ export function Timeline({ roles }: { roles: Role[] }) {
                     onClick={() => selectRole(index)}
                     aria-current={isActive ? "step" : undefined}
                     className={cn(
-                      "group relative flex items-stretch gap-3 px-4 py-4 text-left outline-none transition-colors duration-150 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                      "group relative flex w-full min-w-0 items-stretch gap-2.5 overflow-hidden px-3.5 py-3.5 text-left outline-none transition-colors duration-150 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:gap-3 sm:px-4 sm:py-4",
                       isActive
                         ? "bg-card"
                         : "bg-transparent hover:bg-card/60",
@@ -260,8 +260,8 @@ export function Timeline({ roles }: { roles: Role[] }) {
 
                     {/* Role Identity Row */}
                     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
+                      <div className="flex min-w-0 items-center justify-between gap-2">
+                        <div className="flex shrink-0 items-center gap-2">
                           <span
                             className={cn(
                               "font-mono text-[10px] font-semibold tracking-[0.14em] tabular-nums",
@@ -276,12 +276,12 @@ export function Timeline({ roles }: { roles: Role[] }) {
                             </span>
                           ) : null}
                         </div>
-                        <span className="truncate font-mono text-[10px] uppercase tracking-[0.06em] text-ink-faint tabular-nums">
+                        <span className="min-w-0 truncate font-mono text-[10px] uppercase tracking-[0.06em] text-ink-faint tabular-nums">
                           {role.period}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex min-w-0 items-center gap-2.5">
                         <CompanyLogo organization={role.organization} size="sm" />
                         <div className="min-w-0 flex-1">
                           <p
@@ -335,24 +335,24 @@ export function Timeline({ roles }: { roles: Role[] }) {
                     ? { duration: 0.05 }
                     : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }
                 }
-                className="flex flex-1 flex-col"
+                className="flex min-w-0 flex-1 flex-col"
               >
                 {/* Inspector Header */}
-                <div className="flex flex-col gap-3 border-b border-border p-4 sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:p-6">
+                <div className="flex flex-col gap-3 border-b border-border p-3.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:p-6">
                   <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
                     <CompanyLogo
                       organization={activeRole.organization}
                       size="md"
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-foreground tabular-nums">
                           {formatStep(safeIndex)} / {formatStep(roles.length - 1)}
                         </span>
                         <span className="text-border-strong" aria-hidden="true">
                           |
                         </span>
-                        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted tabular-nums">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted tabular-nums sm:tracking-[0.08em]">
                           {activeRole.period}
                         </span>
                         {activeRole.current ? (
@@ -360,15 +360,15 @@ export function Timeline({ roles }: { roles: Role[] }) {
                         ) : null}
                       </div>
 
-                      <h2 className="mt-1.5 break-words font-heading text-h3 font-semibold tracking-[-0.02em] text-foreground">
+                      <h2 className="mt-1.5 break-words font-heading text-lg font-semibold leading-snug tracking-[-0.02em] text-foreground sm:text-h3">
                         {activeRole.title}
                       </h2>
 
-                      <p className="mt-1 text-sm text-ink-muted">
+                      <p className="mt-1 break-words text-sm text-ink-muted">
                         <span className="font-medium text-foreground">
                           {activeRole.organization}
                         </span>
-                        <span className="mx-2 text-border-strong" aria-hidden="true">
+                        <span className="mx-1.5 text-border-strong sm:mx-2" aria-hidden="true">
                           /
                         </span>
                         <span>{activeRole.location}</span>
@@ -400,15 +400,15 @@ export function Timeline({ roles }: { roles: Role[] }) {
                 </div>
 
                 {/* Deliverables Execution Diff / Line Gutter */}
-                <div className="flex flex-1 flex-col">
-                  <div className="flex items-center justify-between border-b border-border bg-bg-subtle/40 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint sm:px-6">
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <div className="flex items-center justify-between gap-2 border-b border-border bg-bg-subtle/40 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint sm:px-6">
                     <span>Deliverables</span>
-                    <span className="tabular-nums">
+                    <span className="shrink-0 tabular-nums">
                       {String(activeRole.responsibilities.length).padStart(2, "0")} items
                     </span>
                   </div>
 
-                  <ol className="flex flex-1 flex-col divide-y divide-border/80">
+                  <ol className="flex min-w-0 flex-1 flex-col divide-y divide-border/80">
                     {activeRole.responsibilities.map((item, idx) => (
                       <motion.li
                         key={item}
@@ -425,15 +425,15 @@ export function Timeline({ roles }: { roles: Role[] }) {
                               ease: [0.22, 1, 0.36, 1],
                             }
                         }
-                        className="group flex items-stretch text-sm leading-relaxed transition-colors hover:bg-bg-subtle/40"
+                        className="group flex min-w-0 items-stretch text-sm leading-relaxed transition-colors hover:bg-bg-subtle/40"
                       >
                         <span
                           aria-hidden="true"
-                          className="flex w-9 shrink-0 select-none items-start justify-end border-r border-border/80 bg-bg-subtle/25 px-2.5 py-3.5 font-mono text-[11px] text-ink-faint tabular-nums sm:w-12 sm:px-3 sm:py-4"
+                          className="flex w-9 shrink-0 select-none items-start justify-end border-r border-border/80 bg-bg-subtle/25 px-2 py-3 font-mono text-[11px] text-ink-faint tabular-nums sm:w-12 sm:px-3 sm:py-4"
                         >
                           {formatStep(idx)}
                         </span>
-                        <span className="min-w-0 flex-1 px-3.5 py-3.5 text-foreground/90 sm:px-5 sm:py-4">
+                        <span className="min-w-0 flex-1 break-words px-3 py-3 text-foreground/90 sm:px-5 sm:py-4">
                           {item}
                         </span>
                       </motion.li>
@@ -442,7 +442,7 @@ export function Timeline({ roles }: { roles: Role[] }) {
                 </div>
 
                 {/* Stack Provenance Bar */}
-                <div className="border-t border-border bg-bg-subtle/25 px-4 py-4 sm:px-6">
+                <div className="border-t border-border bg-bg-subtle/25 px-3.5 py-3.5 sm:px-6 sm:py-4">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="mr-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-faint">
                       Stack
@@ -495,12 +495,12 @@ export function Timeline({ roles }: { roles: Role[] }) {
                   : undefined
               }
               className={cn(
-                "grid gap-6 p-4 transition-opacity duration-200 sm:p-6 md:grid-cols-[220px_minmax(0,1fr)] md:gap-8",
+                "grid grid-cols-1 gap-5 p-3.5 transition-opacity duration-200 sm:gap-6 sm:p-6 md:grid-cols-[220px_minmax(0,1fr)] md:gap-8",
                 selectedTag && !matchesTag ? "opacity-35" : "opacity-100"
               )}
             >
               {/* Left chronological commit axis */}
-              <div className="relative flex gap-4">
+              <div className="relative flex min-w-0 gap-3.5 sm:gap-4">
                 <div
                   className="relative flex flex-col items-center pt-1"
                   aria-hidden="true"
@@ -656,9 +656,9 @@ export function EducationCards({ education }: { education: Education[] }) {
   if (education.length === 0) return null;
 
   return (
-    <div className="border border-border bg-card">
+    <div className="w-full min-w-0 overflow-hidden border border-border bg-card">
       {/* Top Telemetry Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1 border-b border-border bg-bg-subtle px-4 py-2.5 sm:gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1 border-b border-border bg-bg-subtle px-3.5 py-2.5 sm:gap-3 sm:px-4">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:gap-3">
           <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-foreground">
             <Terminal className="size-3.5 shrink-0 text-ink-faint" aria-hidden="true" />
@@ -679,7 +679,7 @@ export function EducationCards({ education }: { education: Education[] }) {
       </div>
 
       {/* Calibrated Credential Columns */}
-      <ol className="grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3 [&>li:last-child:nth-child(odd)]:md:col-span-2 lg:[&>li:last-child:nth-child(odd)]:col-span-1">
+      <ol className="grid grid-cols-1 gap-px bg-border md:grid-cols-2 lg:grid-cols-3 [&>li:last-child:nth-child(odd)]:md:col-span-2 lg:[&>li:last-child:nth-child(odd)]:col-span-1">
         {education.map((item, index) => {
           const fill = parseScoreFill(item.score, item.scoreLabel);
           const isLatest = index === 0;
@@ -687,7 +687,7 @@ export function EducationCards({ education }: { education: Education[] }) {
           return (
             <li
               key={item.degree}
-              className="group flex flex-col justify-between bg-card p-5 transition-colors hover:bg-bg-subtle/35 sm:p-6"
+              className="group flex min-w-0 flex-col justify-between bg-card p-4 transition-colors hover:bg-bg-subtle/35 sm:p-6"
             >
               <div>
                 {/* Node + Period Telemetry Row */}

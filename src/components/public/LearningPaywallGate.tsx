@@ -345,16 +345,16 @@ export function LearningPaywallGate({
               <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
                 What&apos;s Inside This Pro Breakdown
               </p>
-              <ol className="mt-2.5 grid gap-1.5 sm:grid-cols-2">
+              <ol className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                 {outline.map((heading, idx) => (
                   <li
                     key={heading}
-                    className="flex items-start gap-2 text-xs text-foreground"
+                    className="flex min-w-0 items-start gap-2 text-xs text-foreground"
                   >
-                    <span className="font-mono text-[10px] font-semibold tabular-nums text-warning">
+                    <span className="shrink-0 font-mono text-[10px] font-semibold tabular-nums text-warning">
                       {String(idx + 1).padStart(2, "0")}.
                     </span>
-                    <span>{heading}</span>
+                    <span className="min-w-0 break-words">{heading}</span>
                   </li>
                 ))}
               </ol>
@@ -498,7 +498,7 @@ export function LearningPaywallGate({
         <div className="border border-border-strong bg-card">
           <div className="flex items-center justify-between border-b border-border bg-bg-subtle px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
             <span className="inline-flex items-center gap-1.5 text-foreground">
-              <Sparkles className="size-3 text-brand-600 dark:text-brand-300" aria-hidden="true" />
+              <Sparkles className="size-3 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
               PRO MEMBERSHIP
             </span>
             <span className="text-success">
@@ -605,7 +605,7 @@ export function LearningPaywallGate({
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="min-w-0">
           <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground">
-            <Sparkles className="size-3 text-brand-600 dark:text-brand-300" aria-hidden="true" />
+            <Sparkles className="size-3 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
             <span>Daily Learning // One Concept A Day</span>
           </p>
           <p className="mt-0.5 text-xs text-ink-muted">
@@ -630,12 +630,12 @@ export function LearningPaywallGate({
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter email for updates…"
               aria-label="Email address for daily learning updates"
-              className="h-9 w-full min-w-0 flex-1 border border-border bg-card px-3 font-mono text-xs text-foreground outline-none placeholder:text-ink-faint focus-visible:border-foreground sm:w-56"
+              className="h-10 w-full min-w-0 flex-1 border border-border bg-card px-3 font-mono text-base text-foreground outline-none placeholder:text-ink-faint focus-visible:border-foreground sm:h-9 sm:w-56 sm:text-xs"
             />
             <button
               type="submit"
               disabled={status === "loading"}
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 border border-foreground bg-foreground px-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-transparent hover:text-foreground disabled:opacity-60"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 border border-foreground bg-foreground px-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-transparent hover:text-foreground disabled:opacity-60 sm:h-9"
             >
               {status === "loading" ? (
                 <Loader2 className="size-3 animate-spin" aria-hidden="true" />

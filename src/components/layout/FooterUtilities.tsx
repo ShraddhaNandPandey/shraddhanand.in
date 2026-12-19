@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUp, Check, Copy, Mail } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * LiveClock — hydration-safe tabular IST / UTC telemetry readout.
@@ -52,19 +52,30 @@ export function LiveClock() {
  */
 export function CopyEmailBar({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        timerRef.current = null;
+      }, 1800);
     } catch {
       /* clipboard unavailable */
     }
   };
 
   return (
-    <div className="inline-flex w-full max-w-xs items-stretch border border-border bg-card">
+    <div className="inline-flex w-full items-stretch border border-border bg-card sm:max-w-xs">
       <a
         href={`mailto:${email}`}
         className="flex min-h-10 min-w-0 flex-1 items-center gap-2 px-3 font-mono text-xs tracking-[0.02em] text-ink-muted transition-colors hover:bg-bg-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"

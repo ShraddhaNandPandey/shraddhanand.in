@@ -306,7 +306,7 @@ function HeroSection({
             </div>
 
             {/* Concept Spotlight */}
-            <div className="flex flex-1 flex-col p-6">
+            <div className="flex flex-1 flex-col p-4 sm:p-6">
               {latestLearning ? (
                 <>
                   <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-faint">
@@ -352,7 +352,7 @@ function HeroSection({
             {/* Bottom Full-Width Explore CTA */}
             <Link
               href="/learning"
-              className="group flex items-center justify-between border-t border-border bg-foreground px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-background transition-colors hover:bg-card hover:text-foreground"
+              className="group flex items-center justify-between border-t border-border bg-foreground px-4 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-background transition-colors hover:bg-card hover:text-foreground sm:px-5"
             >
               <span>Explore Daily Learning</span>
               <ArrowRight

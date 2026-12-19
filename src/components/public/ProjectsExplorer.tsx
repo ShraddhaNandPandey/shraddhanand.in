@@ -84,7 +84,7 @@ export function ProjectsExplorer({
       {filtered.length > 0 ? (
         <div
           className={cn(
-            "grid gap-6 md:grid-cols-2",
+            "grid grid-cols-1 gap-6 md:grid-cols-2",
             filtered.length >= 3 && "lg:grid-cols-3"
           )}
         >

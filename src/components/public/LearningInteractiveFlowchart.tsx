@@ -98,9 +98,9 @@ function WebhooksVsPollingLab() {
       </div>
 
       {/* Animated Architecture Canvas */}
-      <div className="grid gap-4 p-4 sm:p-5">
+      <div className="grid grid-cols-1 gap-4 p-4 sm:p-5">
         {/* Track A: POLLING */}
-        <div className="border border-border bg-background p-4">
+        <div className="min-w-0 border border-border bg-background p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em]">
             <span className="font-semibold text-warning">
               01 // POLLING (REPEATED CHECKING)
@@ -238,7 +238,7 @@ function WebhooksVsPollingLab() {
         </div>
 
         {/* Track B: WEBHOOK */}
-        <div className="border border-success/40 bg-background p-4">
+        <div className="min-w-0 border border-success/40 bg-background p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em]">
             <span className="font-semibold text-success">
               02 // WEBHOOK (EVENT-DRIVEN INSTANT PUSH)
@@ -1268,7 +1268,7 @@ function GenericOutlineFlowLab({
           {String(steps.length).padStart(2, "0")}
         </span>
       </div>
-      <div className="grid gap-2 p-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-2 p-4 sm:grid-cols-2 xl:grid-cols-4">
         {steps.map((step, idx) => {
           const isActive = idx === activeStep;
           return (
@@ -1277,7 +1277,7 @@ function GenericOutlineFlowLab({
               type="button"
               onClick={() => setActiveStep(idx)}
               className={cn(
-                "flex flex-col items-start border p-3 text-left transition-colors",
+                "flex min-w-0 flex-col items-start border p-3 text-left transition-colors",
                 isActive
                   ? "border-foreground bg-foreground text-background"
                   : "border-border bg-background text-ink-muted hover:border-foreground/50 hover:text-foreground"
@@ -1291,7 +1291,7 @@ function GenericOutlineFlowLab({
               >
                 STAGE {String(idx + 1).padStart(2, "0")}
               </span>
-              <span className="mt-1 text-xs font-medium">{step}</span>
+              <span className="mt-1 break-words text-xs font-medium">{step}</span>
             </button>
           );
         })}

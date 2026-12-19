@@ -31,14 +31,14 @@ export async function Footer() {
       column.links.length > 0
         ? column.links
         : (
-            FOOTER_COLUMNS.find(
-              (item) => item.heading.toLowerCase() === column.heading.toLowerCase()
-            )?.links ?? []
-          ).map((link) => ({
-            label: link.label,
-            href: link.href,
-            isExternal: false,
-          }));
+          FOOTER_COLUMNS.find(
+            (item) => item.heading.toLowerCase() === column.heading.toLowerCase()
+          )?.links ?? []
+        ).map((link) => ({
+          label: link.label,
+          href: link.href,
+          isExternal: false,
+        }));
 
     const links = rawLinks.filter(
       (link) => link.href !== "/blog" && link.href !== "/ai-assistant"
@@ -66,7 +66,7 @@ export async function Footer() {
     <footer className="relative mt-auto border-t border-border bg-background print:hidden">
       {/* Top System Telemetry Strip */}
       <div className="border-b border-border bg-bg-subtle">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-6 py-2.5 max-[380px]:px-4">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
             <span className="relative flex size-1.5" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success/70 motion-reduce:hidden" />
@@ -88,11 +88,11 @@ export async function Footer() {
         </div>
       </div>
 
-      {/* Main Navigation Grid — clean open layout without column divider lines */}
-      <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 md:py-16">
-        <div className="grid gap-10 sm:grid-cols-3 lg:grid-cols-[1.6fr_repeat(3,1fr)] lg:gap-12">
+      {/* Main Navigation Grid — clean 2-col compact layout on phones, open 4-col on desktop */}
+      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-12 md:py-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-[1.6fr_repeat(3,1fr)] lg:gap-12">
           {/* Identity & Direct Channel */}
-          <div className="flex min-w-0 flex-col gap-5 sm:col-span-3 lg:col-span-1">
+          <div className="col-span-2 flex min-w-0 flex-col gap-4 sm:col-span-3 sm:gap-5 lg:col-span-1">
             <BrandMark size={26} />
             <p className="max-w-sm text-sm leading-relaxed text-ink-muted">
               {identity.bioTwoLine}
@@ -123,12 +123,20 @@ export async function Footer() {
           </div>
 
           {/* CMS Navigation Columns */}
-          {columns.map((column) => (
-            <nav key={column.heading} aria-label={column.heading} className="min-w-0">
+          {columns.map((column, colIdx) => {
+            const isLastOddMobile = colIdx === columns.length - 1 && columns.length % 2 === 1;
+            return (
+            <nav
+              key={column.heading}
+              aria-label={column.heading}
+              className={`min-w-0 ${isLastOddMobile ? "col-span-2 border-t border-border/70 pt-6 sm:col-span-1 sm:border-t-0 sm:pt-0" : ""}`}
+            >
               <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-foreground">
                 {column.heading}
               </h3>
-              <ul className="mt-4 flex flex-col gap-0.5">
+              <ul
+                className={`mt-3 gap-0.5 sm:mt-4 sm:flex sm:flex-col ${isLastOddMobile ? "grid grid-cols-2 gap-x-4" : "flex flex-col"}`}
+              >
                 {column.links.map((link) => (
                   <li key={`${column.heading}-${link.href}`}>
                     <Link
@@ -136,7 +144,7 @@ export async function Footer() {
                       {...(link.isExternal
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
-                      className="group -mx-1.5 flex min-h-11 items-center justify-between gap-2 px-1.5 text-sm text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-9"
+                      className="group -mx-1.5 flex min-h-10 items-center justify-between gap-2 px-1.5 text-sm text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-9"
                     >
                       <span>{link.label}</span>
                       <ArrowUpRight
@@ -148,43 +156,46 @@ export async function Footer() {
                 ))}
               </ul>
             </nav>
-          ))}
+            );
+          })}
         </div>
       </div>
 
       {/* Daily Learning Subscribe Strip */}
       <div className="border-t border-border bg-bg-subtle">
-        <div className="mx-auto max-w-[1200px] px-6 py-5 max-[380px]:px-4">
+        <div className="mx-auto max-w-[1200px] px-4 py-4 sm:px-6 sm:py-5">
           <LearningPaywallGate mode="banner" />
         </div>
       </div>
 
       {/* Bottom Legal & Controls Bar */}
       <div className="border-t border-border bg-bg-subtle/50">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-4 pt-4 pb-16 sm:px-6 sm:pr-44 sm:pb-4 2xl:pr-6">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-2.5 px-4 pt-3.5 pb-16 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:pr-44 sm:pb-4 2xl:pr-6">
           <p className="font-mono text-[11px] tracking-[0.06em] text-ink-faint">
             {identity.copyright}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint sm:inline-flex">
-              <kbd className="rounded-[2px] border border-border bg-card px-1.5 py-0.5 text-[10px] text-ink-muted">
-                ⌘K
-              </kbd>
-              <span>Search</span>
-            </span>
-            <Link
-              href="/privacy-policy"
-              className="inline-flex min-h-11 items-center font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-9"
-            >
-              Privacy
-            </Link>
-            <Link
-              href="/terms"
-              className="inline-flex min-h-11 items-center font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-9"
-            >
-              Terms
-            </Link>
+          <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
+            <div className="flex items-center gap-4">
+              <span className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint sm:inline-flex">
+                <kbd className="rounded-[2px] border border-border bg-card px-1.5 py-0.5 text-[10px] text-ink-muted">
+                  ⌘K
+                </kbd>
+                <span>Search</span>
+              </span>
+              <Link
+                href="/privacy-policy"
+                className="inline-flex min-h-10 items-center font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-9"
+              >
+                Privacy
+              </Link>
+              <Link
+                href="/terms"
+                className="inline-flex min-h-10 items-center font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60 sm:min-h-9"
+              >
+                Terms
+              </Link>
+            </div>
             <ThemeToggle />
           </div>
         </div>

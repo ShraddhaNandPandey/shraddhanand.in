@@ -140,7 +140,7 @@ export function LearningExplorer({
               </span>
             ) : null}
             {query.trim() ? (
-              <span className="border border-border bg-bg-subtle px-2 py-0.5 text-foreground">
+              <span className="max-w-full break-all border border-border bg-bg-subtle px-2 py-0.5 text-foreground">
                 &ldquo;{query.trim()}&rdquo;
               </span>
             ) : null}

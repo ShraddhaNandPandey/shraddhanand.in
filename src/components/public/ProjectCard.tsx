@@ -23,7 +23,7 @@ export function ProjectCard({
     overflowCount > 0 ? project.technologies.slice(5).join(", ") : undefined;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/50 hover:shadow-e2 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <article className="group relative flex min-w-0 flex-col overflow-hidden border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/50 hover:shadow-e2 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       {/* Top Telemetry Strip */}
       <div className="flex items-center justify-between gap-2 border-b border-border bg-bg-subtle/40 px-4 py-2.5 sm:px-5">
         <div className="flex min-w-0 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">

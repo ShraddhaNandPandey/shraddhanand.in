@@ -74,7 +74,7 @@ export function ResearchExplorer({
       {filtered.length > 0 ? (
         <div
           className={cn(
-            "grid gap-6 md:grid-cols-2",
+            "grid grid-cols-1 gap-6 md:grid-cols-2",
             filtered.length >= 3 && "lg:grid-cols-3"
           )}
         >
@@ -86,7 +86,7 @@ export function ResearchExplorer({
             return (
               <article
                 key={entry.slug}
-                className="group relative flex flex-col overflow-hidden border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/50 hover:shadow-e2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group relative flex min-w-0 flex-col overflow-hidden border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/50 hover:shadow-e2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <Link
                   href={`/research/${entry.slug}`}

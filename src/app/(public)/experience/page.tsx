@@ -76,11 +76,11 @@ export default async function ExperiencePage() {
               Training &amp; activities
             </h2>
           </div>
-          <div className="mt-8 grid gap-px border border-border bg-border md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-3">
             {ACTIVITIES.map((activity) => (
               <article
                 key={activity.name}
-                className="flex flex-col gap-2 bg-card p-6"
+                className="flex min-w-0 flex-col gap-2 bg-card p-4 sm:p-6"
               >
                 <h3 className="font-heading text-base font-semibold tracking-[-0.01em] text-foreground">
                   {activity.name}

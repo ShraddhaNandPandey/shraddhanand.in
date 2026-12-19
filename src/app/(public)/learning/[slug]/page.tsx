@@ -277,18 +277,18 @@ export default async function LearningDetailPage({
               {prev || next ? (
                 <nav
                   aria-label="Adjacent learning entries"
-                  className="grid gap-4 border-t border-border pt-6 sm:grid-cols-2"
+                  className="grid grid-cols-1 gap-4 border-t border-border pt-6 sm:grid-cols-2"
                 >
                   {prev ? (
                     <Link
                       href={`/learning/${prev.slug}`}
-                      className="group flex flex-col border border-border bg-card p-4 transition-colors hover:border-foreground/50"
+                      className="group flex min-w-0 flex-col border border-border bg-card p-4 transition-colors hover:border-foreground/50"
                     >
                       <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
                         <ArrowLeft className="size-3" aria-hidden="true" />
                         Day {String(prev.dayNumber).padStart(2, "0")}
                       </span>
-                      <span className="mt-1 font-heading text-sm font-semibold uppercase text-foreground group-hover:text-brand-600 dark:group-hover:text-brand-300">
+                      <span className="mt-1 break-words font-heading text-sm font-semibold uppercase text-foreground group-hover:text-brand-600 dark:group-hover:text-brand-300">
                         {prev.title}
                       </span>
                     </Link>
@@ -298,13 +298,13 @@ export default async function LearningDetailPage({
                   {next ? (
                     <Link
                       href={`/learning/${next.slug}`}
-                      className="group flex flex-col items-end border border-border bg-card p-4 text-right transition-colors hover:border-foreground/50"
+                      className="group flex min-w-0 flex-col items-end border border-border bg-card p-4 text-right transition-colors hover:border-foreground/50"
                     >
                       <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
                         Day {String(next.dayNumber).padStart(2, "0")}
                         <ArrowRight className="size-3" aria-hidden="true" />
                       </span>
-                      <span className="mt-1 font-heading text-sm font-semibold uppercase text-foreground group-hover:text-brand-600 dark:group-hover:text-brand-300">
+                      <span className="mt-1 break-words font-heading text-sm font-semibold uppercase text-foreground group-hover:text-brand-600 dark:group-hover:text-brand-300">
                         {next.title}
                       </span>
                     </Link>

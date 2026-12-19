@@ -257,11 +257,11 @@ export function LearningHinglishBox({ slug }: { slug: string }) {
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">{hinglish.intro}</p>
 
-        <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {hinglish.points.map((pt, idx) => (
             <div
               key={pt.label}
-              className="border border-border bg-background p-3.5"
+              className="min-w-0 break-words border border-border bg-background p-3.5"
             >
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground">
                 {String(idx + 1).padStart(2, "0")} · {pt.label}
