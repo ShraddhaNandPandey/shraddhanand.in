@@ -162,8 +162,8 @@ export async function Footer() {
       </div>
 
       {/* Daily Learning Subscribe Strip */}
-      <div className="bg-bg-subtle md:border-t md:border-border">
-        <div className="mx-auto max-w-[1200px] px-4 py-4 sm:px-6 sm:py-5">
+      <div className="md:border-t md:border-border">
+        <div className="mx-auto max-w-[1200px] px-4 py-5 sm:px-6 sm:py-6">
           <LearningPaywallGate mode="banner" />
         </div>
       </div>

@@ -601,44 +601,52 @@ export function LearningPaywallGate({
 
   /* --------------------------- BANNER MODE (Global Footer) --------------------------- */
   return (
-    <div className={cn("fb-card flex flex-col gap-3 p-4 sm:px-6 sm:py-5")}>
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <div className="rounded-2xl bg-card p-5 sm:px-7 sm:py-6">
+      <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center lg:gap-8">
         <div className="min-w-0">
-          <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-700 dark:text-brand-300">
-            <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
-            <span>Daily Learning // One Concept A Day</span>
+          <p className="inline-flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-ink-muted">
+            <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+            <span>Daily Learning</span>
           </p>
-          <p className="mt-1 text-xs text-ink-muted">
-            AI, automation &amp; engineering explained in plain English. Subscribe for daily notes &amp; Pro access.
+          <h3 className="mt-1.5 font-heading text-lg font-semibold tracking-[-0.02em] text-foreground sm:text-xl">
+            One concept a day.
+          </h3>
+          <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+            AI, automation &amp; engineering explained in plain English.
           </p>
         </div>
 
         {status === "success" ? (
           <div
             role="status"
-            className="inline-flex items-center gap-1.5 rounded-full border border-success/40 bg-success-tint px-3.5 py-2 font-mono text-[11px] text-success"
+            className="inline-flex items-center gap-2 self-start rounded-full bg-success-tint px-4 py-2.5 text-xs font-medium text-success lg:self-auto"
           >
-            <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
             <span>Subscribed to updates</span>
           </div>
         ) : (
-          <form onSubmit={handleWaitlistSubmit} className="flex w-full shrink-0 flex-col gap-2 min-[380px]:flex-row sm:w-auto">
+          <form
+            onSubmit={handleWaitlistSubmit}
+            className="flex w-full shrink-0 items-center rounded-full bg-bg-subtle p-1.5 ring-1 ring-border transition-shadow focus-within:ring-2 focus-within:ring-ring lg:w-auto lg:min-w-[350px]"
+          >
             <input
               type="email"
               required
+              autoComplete="email"
+              inputMode="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter email for updates…"
+              placeholder="Email address"
               aria-label="Email address for daily learning updates"
-              className="h-10 w-full min-w-0 flex-1 rounded-full border border-border bg-bg-subtle px-4 font-mono text-base text-foreground outline-none placeholder:text-ink-faint focus-visible:border-brand-400 sm:h-9 sm:w-56 sm:text-xs"
+              className="h-10 w-full min-w-0 flex-1 bg-transparent pl-3.5 pr-2 text-base text-foreground outline-none placeholder:text-ink-faint sm:text-sm"
             />
             <button
               type="submit"
               disabled={status === "loading"}
-              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full border border-primary bg-primary px-4 text-xs font-semibold text-primary-foreground transition-all hover:brightness-105 disabled:opacity-60 sm:h-9"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-primary px-5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               {status === "loading" ? (
-                <Loader2 className="size-3 animate-spin" aria-hidden="true" />
+                <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
               ) : (
                 <span>Subscribe</span>
               )}
@@ -648,7 +656,7 @@ export function LearningPaywallGate({
       </div>
 
       {status === "error" && feedback ? (
-        <p role="alert" className="font-mono text-xs text-error">
+        <p role="alert" className="mt-3 text-xs text-error">
           {feedback}
         </p>
       ) : null}

@@ -27,11 +27,11 @@ export function makeWindStreak(vw: number, vh: number): WindStreak {
     speedMult: 0.78 + Math.random() * 0.48,
     alpha:
       depth === 0
-        ? 0.06 + Math.random() * 0.08
+        ? 0.025 + Math.random() * 0.035
         : depth === 2
-          ? 0.14 + Math.random() * 0.16
-          : 0.11 + Math.random() * 0.18,
-    width: depth === 0 ? 0.8 : depth === 2 ? 1.5 : 1.1,
+          ? 0.065 + Math.random() * 0.08
+          : 0.045 + Math.random() * 0.075,
+    width: depth === 0 ? 0.65 : depth === 2 ? 1.1 : 0.85,
     depth,
     angleOffset: (Math.random() - 0.5) * 0.14,
     curveAmp: (Math.random() - 0.5) * (depth === 2 ? 18 : 11),
@@ -203,16 +203,16 @@ export function renderWindAndDownwashCanvas(params: WindCanvasRenderParams): voi
           ctrlX += -sDirY * deflect;
           ctrlY += sDirX * deflect;
           if (rx * sDirX + ry * sDirY > 0) {
-            wakeBoost = infl * 0.16;
+            wakeBoost = infl * 0.07;
           }
         }
       }
 
       const grad = ctx.createLinearGradient(tailX, tailY, s.x, s.y);
-      const baseRgb = isDark ? "205, 232, 255" : "20, 48, 86";
+      const baseRgb = isDark ? "255, 255, 255" : "24, 24, 24";
       const peakAlpha = Math.min(
-        0.62,
-        s.alpha * (0.5 + windIntensity * 0.75 + localGust * 0.55) + wakeBoost
+        0.24,
+        s.alpha * (0.45 + windIntensity * 0.65 + localGust * 0.45) + wakeBoost
       );
       grad.addColorStop(0, `rgba(${baseRgb}, 0)`);
       grad.addColorStop(0.55, `rgba(${baseRgb}, ${peakAlpha.toFixed(3)})`);
@@ -281,8 +281,8 @@ export function renderWindAndDownwashCanvas(params: WindCanvasRenderParams): voi
       pt.y += pt.vy * dt;
 
       const fade = 1 - pt.life / pt.maxLife;
-      ctx.strokeStyle = `rgba(${dwRgb}, ${(fade * (pt.isGroundArc ? 0.46 : 0.42)).toFixed(3)})`;
-      ctx.lineWidth = pt.isGroundArc ? 1.35 : 1.15;
+      ctx.strokeStyle = `rgba(${dwRgb}, ${(fade * (pt.isGroundArc ? 0.28 : 0.24)).toFixed(3)})`;
+      ctx.lineWidth = pt.isGroundArc ? 1.15 : 1.0;
       ctx.beginPath();
       if (pt.isGroundArc) {
         const tailLen = (14 + (1 - fade) * 14) * (pt.side ?? 1);

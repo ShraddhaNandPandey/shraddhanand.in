@@ -145,7 +145,7 @@ function AnalogThumbstick({
   const kbX = (activeDirs.right ? 1 : 0) - (activeDirs.left ? 1 : 0);
   const kbY = (activeDirs.down ? 1 : 0) - (activeDirs.up ? 1 : 0);
   const kbNorm = kbX !== 0 && kbY !== 0 ? 0.7071 : 1;
-  const kbPreviewDist = isGame ? 28 : 24;
+  const kbPreviewDist = isGame ? 32 : 24;
   const displayX = puckOffset.dragging ? puckOffset.x : kbX * kbNorm * kbPreviewDist;
   const displayY = puckOffset.dragging ? puckOffset.y : kbY * kbNorm * kbPreviewDist;
   const normX = puckOffset.dragging ? puckOffset.normX : kbX * kbNorm * 0.82;
@@ -207,25 +207,28 @@ function AnalogThumbstick({
         releaseStick();
       }}
       className={cn(
-        "relative flex touch-none select-none items-center justify-center rounded-full border-2 outline-none transition-colors",
-        "bg-[radial-gradient(circle_at_50%_42%,rgba(128,128,128,0.12),rgba(0,0,0,0.42))] shadow-[inset_0_3px_12px_rgba(0,0,0,0.45),0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md dark:bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.07),rgba(0,0,0,0.72))]",
-        isGame ? "size-[108px]" : "size-[92px] sm:size-[98px]",
+        "relative flex touch-none select-none items-center justify-center rounded-full border outline-none transition-all duration-150",
+        isGame
+          ? "size-[122px] bg-black/15 backdrop-blur-[6px] dark:bg-white/[0.04]"
+          : "size-[94px] bg-black/15 backdrop-blur-md dark:bg-white/[0.05] sm:size-[100px]",
         isEngaged
           ? boosting
-            ? "border-warning/85 shadow-[inset_0_3px_12px_rgba(0,0,0,0.5),0_0_20px_rgba(245,158,11,0.3)]"
-            : "border-success/85 shadow-[inset_0_3px_12px_rgba(0,0,0,0.5),0_0_20px_rgba(34,197,94,0.28)]"
-          : "border-border-strong/90 hover:border-foreground/60",
-        disabled ? "opacity-50" : "cursor-grab active:cursor-grabbing"
+            ? "border-warning/80 opacity-100 shadow-[inset_0_0_24px_rgba(245,158,11,0.18),0_0_22px_rgba(245,158,11,0.28)]"
+            : "border-success/80 opacity-100 shadow-[inset_0_0_24px_rgba(34,197,94,0.16),0_0_22px_rgba(34,197,94,0.24)]"
+          : isGame
+            ? "border-foreground/25 opacity-75 shadow-[inset_0_2px_12px_rgba(0,0,0,0.2)] hover:opacity-95"
+            : "border-border-strong/80 hover:border-foreground/50",
+        disabled ? "opacity-40" : "cursor-grab active:cursor-grabbing"
       )}
     >
       {/* Inner recessed gimbal ring + deadzone ring */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[6px] rounded-full border border-border/70"
+        className="pointer-events-none absolute inset-[8px] rounded-full border border-foreground/15"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute size-7 rounded-full border border-dashed border-border-strong/60"
+        className="pointer-events-none absolute size-8 rounded-full border border-dashed border-foreground/20"
       />
 
       {/* Live SVG Vector Tether + Directional Rim Glow Arc */}
@@ -234,8 +237,8 @@ function AnalogThumbstick({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 size-full overflow-visible"
       >
-        <line x1="50" y1="12" x2="50" y2="88" stroke="currentColor" strokeOpacity="0.12" strokeWidth="0.9" />
-        <line x1="12" y1="50" x2="88" y2="50" stroke="currentColor" strokeOpacity="0.12" strokeWidth="0.9" />
+        <line x1="50" y1="14" x2="50" y2="86" stroke="currentColor" strokeOpacity="0.1" strokeWidth="0.9" />
+        <line x1="14" y1="50" x2="86" y2="50" stroke="currentColor" strokeOpacity="0.1" strokeWidth="0.9" />
         {arcPath ? (
           <path
             d={arcPath}
@@ -258,15 +261,15 @@ function AnalogThumbstick({
             opacity="0.7"
           />
         ) : null}
-        <circle cx="50" cy="50" r="2.2" fill="currentColor" opacity="0.35" />
+        <circle cx="50" cy="50" r="2.2" fill="currentColor" opacity="0.3" />
       </svg>
 
       {/* 4 Cardinal Directional Chevrons that light up when steered */}
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute top-[6px] text-[7px] leading-none transition-colors",
-          normY < -0.25 ? (boosting ? "text-warning" : "text-success") : "text-ink-faint/70"
+          "pointer-events-none absolute top-[7px] text-[7px] leading-none transition-colors",
+          normY < -0.25 ? (boosting ? "text-warning" : "text-success") : "text-foreground/35"
         )}
       >
         ▲
@@ -274,8 +277,8 @@ function AnalogThumbstick({
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute bottom-[6px] text-[7px] leading-none transition-colors",
-          normY > 0.25 ? (boosting ? "text-warning" : "text-success") : "text-ink-faint/70"
+          "pointer-events-none absolute bottom-[7px] text-[7px] leading-none transition-colors",
+          normY > 0.25 ? (boosting ? "text-warning" : "text-success") : "text-foreground/35"
         )}
       >
         ▼
@@ -283,8 +286,8 @@ function AnalogThumbstick({
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute left-[7px] text-[7px] leading-none transition-colors",
-          normX < -0.25 ? (boosting ? "text-warning" : "text-success") : "text-ink-faint/70"
+          "pointer-events-none absolute left-[8px] text-[7px] leading-none transition-colors",
+          normX < -0.25 ? (boosting ? "text-warning" : "text-success") : "text-foreground/35"
         )}
       >
         ◄
@@ -292,27 +295,27 @@ function AnalogThumbstick({
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute right-[7px] text-[7px] leading-none transition-colors",
-          normX > 0.25 ? (boosting ? "text-warning" : "text-success") : "text-ink-faint/70"
+          "pointer-events-none absolute right-[8px] text-[7px] leading-none transition-colors",
+          normX > 0.25 ? (boosting ? "text-warning" : "text-success") : "text-foreground/35"
         )}
       >
         ►
       </span>
 
-      {/* Sculpted 3D Concave Thumbstick Cap */}
+      {/* Translucent Frosted-Glass Concave Thumbstick Cap */}
       <div
         style={{
           transform: `translate3d(${displayX.toFixed(1)}px, ${displayY.toFixed(1)}px, 0)`,
         }}
         className={cn(
-          "pointer-events-none relative flex items-center justify-center rounded-full border-2 transition-colors",
-          isGame ? "size-11" : "size-9 sm:size-10",
+          "pointer-events-none relative flex items-center justify-center rounded-full border backdrop-blur-md transition-colors",
+          isGame ? "size-12" : "size-10",
           !puckOffset.dragging && "transition-transform duration-150 ease-out",
           isEngaged
             ? boosting
-              ? "border-warning bg-[radial-gradient(circle_at_35%_30%,#fde68a,#f59e0b_55%,#b45309)] text-black shadow-[0_4px_16px_rgba(245,158,11,0.55),inset_0_2px_4px_rgba(255,255,255,0.45)]"
-              : "border-success bg-[radial-gradient(circle_at_35%_30%,#bbf7d0,#22c55e_55%,#15803d)] text-black shadow-[0_4px_16px_rgba(34,197,94,0.52),inset_0_2px_4px_rgba(255,255,255,0.45)]"
-            : "border-border-strong bg-[radial-gradient(circle_at_35%_30%,rgba(255,255,255,0.28),var(--card)_52%,rgba(0,0,0,0.35))] text-foreground shadow-[0_4px_12px_rgba(0,0,0,0.4),inset_0_1px_2px_rgba(255,255,255,0.22)]"
+              ? "border-warning bg-warning/80 text-black shadow-[0_0_20px_rgba(245,158,11,0.55),inset_0_1px_4px_rgba(255,255,255,0.45)]"
+              : "border-success bg-success/80 text-black shadow-[0_0_20px_rgba(34,197,94,0.5),inset_0_1px_4px_rgba(255,255,255,0.45)]"
+            : "border-foreground/35 bg-background/45 text-foreground shadow-[0_4px_14px_rgba(0,0,0,0.28),inset_0_1px_2px_rgba(255,255,255,0.25)] dark:border-white/35 dark:bg-white/15"
         )}
       >
         {/* Inner concave grip ring + tactile center nub */}
@@ -321,7 +324,7 @@ function AnalogThumbstick({
           className={cn(
             "flex items-center justify-center rounded-full border",
             isGame ? "size-6" : "size-5",
-            isEngaged ? "border-black/25 bg-black/10" : "border-foreground/20 bg-background/25"
+            isEngaged ? "border-black/25 bg-black/10" : "border-foreground/25 bg-foreground/5"
           )}
         >
           <span className="size-1.5 rounded-full bg-current opacity-85" />
@@ -362,14 +365,14 @@ export function DroneFlightDeck({
       {/* SPLIT-THUMB MOBILE GAME CONTROLLER (when minimized on phones & touch tablets) */}
       {hudMinimized ? (
         <>
-          {/* Left Thumb: Floating 360° Real-Game Analog Joystick */}
+          {/* Left Thumb: Floating Transparent 360° Real-Game Analog Joystick */}
           <motion.div
             data-drone-ui="true"
             initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: phase === "touchdown" ? 0.55 : 1, scale: 1 }}
+            animate={{ opacity: phase === "touchdown" ? 0.5 : 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 z-[95] [@media(hover:hover)_and_(pointer:fine)]:sm:hidden"
+            className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-4 z-[95] [@media(hover:hover)_and_(pointer:fine)]:sm:hidden"
           >
             <AnalogThumbstick
               variant="game"
@@ -380,18 +383,18 @@ export function DroneFlightDeck({
             />
           </motion.div>
 
-          {/* Right Thumb: Compact Utility Pill + Circular Game Action Triggers */}
+          {/* Right Thumb: Transparent Frosted-Glass Utility Pill + Ergonomic Thumb-Arc Game Controls */}
           <motion.aside
             data-drone-ui="true"
             aria-label="Mobile Recon Drone game controls"
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: phase === "touchdown" ? 0.55 : 1, y: 0 }}
+            animate={{ opacity: phase === "touchdown" ? 0.5 : 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-[95] flex flex-col items-end gap-2.5 [@media(hover:hover)_and_(pointer:fine)]:sm:hidden"
+            className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-4 z-[95] flex flex-col items-end gap-3 [@media(hover:hover)_and_(pointer:fine)]:sm:hidden"
           >
-            {/* Slim top utility strip */}
-            <div className="flex items-center gap-1 border border-border-strong bg-card/95 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.08em] shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md">
+            {/* Ultra-slim transparent glass utility capsule */}
+            <div className="flex items-center gap-1 rounded-full border border-foreground/15 bg-background/45 px-1.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em] backdrop-blur-md dark:border-white/15 dark:bg-black/35">
               <button
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
@@ -402,15 +405,17 @@ export function DroneFlightDeck({
                 }
                 title="Cycle Flight Mode"
                 className={cn(
-                  "h-7 px-1.5 text-[8.5px] font-bold transition-colors",
-                  flightMode === "sport" ? "bg-warning text-black" : "bg-foreground text-background"
+                  "h-7 rounded-full px-2 text-[8.5px] font-bold transition-colors active:scale-95",
+                  flightMode === "sport"
+                    ? "bg-warning/85 text-black"
+                    : "bg-foreground/15 text-foreground"
                 )}
               >
                 {FLIGHT_MODE_SPEC[flightMode].label}
               </button>
               <span
                 className={cn(
-                  "inline-flex items-center gap-0.5 px-1 font-semibold tabular-nums",
+                  "inline-flex items-center gap-0.5 px-1.5 font-semibold tabular-nums",
                   telemetry.batteryPct <= 20
                     ? "text-error"
                     : telemetry.batteryVolts < 22.4
@@ -431,10 +436,10 @@ export function DroneFlightDeck({
                 onClick={toggleMute}
                 aria-label={muted ? "Unmute drone sound" : "Mute drone sound"}
                 className={cn(
-                  "inline-flex size-7 items-center justify-center border transition-colors",
+                  "inline-flex size-7 items-center justify-center rounded-full transition-colors active:scale-95",
                   muted
-                    ? "border-border bg-background text-ink-faint"
-                    : "border-success/40 bg-success-tint text-success"
+                    ? "bg-foreground/10 text-ink-faint"
+                    : "bg-success/15 text-success"
                 )}
               >
                 {muted ? <VolumeX className="size-3.5" aria-hidden="true" /> : <Volume2 className="size-3.5" aria-hidden="true" />}
@@ -449,7 +454,7 @@ export function DroneFlightDeck({
                 }
                 onClick={() => initiateRthLand("manual")}
                 aria-label={phase === "rth_transit" ? "Cancel return to home" : "Land drone"}
-                className="inline-flex h-7 items-center gap-1 border border-error/45 bg-error/10 px-1.5 text-[8.5px] font-semibold text-error disabled:opacity-50"
+                className="inline-flex h-7 items-center gap-1 rounded-full bg-error/15 px-2 text-[8.5px] font-semibold text-error transition-transform active:scale-95 disabled:opacity-45"
               >
                 <Power className="size-3" aria-hidden="true" />
                 <span>{phase === "rth_transit" ? "RTH" : "LAND"}</span>
@@ -459,27 +464,29 @@ export function DroneFlightDeck({
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => setHudMinimized(false)}
                 aria-label="Expand flight controller"
-                className="inline-flex size-7 items-center justify-center border border-border bg-background text-ink-muted hover:text-foreground"
+                className="inline-flex size-7 items-center justify-center rounded-full bg-foreground/10 text-foreground/80 transition-transform active:scale-95 hover:text-foreground"
               >
                 <Maximize2 className="size-3.5" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Tactile Circular Game Action Buttons */}
-            <div className="flex items-end gap-2.5">
+            {/* Ergonomic Translucent Thumb-Arc Game Cluster (BGMI / COD Mobile Layout) */}
+            <div className="relative flex items-end gap-3">
+              {/* Contextual OPEN target-lock bubble */}
               {lockedTarget && phase === "flying" ? (
                 <button
                   type="button"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => engageTarget(lockedTarget)}
                   aria-label={`Open ${lockedTarget.label}`}
-                  className="flex size-11 touch-none select-none flex-col items-center justify-center rounded-full border-2 border-success bg-success font-mono text-[8px] font-bold uppercase text-black shadow-[0_6px_18px_rgba(34,197,94,0.45)] active:scale-95"
+                  className="mb-1 flex size-[50px] touch-none select-none flex-col items-center justify-center rounded-full border border-success/80 bg-success/25 font-mono text-[8px] font-bold uppercase text-success shadow-[0_0_20px_rgba(34,197,94,0.35)] backdrop-blur-md transition-transform active:scale-90"
                 >
                   <Navigation className="size-4" aria-hidden="true" />
                   <span>OPEN</span>
                 </button>
               ) : null}
 
+              {/* Secondary Action: Transparent Glass SNAP Shutter (lifted slightly in thumb arc) */}
               <button
                 type="button"
                 disabled={phase !== "flying"}
@@ -487,16 +494,17 @@ export function DroneFlightDeck({
                 onClick={capturePhoto}
                 aria-label="Snap Recon Photo"
                 className={cn(
-                  "relative flex size-12 touch-none select-none flex-col items-center justify-center rounded-full border-2 font-mono text-[8px] font-bold uppercase shadow-[0_6px_20px_rgba(0,0,0,0.45)] backdrop-blur-md transition-transform active:scale-95 disabled:opacity-45",
+                  "relative mb-3 flex size-[56px] touch-none select-none flex-col items-center justify-center gap-0.5 rounded-full border font-mono text-[8px] font-bold uppercase backdrop-blur-md transition-all active:scale-90 disabled:opacity-40",
                   telemetry.nfzReconUnlocked
-                    ? "border-success/75 bg-card/95 text-success"
-                    : "border-foreground/75 bg-card/95 text-foreground"
+                    ? "border-success/70 bg-success/15 text-success opacity-90 shadow-[0_4px_18px_rgba(34,197,94,0.22)]"
+                    : "border-foreground/30 bg-background/35 text-foreground opacity-85 shadow-[0_4px_18px_rgba(0,0,0,0.22)] dark:border-white/30 dark:bg-white/[0.08]"
                 )}
               >
-                <Camera className="size-4" aria-hidden="true" />
+                <Camera className="size-4.5" aria-hidden="true" />
                 <span>{telemetry.nfzReconUnlocked ? "SNAP" : `${telemetry.reconCapturedCount}/${telemetry.reconRequiredCount}`}</span>
               </button>
 
+              {/* Primary Big Thumb Trigger: Transparent Glass Holdable BOOST */}
               <button
                 type="button"
                 aria-label="Hold for Turbo Boost"
@@ -512,10 +520,10 @@ export function DroneFlightDeck({
                 onPointerUp={(e) => onBoostHold(false, e)}
                 onPointerCancel={(e) => onBoostHold(false, e)}
                 className={cn(
-                  "flex size-14 touch-none select-none flex-col items-center justify-center rounded-full border-2 font-mono text-[8.5px] font-bold uppercase tracking-[0.06em] backdrop-blur-md transition-all active:scale-95",
+                  "flex size-[68px] touch-none select-none flex-col items-center justify-center gap-0.5 rounded-full border font-mono text-[8.5px] font-bold uppercase tracking-[0.06em] backdrop-blur-md transition-all active:scale-90",
                   activeDirs.boost || telemetry.boosting
-                    ? "border-warning bg-warning text-black shadow-[0_0_24px_rgba(245,158,11,0.65)]"
-                    : "border-warning/75 bg-card/95 text-warning shadow-[0_6px_20px_rgba(0,0,0,0.45)]"
+                    ? "border-warning bg-warning/85 text-black opacity-100 shadow-[0_0_26px_rgba(245,158,11,0.6)]"
+                    : "border-foreground/30 bg-background/35 text-foreground opacity-80 shadow-[0_4px_18px_rgba(0,0,0,0.24)] dark:border-white/30 dark:bg-white/[0.08]"
                 )}
               >
                 <Flame className="size-5" aria-hidden="true" />
