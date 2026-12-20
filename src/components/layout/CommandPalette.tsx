@@ -111,7 +111,7 @@ export function CommandPalette({
       onOpenChange={setPaletteOpen}
       title="Command palette"
       description="Search pages and actions. Arrow keys navigate, Enter opens, Esc closes."
-      className="rounded-[2px] border border-border-strong bg-background"
+      className="rounded-2xl border border-border bg-background shadow-e3"
     >
       <CommandInput placeholder="Search pages or commands…" />
       <CommandList className="branded-scrollbar">
@@ -123,7 +123,7 @@ export function CommandPalette({
             <button
               type="button"
               onClick={() => openPage("/learning")}
-              className="inline-flex items-center gap-1.5 rounded-[2px] border border-border px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background outline-none focus-visible:ring-[2px] focus-visible:ring-ring/60"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <BookOpen className="size-3.5" aria-hidden="true" />
               Browse Daily Learning
@@ -136,11 +136,11 @@ export function CommandPalette({
               key={page.href}
               value={`${page.label} ${page.href}`}
               onSelect={() => openPage(page.href)}
-              className="rounded-[2px]"
+              className="rounded-lg"
             >
               <Search className="size-4 text-ink-muted" aria-hidden="true" />
               <span className="truncate">{page.label}</span>
-              <span className="ml-auto shrink-0 rounded-[2px] border border-border bg-bg-subtle px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+              <span className="ml-auto shrink-0 rounded-full bg-foreground/[0.06] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted">
                 {page.type}
               </span>
             </CommandItem>
@@ -154,7 +154,7 @@ export function CommandPalette({
               setPaletteOpen(false);
               setTheme(mounted && resolvedTheme === "dark" ? "light" : "dark");
             }}
-            className="rounded-[2px]"
+            className="rounded-lg"
           >
             {mounted && resolvedTheme === "dark" ? (
               <Sun className="size-4 text-ink-muted" aria-hidden="true" />
@@ -162,14 +162,14 @@ export function CommandPalette({
               <Moon className="size-4 text-ink-muted" aria-hidden="true" />
             )}
             <span>Toggle light / dark theme</span>
-            <kbd className="ml-auto rounded-[2px] border border-border bg-bg-subtle px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink-muted">
+            <kbd className="ml-auto rounded-md border border-border bg-bg-subtle px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink-muted">
               {mounted && resolvedTheme === "dark" ? "Dark" : "Light"}
             </kbd>
           </CommandItem>
           <CommandItem
             value="copy email address"
             onSelect={copyEmail}
-            className="rounded-[2px]"
+            className="rounded-lg"
           >
             <Mail className="size-4 text-ink-muted" aria-hidden="true" />
             <span className="truncate">
@@ -178,7 +178,7 @@ export function CommandPalette({
                 : `Copy email address (${contactEmail})`}
             </span>
             {copied ? (
-              <span className="ml-auto rounded-[2px] border border-success/40 bg-success-tint px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-success">
+              <span className="ml-auto rounded-full bg-success-tint px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-success">
                 Copied
               </span>
             ) : null}
@@ -191,13 +191,13 @@ export function CommandPalette({
       >
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
-            <kbd className="rounded-[2px] border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground">
+            <kbd className="rounded-md border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground">
               ↑↓
             </kbd>
             Navigate
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <kbd className="rounded-[2px] border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground">
+            <kbd className="rounded-md border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground">
               ↵
             </kbd>
             Open

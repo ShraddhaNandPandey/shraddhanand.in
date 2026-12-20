@@ -460,9 +460,9 @@ export function LearningPaywallGate({
                     {readerStats.savedCount} Saved
                   </span>
                 </div>
-                <div className="mt-2 h-1.5 w-full bg-bg-subtle">
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-bg-subtle">
                   <div
-                    className="h-full bg-success transition-all duration-300"
+                    className="h-full rounded-full bg-success transition-all duration-300"
                     style={{
                       width: `${Math.round(
                         (readerStats.readCount / readerStats.totalCount) * 100
@@ -532,7 +532,7 @@ export function LearningPaywallGate({
             {status === "success" ? (
               <div
                 role="status"
-                className="mt-4 flex items-center gap-2 border border-success/40 bg-success-tint px-3 py-2.5 font-mono text-[11px] text-success"
+                className="mt-4 flex items-center gap-2 rounded-xl border border-success/40 bg-success-tint px-3 py-2.5 font-mono text-[11px] text-success"
               >
                 <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
                 <span>{feedback}</span>
@@ -582,7 +582,7 @@ export function LearningPaywallGate({
               <button
                 type="button"
                 onClick={openSignIn}
-                className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted transition-colors hover:text-foreground"
+                className="inline-flex min-h-9 items-center gap-1.5 px-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted transition-colors hover:text-foreground"
               >
                 <KeyRound className="size-3" aria-hidden="true" />
                 <span>Already Pro? Sign in with OTP</span>

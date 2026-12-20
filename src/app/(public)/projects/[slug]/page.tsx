@@ -301,13 +301,13 @@ export default async function ProjectCaseStudyPage({
             </div>
           </section>
 
-          {relatedProjects.length > 1 ? (
+          {relatedProjects.length > 0 ? (
             <section aria-labelledby="cs-related">
-              <h2 id="cs-related" className="text-h3 font-semibold uppercase tracking-[0.04em] text-foreground">
+              <h2 id="cs-related" className="text-h3 font-semibold tracking-[-0.02em] text-foreground">
                 Related projects
               </h2>
               <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
-                {relatedProjects.filter((item) => item.slug !== project.slug).map((item) => (
+                {relatedProjects.map((item) => (
                   <Link
                     key={item.slug}
                     href={`/projects/${item.slug}`}

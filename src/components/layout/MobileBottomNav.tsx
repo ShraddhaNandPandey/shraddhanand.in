@@ -94,14 +94,16 @@ export function MobileBottomNav() {
                         />
                       </span>
                     ) : (
-                      <Icon
-                        className={cn(
-                          "relative z-10 size-[19px] shrink-0 transition-transform duration-150",
-                          active ? "scale-105" : ""
-                        )}
-                        strokeWidth={active ? 2.2 : 1.8}
-                        aria-hidden="true"
-                      />
+                      <span className="relative z-10 flex size-7 items-center justify-center">
+                        <Icon
+                          className={cn(
+                            "size-[19px] shrink-0 transition-transform duration-150",
+                            active ? "scale-105" : ""
+                          )}
+                          strokeWidth={active ? 2.2 : 1.8}
+                          aria-hidden="true"
+                        />
+                      </span>
                     )}
                     <span className="relative z-10 truncate text-[10px] font-medium leading-none tracking-[0.01em]">
                       {tab.label}

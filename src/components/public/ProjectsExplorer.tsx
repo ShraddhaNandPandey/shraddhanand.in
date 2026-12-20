@@ -54,6 +54,14 @@ export function ProjectsExplorer({
 
   const hasFilters = category !== null || query.trim() !== "";
 
+  const propKey = `${initialCategory ?? ""}|${initialQuery}`;
+  const [prevPropKey, setPrevPropKey] = useState(propKey);
+  if (propKey !== prevPropKey) {
+    setPrevPropKey(propKey);
+    setCategory(initialCategory);
+    setQuery(initialQuery);
+  }
+
   useEffect(() => {
     const onPop = () => {
       const params = new URLSearchParams(window.location.search);
@@ -69,7 +77,7 @@ export function ProjectsExplorer({
       {hasFilters ? (
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border pb-3 font-mono text-[11px] uppercase tracking-[0.12em]">
           <p className="min-w-0 break-words text-ink-muted" role="status">
-            Filtered: {category ?? query} ({String(filtered.length).padStart(2, "0")})
+            Filtered: {[category, query.trim()].filter(Boolean).join(" · ")} ({String(filtered.length).padStart(2, "0")})
           </p>
           <button
             type="button"

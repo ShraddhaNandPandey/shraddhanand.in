@@ -102,7 +102,7 @@ export function Timeline({ roles }: { roles: Role[] }) {
             <button
               type="button"
               onClick={() => setSelectedTag(null)}
-              className="inline-flex min-h-7 items-center gap-1.5 rounded-none border border-foreground bg-foreground px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-background transition-colors hover:bg-foreground/90"
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-foreground bg-foreground px-3 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-background transition-colors hover:bg-foreground/90"
             >
               <span>
                 trace:{selectedTag} ({matchingCount}/{roles.length})
@@ -235,7 +235,7 @@ export function Timeline({ roles }: { roles: Role[] }) {
                         {isActive ? (
                           <motion.span
                             layoutId="career-graph-node"
-                            className="absolute inset-0 border border-foreground bg-background"
+                            className="absolute inset-0 rounded-full border border-foreground bg-background"
                             transition={
                               prefersReducedMotion
                                 ? { duration: 0 }
@@ -245,9 +245,9 @@ export function Timeline({ roles }: { roles: Role[] }) {
                         ) : null}
                         <span
                           className={cn(
-                            "relative size-2 transition-colors",
+                            "relative size-2 rounded-full transition-colors",
                             role.current
-                              ? "rounded-full bg-success"
+                              ? "bg-success"
                               : isActive
                                 ? "bg-foreground"
                                 : selectedTag && matchesTag
@@ -271,7 +271,7 @@ export function Timeline({ roles }: { roles: Role[] }) {
                             {formatStep(index)}
                           </span>
                           {role.current ? (
-                            <span className="border border-success/40 bg-success-tint px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-success">
+                            <span className="rounded-full bg-success-tint px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-success">
                               HEAD
                             </span>
                           ) : null}
@@ -456,10 +456,10 @@ export function Timeline({ roles }: { roles: Role[] }) {
                           onClick={() => toggleTag(tag)}
                           aria-pressed={isSelected}
                           className={cn(
-                            "inline-flex items-center rounded-full border px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.06em] transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                            "inline-flex min-h-8 items-center rounded-full border px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.06em] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
                             isSelected
                               ? "border-primary bg-primary text-primary-foreground"
-                              : "border-border bg-card text-foreground hover:border-brand-400/60"
+                              : "border-border bg-card text-foreground hover:border-border-strong"
                           )}
                         >
                           {tag}
@@ -549,7 +549,7 @@ export function Timeline({ roles }: { roles: Role[] }) {
                   </div>
                 </div>
 
-                <ol className="mt-5 flex flex-col divide-y divide-border border border-border">
+                <ol className="mt-5 flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border">
                   {role.responsibilities.map((item, idx) => (
                     <li
                       key={item}
@@ -752,12 +752,12 @@ export function EducationCards({ education }: { education: Education[] }) {
 
                 {fill !== null ? (
                   <div
-                    className="relative mt-2.5 h-1.5 w-full bg-border"
+                    className="relative mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-border"
                     role="img"
                     aria-label={`${item.scoreLabel} ${item.score}`}
                   >
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-300 transition-[width] duration-500 ease-out motion-reduce:transition-none"
+                      className="h-full rounded-full bg-foreground transition-[width] duration-500 ease-out motion-reduce:transition-none"
                       style={{ width: `${fill}%` }}
                     />
                     <span

@@ -165,38 +165,50 @@ export function ContactForm({
         className="flex flex-col gap-6"
         aria-describedby="contact-form-status"
       >
-        {/* Segmented pathway control */}
-        <div role="radiogroup" aria-label="Inquiry pathway" className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          {PATHWAYS.map((item) => {
-            const active = pathway === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                onClick={() => setPathway(item.id)}
-                className={cn(
-                  "flex min-h-16 flex-col items-start justify-center gap-1 rounded-xl border px-4 py-3 text-left outline-none transition-all duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none",
-                  active
-                    ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                    : "border-border bg-bg-subtle/60 text-ink-muted hover:border-brand-400/60 hover:bg-card hover:text-foreground"
-                )}
-              >
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em]">
-                  {item.label}
-                </span>
-                <span
+        {/* Segmented pathway control — compact 3-tab iOS switch on mobile, rich cards on sm+ */}
+        <div className="flex flex-col gap-2">
+          <div
+            role="radiogroup"
+            aria-label="Inquiry pathway"
+            className="grid grid-cols-3 gap-1 rounded-2xl bg-foreground/[0.05] p-1 sm:gap-2.5 sm:bg-transparent sm:p-0"
+          >
+            {PATHWAYS.map((item) => {
+              const active = pathway === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setPathway(item.id)}
                   className={cn(
-                    "text-xs leading-snug",
-                    active ? "text-primary-foreground/80" : "text-ink-muted"
+                    "flex min-h-10 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-center outline-none transition-all duration-150 active:scale-95 focus-visible:ring-2 focus-visible:ring-ring sm:min-h-16 sm:items-start sm:border sm:px-4 sm:py-3 sm:text-left motion-reduce:transition-none",
+                    active
+                      ? "bg-primary text-primary-foreground shadow-sm sm:border-primary"
+                      : "text-ink-muted hover:text-foreground sm:border-border sm:bg-bg-subtle/60 sm:hover:bg-card"
                   )}
                 >
-                  {item.description}
-                </span>
-              </button>
-            );
-          })}
+                  <span className="min-w-0 truncate text-xs font-semibold tracking-[0.01em] sm:hidden">
+                    {item.id === "career" ? "Career" : item.id === "freelance" ? "Freelance" : "Research"}
+                  </span>
+                  <span className="hidden font-mono text-xs font-semibold uppercase tracking-[0.08em] sm:inline">
+                    {item.label}
+                  </span>
+                  <span
+                    className={cn(
+                      "hidden text-xs leading-snug sm:block",
+                      active ? "text-primary-foreground/80" : "text-ink-muted"
+                    )}
+                  >
+                    {item.description}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="px-1 text-xs text-ink-muted sm:hidden">
+            {activePathway.description}
+          </p>
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -254,9 +266,9 @@ export function ContactForm({
                     aria-label={activePathway.id === "career" ? "Role of interest" : "Topic"}
                     className="flex h-11 w-full rounded-xl border border-input bg-card px-3.5 py-2 text-base text-foreground outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:bg-input/30 sm:h-10 sm:text-sm"
                   >
-                    <option value="">Select a topic…</option>
+                    <option value="" className="bg-popover text-popover-foreground">Select a topic…</option>
                     {activePathway.topics.map((topic) => (
-                      <option key={topic} value={topic}>
+                      <option key={topic} value={topic} className="bg-popover text-popover-foreground">
                         {topic}
                       </option>
                     ))}
@@ -343,7 +355,7 @@ export function ContactForm({
               ? "flex items-start gap-2.5 rounded-xl border border-error/40 bg-error-tint px-4 py-3 text-sm text-ink"
               : submission?.kind === "success"
                 ? "flex items-start gap-2.5 rounded-xl border border-success/40 bg-success-tint px-4 py-3 text-sm text-ink"
-                : undefined
+                : "sr-only"
           }
         >
           {submission ? (
@@ -375,7 +387,7 @@ export function ContactForm({
         <div className="flex flex-wrap items-center gap-4">
           <Button
             type="submit"
-            className="h-11 rounded-full px-6 text-xs font-semibold"
+            className="h-12 w-full rounded-full px-6 text-xs font-semibold active:scale-[0.98] sm:h-11 sm:w-auto"
             disabled={form.formState.isSubmitting}
             aria-busy={form.formState.isSubmitting}
           >

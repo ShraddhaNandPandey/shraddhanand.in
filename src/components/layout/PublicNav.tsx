@@ -193,10 +193,10 @@ export function PublicNav({
 
     return (
       <div
-        role="listbox"
+        role="region"
         aria-label="Topic and concept suggestions"
         className={cn(
-          "branded-scrollbar absolute left-0 right-0 top-full z-50 mt-1 max-h-[min(70dvh,calc(100dvh-8.5rem))] overflow-y-auto border border-border-strong bg-card shadow-e2",
+          "branded-scrollbar absolute left-0 right-0 top-full z-50 mt-1.5 max-h-[min(70dvh,calc(100dvh-8.5rem))] overflow-y-auto rounded-2xl border border-border bg-card shadow-e2",
           isDesktop && "md:min-w-[min(360px,calc(100vw-2rem))]"
         )}
       >
@@ -217,10 +217,10 @@ export function PublicNav({
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => selectTierFilter(opt.id)}
                       className={cn(
-                        "h-8 border px-2 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] transition-colors sm:h-6",
+                        "h-8 rounded-full px-2.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] transition-colors sm:h-6",
                         active
-                          ? "border-foreground bg-foreground text-background"
-                          : "border-border bg-card text-ink-muted hover:border-foreground/50 hover:text-foreground"
+                          ? "bg-foreground text-background"
+                          : "bg-foreground/[0.06] text-ink-muted hover:bg-foreground/[0.11] hover:text-foreground"
                       )}
                     >
                       {opt.label}
@@ -235,10 +235,10 @@ export function PublicNav({
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => selectLearningTopic(null)}
                 className={cn(
-                  "inline-flex h-9 items-center gap-1.5 border px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors sm:h-7",
+                  "inline-flex h-9 items-center gap-1.5 rounded-full px-3 font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors sm:h-7",
                   learningTopic === null
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border bg-card text-ink-muted hover:border-foreground/50 hover:text-foreground"
+                    ? "bg-foreground text-background"
+                    : "bg-foreground/[0.06] text-ink-muted hover:bg-foreground/[0.11] hover:text-foreground"
                 )}
               >
                 <span>All Notes</span>
@@ -259,10 +259,10 @@ export function PublicNav({
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => selectLearningTopic(active ? null : t)}
                     className={cn(
-                      "inline-flex h-9 items-center gap-1.5 border px-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors sm:h-7",
+                      "inline-flex h-9 items-center gap-1.5 rounded-full px-3 font-mono text-[10px] font-medium uppercase tracking-[0.1em] transition-colors sm:h-7",
                       active
-                        ? "border-foreground bg-foreground text-background"
-                        : "border-border bg-card text-ink-muted hover:border-foreground/50 hover:text-foreground"
+                        ? "bg-foreground text-background"
+                        : "bg-foreground/[0.06] text-ink-muted hover:bg-foreground/[0.11] hover:text-foreground"
                     )}
                   >
                     <span>{t}</span>
@@ -473,9 +473,7 @@ export function PublicNav({
                 </button>
               )}
 
-              <div className="inline-flex h-11 items-center rounded-full border border-border bg-bg-subtle/70 px-0.5 sm:h-9">
-                <ThemeToggle />
-              </div>
+              <ThemeToggle />
             </div>
           </div>
 
@@ -645,7 +643,7 @@ export function PublicNav({
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-[min(20rem,88vw)] gap-0 rounded-l-2xl border-l border-border bg-background p-0"
+              className="w-[min(20rem,88vw)] gap-0 overflow-hidden rounded-l-2xl border-l border-border bg-background p-0"
             >
               <SheetHeader className="shrink-0 border-b border-border bg-bg-subtle/80 py-4 pr-12 pl-5">
                 <SheetTitle asChild>

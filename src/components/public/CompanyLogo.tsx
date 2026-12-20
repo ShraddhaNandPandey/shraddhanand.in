@@ -23,13 +23,13 @@ export function CompanyLogo({
 }) {
   const key = organization.toLowerCase();
   const matched = COMPANY_LOGOS.find((entry) => key.includes(entry.match));
-  const dims = size === "sm" ? "size-10 rounded-[2px] p-1.5" : "size-12 rounded-[2px] p-1.5";
+  const dims = size === "sm" ? "size-11 rounded-xl p-1.5" : "size-12 rounded-xl p-2";
 
   if (matched) {
     return (
       <span
         className={cn(
-          "flex shrink-0 items-center justify-center overflow-hidden border border-border bg-white",
+          "flex shrink-0 items-center justify-center overflow-hidden bg-white shadow-sm ring-1 ring-black/5 dark:ring-white/10",
           dims,
           className
         )}

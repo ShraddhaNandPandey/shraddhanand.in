@@ -38,8 +38,9 @@ export function BrandMark({
         height={size}
         viewBox="0 0 64 64"
         fill="none"
-        role="img"
-        aria-label="SHRADDHANAND. monogram"
+        aria-hidden={variant === "lockup" ? true : undefined}
+        role={variant === "mark" ? "img" : undefined}
+        aria-label={variant === "mark" ? "SHRADDHANAND. monogram" : undefined}
         className="shrink-0 transition-transform duration-200 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       >
         <defs>

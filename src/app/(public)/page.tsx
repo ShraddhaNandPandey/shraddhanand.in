@@ -149,7 +149,7 @@ function OrbitalBackdrop() {
           Negative begin offsets ensure every pulse starts already moving along
           the visible horizon arc (cx=720, cy=1120, rx=1080, ry=560) instead of sitting at (0,0).
         */}
-        <g filter="url(#pulse-glow)">
+        <g filter="url(#pulse-glow)" className="motion-reduce:hidden">
           {/* Pulse 1 — bright head, slow (8s) */}
           <g>
             <animateMotion
@@ -213,12 +213,27 @@ function HeroSection({
 
       <div className="relative mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6 sm:py-14 lg:py-22">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-14">
-          {/* Left — clean display headline, borderless pill eyebrow, intro & pill CTAs */}
+          {/* Left — clean display headline, open editorial role line, intro & pill CTAs */}
           <div className="relative flex min-w-0 flex-col items-start">
-            <p className="inline-flex items-center gap-2 rounded-full bg-foreground/[0.06] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
-              <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-              {identityLine}
-            </p>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+              <span className="size-1.5 shrink-0 rounded-full bg-success" aria-hidden="true" />
+              {identityLine
+                .split("|")
+                .map((part) => part.trim())
+                .filter(Boolean)
+                .map((role, idx) => (
+                  <span key={role} className="inline-flex items-center gap-2 whitespace-nowrap">
+                    {idx > 0 ? (
+                      <span aria-hidden="true" className="text-ink-faint/60">
+                        ·
+                      </span>
+                    ) : null}
+                    <span className={idx === 0 ? "font-semibold text-foreground" : undefined}>
+                      {role}
+                    </span>
+                  </span>
+                ))}
+            </div>
 
             <h1
               id="hero-heading"
@@ -425,7 +440,7 @@ function FeaturedProjectsSection({
     <section
       data-drone-stop="projects"
       aria-labelledby="projects-heading"
-      className="border-b border-border bg-background"
+      className="bg-background"
     >
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -459,7 +474,7 @@ function ExpertiseSection({ title }: { title: string }) {
     <section
       data-drone-stop="expertise"
       aria-labelledby="expertise-heading"
-      className="border-b border-border bg-bg-subtle"
+      className="bg-bg-subtle"
     >
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <SectionHeader eyebrow="Capabilities" title={title} headingId="expertise-heading" />
@@ -492,29 +507,32 @@ function ExpertiseSection({ title }: { title: string }) {
 
 function ExperienceHighlightsSection({
   roles,
-  count,
   title,
 }: {
   roles: Role[];
-  count: number;
+  count?: number;
   title: string;
 }) {
-  const recent = roles.slice(0, Math.max(1, count));
-  if (recent.length === 0) return null;
+  const currentRole = roles.find((r) => r.current) ?? roles[0];
+  if (!currentRole) return null;
+  const earlierCount = Math.max(0, roles.length - 1);
+
   return (
     <section
       data-drone-stop="experience"
       aria-labelledby="experience-heading"
-      className="border-b border-border bg-background"
+      className="bg-background"
     >
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeader eyebrow="Experience" title={title} headingId="experience-heading" />
+          <SectionHeader eyebrow="Current Role" title={title} headingId="experience-heading" />
           <Link
             href="/experience"
             className="focus-ring group inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground/[0.06] px-4 text-xs font-semibold text-foreground transition-all hover:bg-foreground/[0.11]"
           >
-            Full timeline
+            <span>
+              {earlierCount > 0 ? `Full timeline (+${earlierCount} more)` : "Full timeline"}
+            </span>
             <ArrowRight
               className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
               aria-hidden="true"
@@ -522,56 +540,97 @@ function ExperienceHighlightsSection({
           </Link>
         </div>
 
-        <ol className="mt-10 grid grid-cols-1 gap-5">
-          {recent.map((role) => (
-            <li
-              key={`${role.organization}-${role.period}`}
-              data-drone-nfz={
-                /mazag?o?a?n|mazgaon/i.test(role.organization)
-                  ? "MAZAGON DOCK · NAVAL NO-FLY ZONE"
-                  : undefined
-              }
-              className="fb-card grid grid-cols-1 gap-5 p-5 sm:p-7 md:grid-cols-[220px_minmax(0,1fr)] md:gap-10"
-            >
-              <div className="flex min-w-0 flex-col gap-1.5">
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-brand-600 dark:text-brand-300">
-                  {role.period}
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">
-                  {role.location}
-                </span>
-              </div>
+        <article
+          data-drone-nfz={
+            /mazag?o?a?n|mazgaon/i.test(currentRole.organization)
+              ? "MAZAGON DOCK · NAVAL NO-FLY ZONE"
+              : undefined
+          }
+          className="fb-card mt-8 grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10"
+        >
+          {/* Left: Company Identity, Live Status & Tech Stack */}
+          <div className="flex min-w-0 flex-col">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <CompanyLogo organization={currentRole.organization} size="md" />
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-success-tint px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-success">
+                <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+                Currently Working
+              </span>
+            </div>
 
-              <div className="min-w-0">
-                <div className="flex items-start gap-3.5">
-                  <CompanyLogo organization={role.organization} size="sm" />
-                  <div className="min-w-0">
-                    <h3 className="font-heading text-h4 tracking-[-0.015em] text-foreground">
-                      {role.title}
-                    </h3>
-                    <p className="mt-0.5 text-xs font-medium text-ink-muted">
-                      {role.organization}
-                    </p>
-                  </div>
-                </div>
-                <ul className="mt-4 flex flex-col gap-2">
-                  {role.responsibilities.slice(0, 2).map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-ink-muted"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-400"
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+            <div className="mt-5">
+              <h3 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-foreground">
+                {currentRole.title}
+              </h3>
+              <p className="mt-1.5 text-sm font-medium text-ink-muted">
+                {currentRole.organization}
+              </p>
+              <p className="mt-1 font-mono text-xs text-ink-faint">
+                {currentRole.period}
+                {currentRole.location ? ` · ${currentRole.location}` : ""}
+              </p>
+            </div>
+
+            {currentRole.tags.length > 0 ? (
+              <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-6">
+                {currentRole.tags.slice(0, 6).map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-foreground/[0.06] px-2.5 py-1 font-mono text-[10px] tracking-[0.04em] text-ink-muted"
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
-            </li>
-          ))}
-        </ol>
+            ) : null}
+          </div>
+
+          {/* Right: Crisp Scannable Engineering Highlights */}
+          <div className="flex min-w-0 flex-col justify-center rounded-2xl bg-foreground/[0.03] p-5 sm:p-6">
+            <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ink-faint">
+              Key Focus
+            </p>
+            <ul className="mt-4 flex flex-col gap-3.5">
+              {(/mazag?o?a?n|mazgaon/i.test(currentRole.organization)
+                ? [
+                    {
+                      title: "Air-Gapped Enterprise RAG",
+                      detail: "Secure offline document Q&A system",
+                    },
+                    {
+                      title: "End-to-End Retrieval Pipeline",
+                      detail: "Ingestion, chunking, embeddings & local LLMs",
+                    },
+                    {
+                      title: "Hybrid Search Architecture",
+                      detail: "Docling OCR, ChromaDB & BM25 ranking",
+                    },
+                  ]
+                : currentRole.responsibilities.slice(0, 3).map((item) => ({
+                    title: item.replace(/\.$/, ""),
+                    detail: null,
+                  }))
+              ).map((point) => (
+                <li key={point.title} className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 size-1.5 shrink-0 rounded-full bg-success"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold leading-snug text-foreground">
+                      {point.title}
+                    </p>
+                    {point.detail ? (
+                      <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
+                        {point.detail}
+                      </p>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
   );
@@ -591,7 +650,7 @@ function ResearchHighlightsSection({
     <section
       data-drone-stop="research"
       aria-labelledby="research-heading"
-      className="border-b border-border bg-bg-subtle"
+      className="bg-bg-subtle"
     >
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -654,7 +713,7 @@ function ServicesSection({
     <section
       data-drone-stop="services"
       aria-labelledby="services-heading"
-      className="border-b border-border bg-bg-subtle"
+      className="bg-bg-subtle"
     >
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -700,7 +759,7 @@ function WritingSection({ posts, title }: { posts: BlogPost[]; title: string }) 
     <section
       data-drone-stop="writing"
       aria-labelledby="writing-heading"
-      className="border-b border-border bg-background"
+      className="bg-background"
     >
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -765,7 +824,7 @@ const CTA_DOORS = [
 
 function ContactCTASection({ title }: { title: string }) {
   return (
-    <section data-drone-stop="cta" aria-labelledby="cta-heading" className="fb-glow-hero relative overflow-hidden bg-background">
+    <section data-drone-stop="cta" aria-labelledby="cta-heading" className="bg-background">
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
         <div className="max-w-xl">
           <SectionHeader eyebrow="Contact" title={title} headingId="cta-heading" />

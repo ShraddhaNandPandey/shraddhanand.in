@@ -316,7 +316,7 @@ export default async function LearningDetailPage({
             {/* RIGHT STICKY TEACHING RAIL — Lesson Outline + Cheat Sheet + Concept Check */}
             <aside className="branded-scrollbar flex min-w-0 flex-col gap-5 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
               {/* 1. Lesson Snapshot & Analogy Cheat-Sheet */}
-              <div className="border border-border bg-card">
+              <div className="fb-card overflow-hidden">
                 <div className="flex items-center justify-between border-b border-border bg-bg-subtle px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
                   <span className="inline-flex items-center gap-1.5 text-foreground">
                     <BookOpen className="size-3.5 text-brand-600 dark:text-brand-300" aria-hidden="true" />
@@ -375,7 +375,7 @@ export default async function LearningDetailPage({
                       {entry.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="border border-border bg-bg-subtle px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-ink-muted"
+                          className="rounded-full bg-foreground/[0.06] px-2.5 py-0.5 font-mono text-[10px] tracking-[0.04em] text-ink-muted"
                         >
                           {tag}
                         </span>

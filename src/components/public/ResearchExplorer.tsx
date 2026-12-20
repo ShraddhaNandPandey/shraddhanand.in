@@ -36,6 +36,14 @@ export function ResearchExplorer({
     });
   };
 
+  const propKey = `${initialStatus ?? ""}|${initialCategory ?? ""}`;
+  const [prevPropKey, setPrevPropKey] = useState(propKey);
+  if (propKey !== prevPropKey) {
+    setPrevPropKey(propKey);
+    setStatus(initialStatus);
+    setCategory(initialCategory);
+  }
+
   useEffect(() => {
     const onPop = () => {
       const params = new URLSearchParams(window.location.search);
@@ -59,7 +67,7 @@ export function ResearchExplorer({
       {hasFilters ? (
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border pb-3 font-mono text-[11px] uppercase tracking-[0.12em]">
           <p className="min-w-0 break-words text-ink-muted" role="status">
-            Filtered: {status ?? category} ({String(filtered.length).padStart(2, "0")})
+            Filtered: {[status, category].filter(Boolean).join(" · ")} ({String(filtered.length).padStart(2, "0")})
           </p>
           <button
             type="button"
@@ -99,10 +107,10 @@ export function ResearchExplorer({
                     title={entry.title}
                     className="h-full w-full border-b-0"
                   />
-                  <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-border-strong/70 bg-card/90 px-2.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums tracking-[0.12em] text-brand-700 backdrop-blur-md dark:text-brand-300">
+                  <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-border bg-card/85 px-2.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums tracking-[0.12em] text-foreground backdrop-blur-md">
                     {idxLabel}
                   </span>
-                  <span className="pointer-events-none absolute right-3 top-3 rounded-full border border-border-strong/70 bg-card/90 px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-foreground backdrop-blur-md">
+                  <span className="pointer-events-none absolute right-3 top-3 max-w-[65%] truncate rounded-full border border-border bg-card/85 px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-foreground backdrop-blur-md">
                     {entry.publicationLabel}
                   </span>
                 </Link>
